@@ -16,7 +16,7 @@ personalized dental education and assessment.
 ---
 ## System Architecture
 
-![DentalQuest Architecture](images/DentalQuest_architectural_diagram.png)
+![DentalQuest Architecture](images/system_design.png)
 *Figure 1:High-level architecture showing offline knowledge preparation and the online adaptive learning loop.*
 
 ##  Key Features
