@@ -1,0 +1,202 @@
+[
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Anatomy and Classification",
+    "id": "syn3_001",
+    "concept": "Soft Palate Classification",
+    "explanation": "Class I: horizontal, minimal movement, ideal for posterior palatal seal. Class II: 45° angle, moderate seal. Class III: 70° angle, minimal tissue coverage, often with V-shaped vault.",
+    "keywords": ["soft palate", "posterior palatal seal", "Class I/II/III", "edentulous anatomy"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Anatomy and Classification",
+    "id": "syn3_002",
+    "concept": "Lateral Throat Form Classification",
+    "explanation": "Class I (deep): accommodates long flange, ideal. Class II (moderate): intermediate. Class III (shallow): minimal extension, border ends 2–3 mm below mylohyoid ridge.",
+    "keywords": ["lateral throat form", "retromylohyoid fossa", "denture flange", "Class I/II/III"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Anatomy and Classification",
+    "id": "syn3_003",
+    "concept": "Tongue Classification (House & Wright)",
+    "explanation": "House Class I–III: normal to enlarged tongue. Wright Class I–III: ideal position to retracted/depressed. Large or abnormally positioned tongues compromise lower denture stability.",
+    "keywords": ["tongue size", "tongue position", "House classification", "Wright classification", "denture stability"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Residual Ridge Resorption",
+    "id": "syn3_004",
+    "concept": "Pattern of Residual Ridge Resorption",
+    "explanation": "Maxilla resorbs upward and palatally; mandibular anterior ridge resorbs downward and lingually; posterior mandible resorbs downward and buccally. Results in apparent prognathism. Anterior maxilla:mandible resorption ratio is 1:4.",
+    "keywords": ["residual ridge resorption", "RRR", "edentulous ridge", "bone resorption pattern"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Impression Procedures",
+    "id": "syn3_005",
+    "concept": "Stress-Bearing and Relief Areas",
+    "explanation": "Maxilla: primary stress = residual ridge; secondary = rugae, tuberosity; relief = incisive papilla, mid-palatine raphe. Mandible: primary stress = buccal shelf; primary seal = retromolar pad; relief = mental foramen, mylohyoid ridge.",
+    "keywords": ["stress-bearing areas", "relief areas", "buccal shelf", "retromolar pad", "incisive papilla"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Impression Techniques",
+    "id": "syn3_006",
+    "concept": "Mucostatic vs Mucocompressive vs Selective Pressure",
+    "explanation": "Mucostatic (Richardson): records tissues at rest; good stability, poor retention. Mucocompressive (Carole Jones): records under function; may accelerate resorption. Selective pressure (Boucher): combines both—pressure on stress-bearing areas, rest elsewhere.",
+    "keywords": ["mucostatic", "mucocompressive", "selective pressure", "impression technique", "Boucher"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Jaw Relations",
+    "id": "syn3_007",
+    "concept": "Centric Relation",
+    "explanation": "The most retruded, unstrained position of the mandible relative to the maxilla, with condyles in the posterior aspect of the glenoid fossae. It is a bone-to-bone relationship, independent of teeth.",
+    "keywords": ["centric relation", "CR", "condylar position", "jaw relation", "TMJ"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Jaw Relations",
+    "id": "syn3_008",
+    "concept": "Methods to Record Centric Relation",
+    "explanation": "Graphic (e.g., Gothic arch tracing—most accurate), functional (Patterson, Needle House), static, and tactile (interocclusal records). Interocclusal records use wax, ZOE, or impression plaster.",
+    "keywords": ["Gothic arch tracing", "centric relation recording", "interocclusal record", "graphic method"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Vertical Dimension",
+    "id": "syn3_009",
+    "concept": "Freeway Space vs Closest Speaking Space",
+    "explanation": "Freeway space (Thompson & Niswonger): 2–4 mm at rest. Closest speaking space (Silverman): 1–2 mm during speech (e.g., 's', 'f'). Reduced VDO increases freeway space; increased VDO causes TMJ pain and cheek biting.",
+    "keywords": ["freeway space", "vertical dimension", "speaking space", "Silverman", "Niswonger"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Teeth Selection",
+    "id": "syn3_010",
+    "concept": "Anthropometric Guidelines for Tooth Selection",
+    "explanation": "Bizygomatic width ÷ 16 = width of maxillary central incisor. ÷ 3.3 = total anterior teeth width. Cranial circumference ÷ 10 = central incisor width. Also guided by facial form (square, ovoid, tapering).",
+    "keywords": ["tooth selection", "anthropometrics", "bizygomatic width", "facial form", "Leon Williams"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Teeth Selection",
+    "id": "syn3_011",
+    "concept": "Dentogenic Concept",
+    "explanation": "Proposed by Frush and Fischer; artificial teeth should reflect the patient’s age, sex, and personality (e.g., rounded teeth for elderly, sharp for young; feminine vs masculine forms).",
+    "keywords": ["dentogenic concept", "Frush", "Fischer", "personality-based denture", "esthetic dentistry"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Shade and Color",
+    "id": "syn3_012",
+    "concept": "Color Parameters in Prosthetic Teeth",
+    "explanation": "Hue: basic color (e.g., A2). Chroma: intensity/saturation. Value: lightness/darkness—most critical for matching. Translucency: light transmission (enamel-like).",
+    "keywords": ["hue", "chroma", "value", "translucency", "shade selection"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Articulators",
+    "id": "syn3_013",
+    "concept": "ARCON vs Non-ARCON Articulators",
+    "explanation": "ARCON (Articulator-Condyle): condylar analog in lower member, guide in upper—mimics anatomy (e.g., Whip-Mix). Non-ARCON: opposite arrangement (e.g., Hanau). ARCON is more anatomically accurate.",
+    "keywords": ["ARCON", "non-ARCON", "articulator", "condylar analog", "Bergstrom"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Articulators",
+    "id": "syn3_014",
+    "concept": "Articulator Classification (Class I–IV)",
+    "explanation": "Class I: hinge only. Class II: average values (e.g., mean-value articulator). Class III: accepts facebow (e.g., Hanau, Ney). Class IV: fully adjustable with dynamic records (e.g., Denar, Pantograph).",
+    "keywords": ["articulator classification", "facebow", "semi-adjustable", "fully adjustable", "Class III/IV"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Occlusion",
+    "id": "syn3_015",
+    "concept": "Balanced Occlusion and Hanau’s Quint",
+    "explanation": "Balanced occlusion requires simultaneous contact in centric and eccentric movements. Hanau’s five factors: Condylar guidance, Incisal guidance, Compensating curves, Cusp inclination, and Occlusal plane orientation.",
+    "keywords": ["balanced occlusion", "Hanau’s quint", "compensating curve", "cusp inclination", "occlusal balance"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Occlusion",
+    "id": "syn3_016",
+    "concept": "Occlusal Schemes in Complete Dentures",
+    "explanation": "Monoplane: flat teeth, no balance. Lingualized: maxillary lingual cusps contact mandibular fossae. Neutrocentric: flat plane, no inclines, forces directed vertically. Each suited for specific patient needs.",
+    "keywords": ["monoplane occlusion", "lingualized occlusion", "neutrocentric", "non-anatomic teeth", "Gysi"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Occlusion",
+    "id": "syn3_017",
+    "concept": "Compensating Curves",
+    "explanation": "Anteroposterior curve = Curve of Spee (4-inch radius). Lateral curves: Monson’s (convex down, maxillary molars) and Wilson’s (convex up, premolars). Pleasure curve: 1st molar horizontal, 2nd premolar lingual, 2nd molar buccal tilt.",
+    "keywords": ["Curve of Spee", "Monson’s curve", "Wilson’s curve", "Pleasure curve", "compensating curve"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Phonetics",
+    "id": "syn3_018",
+    "concept": "Phonetic Evaluation of Anterior Teeth Position",
+    "explanation": "'F' and 'V': upper incisors contact lower lip—too long → 'f' sounds like 'v'; too short → 'v' like 'f'. 'S' and 'Z': 1–2 mm gap needed—narrow gap causes whistling, wide gap causes lisping.",
+    "keywords": ["phonetics", "labiodental sounds", "sibilants", "denture speech", "anterior tooth position"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Clinical Complications",
+    "id": "syn3_019",
+    "concept": "Common Denture Problems and Causes",
+    "explanation": "Loosening on smile → unrelieved buccal frenum. Pain on ridge crest → excessive VDO. Cheek biting → insufficient horizontal overlap. Burning palate → pressure on incisive papilla. Epulis fissuratum → overextended flange.",
+    "keywords": ["denture complications", "epulis fissuratum", "cheek biting", "VDO errors", "overextension"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Anatomy and Musculature",
+    "id": "syn3_020",
+    "concept": "Muscle Limitations on Denture Borders",
+    "explanation": "Distobuccal flange limited by masseter. Lingual flange: anterior by genioglossus, middle by mylohyoid, posterior by superior constrictor. Retromolar pad contains temporalis, buccinator, and superior constrictor fibers.",
+    "keywords": ["muscle borders", "masseter", "mylohyoid", "genioglossus", "retromolar pad"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Impression and Fabrication",
+    "id": "syn3_021",
+    "concept": "Posterior Palatal Seal (PPS)",
+    "explanation": "Critical for maxillary denture retention. Recorded 1–2 mm posterior to vibrating line. Head tilted 30° downward during recording. Underextension is the most common cause of PPS failure.",
+    "keywords": ["posterior palatal seal", "PPS", "vibrating line", "denture retention", "fluid wax technique"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Biomechanics",
+    "id": "syn3_022",
+    "concept": "Biting Force and Denture Bearing Area",
+    "explanation": "Natural dentition: ~20 kg force. Complete dentures: 6–8 kg. Mean denture bearing area: maxilla = 22.96 cm², mandible = 12.25 cm²—much less than natural PDL area (45 cm² per arch).",
+    "keywords": ["biting force", "denture bearing area", "PDL", "masticatory efficiency", "edentulism"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Surgical and Anatomical Considerations",
+    "id": "syn3_023",
+    "concept": "Management of Tori and Undercuts",
+    "explanation": "All mandibular tori should be removed. Maxillary tori removed if they interfere with seal, speech, or stability. Bilateral soft tissue undercuts: remove one side. Bilateral bony undercuts: remove both.",
+    "keywords": ["torus", "mandibular tori", "maxillary torus", "undercuts", "pre-prosthetic surgery"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Key Measurements",
+    "id": "syn3_024",
+    "concept": "Essential Clinical Measurements",
+    "explanation": "Incisive papilla to central incisor incisal edge = 6 mm; to labial surface = 8 mm. Freeway space = 2–4 mm. Discrepancy between CR and CO = 0.5–1.5 mm. Custom tray thickness = 2 mm.",
+    "keywords": ["incisive papilla", "freeway space", "CR-CO discrepancy", "custom tray", "clinical measurement"]
+  },
+  {
+    "chapter": "Complete Denture",
+    "subtopic": "Historical Theories",
+    "id": "syn3_025",
+    "concept": "Occlusal Theories: Bonwill, Monson, Hall",
+    "explanation": "Bonwill: 4-inch equilateral triangle (condyles–incisors). Monson: 8-inch sphere centered at glabella. Hall: conical theory with 45° cone. These form the basis of modern occlusal concepts.",
+    "keywords": ["Bonwill triangle", "Monson sphere", "conical theory", "occlusal theory", "glabella"]
+  }
+]

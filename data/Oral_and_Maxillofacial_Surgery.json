@@ -1,0 +1,202 @@
+[
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Biopsy Techniques",
+    "id": "syn6_001",
+    "concept": "Types of Biopsy in Oral Surgery",
+    "explanation": "Excisional biopsy for lesions <2 cm; incisional for larger lesions; aspiration for deep cysts or metastases; punch for mass screening; exfoliative cytology for surface cells (Papanicolaou stain); FNAC for palpable masses like salivary tumors.",
+    "keywords": ["excisional biopsy", "incisional biopsy", "FNAC", "exfoliative cytology", "aspiration biopsy", "punch biopsy"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Incision Design",
+    "id": "syn6_002",
+    "concept": "Langer’s Lines and Skin Incisions",
+    "explanation": "Skin incisions should follow Langer’s lines (perpendicular to muscle action) to minimize tension. Key incisions: submandibular (2 cm below mandible to avoid marginal mandibular nerve), Risdon’s, retromandibular, pre-auricular (for TMJ), Alkayat-Bramley (question-mark modification), Gilles (for zygoma).",
+    "keywords": ["Langer's lines", "submandibular incision", "Risdon's incision", "pre-auricular incision", "Alkayat-Bramley", "Gilles incision"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Flap Design",
+    "id": "syn6_003",
+    "concept": "Principles of Mucoperiosteal Flap Design",
+    "explanation": "Flaps must provide adequate exposure, have a broad base for vascular supply, avoid ragged margins, and be closed over healthy bone. Common types: envelope (no vertical incision), two-sided triangular, three-sided rhomboid, semilunar (5 mm from gingival margin), pedicle (vessel-based).",
+    "keywords": ["envelope flap", "triangular flap", "rhomboid flap", "semilunar flap", "pedicle flap", "flap design principles"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Suturing",
+    "id": "syn6_004",
+    "concept": "Suture Materials and Selection",
+    "explanation": "Non-absorbable: silk (most common intraoral), nylon (skin, shape memory), stainless steel. Absorbable: catgut, chromic catgut, polyglycolic acid, polyglactin. 3-0 black braided silk is standard for mucosal closure; 5-0/6-0 for skin.",
+    "keywords": ["silk suture", "nylon suture", "catgut", "polyglactin", "suture size", "mucosal closure"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Sterilization",
+    "id": "syn6_005",
+    "concept": "Methods of Sterilization in Oral Surgery",
+    "explanation": "Autoclave (121°C, 15 psi, 20 min; kills spores via protein denaturation; uses Bacillus stearothermophilus as control). Hot air oven (160°C, 2 hrs; for oils, powders). Chemical: 2% glutaraldehyde (Cidex), 70% alcohol. Gas: ethylene oxide. UV for air purification.",
+    "keywords": ["autoclave", "hot air oven", "glutaraldehyde", "ethylene oxide", "sterilization", "Bacillus stearothermophilus"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Tooth Extraction",
+    "id": "syn6_006",
+    "concept": "Indications and Contraindications for Extraction",
+    "explanation": "Contraindications: history of therapeutic radiation (risk of osteoradionecrosis), teeth within malignant tumor (risk of dissemination), acute pericoronitis or dentoalveolar abscess. Best time in pregnancy: second trimester.",
+    "keywords": ["osteoradionecrosis", "extraction contraindications", "pregnancy", "malignant tumor", "pericoronitis"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Tooth Extraction",
+    "id": "syn6_007",
+    "concept": "Dry Socket (Localized Osteitis)",
+    "explanation": "Pain begins on day 3 post-extraction, most common in mandibular molars. Caused by loss of blood clot, bacterial action (e.g., Treponema denticola), and release of prostaglandins/kinins. Incidence: ~20% after impacted third molar removal.",
+    "keywords": ["dry socket", "localized osteitis", "Treponema denticola", "post-extraction pain", "mandibular molar"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Impacted Teeth",
+    "id": "syn6_008",
+    "concept": "Pell and Gregory Classification of Mandibular Third Molars",
+    "explanation": "Class I: sufficient space for crown. Class II: space < crown width. Class III: entirely within ramus. Position A: occlusal level or above. B: below occlusal but above cervical line of second molar. C: below cervical line.",
+    "keywords": ["Pell and Gregory", "impacted third molar", "Class I/II/III", "Position A/B/C", "surgical extraction"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Impacted Teeth",
+    "id": "syn6_009",
+    "concept": "Winter’s Lines and Impaction Difficulty",
+    "explanation": "White line: occlusal plane extension. Amber line: bone level over tooth. Red line: depth of impaction (perpendicular to amber line). Distoangular is most difficult to remove in mandible; mesioangular is easiest.",
+    "keywords": ["Winter's lines", "white line", "amber line", "red line", "impaction difficulty", "distoangular"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Fractures",
+    "id": "syn6_010",
+    "concept": "Le Fort Fracture Classification",
+    "explanation": "Le Fort I: horizontal fracture above teeth (floating maxilla). Le Fort II: pyramidal (involves nasal, lacrimal bones). Le Fort III: craniofacial disjunction (involves ethmoid, zygomaticofrontal sutures). Associated signs: moon face (Le Fort III), CSF rhinorrhea, epistaxis.",
+    "keywords": ["Le Fort I", "Le Fort II", "Le Fort III", "floating maxilla", "CSF rhinorrhea", "craniofacial disjunction"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Fractures",
+    "id": "syn6_011",
+    "concept": "Mandibular Fracture Displacement Patterns",
+    "explanation": "Angle fractures: upward (masseter/medial pterygoid) and lingual (medial pterygoid). Subcondylar: anteromedial displacement (lateral pterygoid). Bilateral body fractures: posterior segment stable, anterior displaced backward/downward.",
+    "keywords": ["mandibular angle fracture", "subcondylar fracture", "medial pterygoid", "lateral pterygoid", "fracture displacement"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Fractures",
+    "id": "syn6_012",
+    "concept": "Clinical Signs of Facial Fractures",
+    "explanation": "Zygomatic fracture: flattening of cheek, enophthalmos, infraorbital nerve paresthesia. Le Fort III: panda facies (raccoon eyes), telecanthus. Subcondylar fracture: Battle’s sign (mastoid ecchymosis), bleeding from ear.",
+    "keywords": ["enophthalmos", "Battle's sign", "panda facies", "telecanthus", "zygomatic fracture", "infraorbital nerve"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Fracture Management",
+    "id": "syn6_013",
+    "concept": "Immobilization Techniques for Mandibular Fractures",
+    "explanation": "IMF methods: Ivy eyelet wiring, arch bars, cap splints (for periodontally compromised teeth). Rigid fixation: miniplates (4 mm screws optimal), compression plates, lag screws for oblique fractures. Gunning splints for edentulous mandibles.",
+    "keywords": ["IMF", "miniplates", "arch bars", "cap splints", "Gunning splint", "rigid fixation"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Local Anesthesia",
+    "id": "syn6_014",
+    "concept": "Local Anesthetic Agents and Properties",
+    "explanation": "Amides (lidocaine, bupivacaine) metabolized in liver; esters (procaine) by plasma cholinesterase. Lidocaine is most widely used. Mepivacaine has least vasodilation—ideal when vasoconstrictor contraindicated. Prilocaine/articaine can cause methemoglobinemia.",
+    "keywords": ["lidocaine", "mepivacaine", "prilocaine", "articaine", "amide vs ester", "methemoglobinemia"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Local Anesthesia",
+    "id": "syn6_015",
+    "concept": "Nerve Block Techniques",
+    "explanation": "PSA block: anesthetizes maxillary molars (except MB root of first molar); no subjective symptoms. Gow-Gates: targets mandibular nerve at condylar neck. Akinosi (closed-mouth): for trismus. Intraligamentary: single-tooth anesthesia under pressure.",
+    "keywords": ["PSA block", "Gow-Gates", "Akinosi", "intraligamentary", "inferior alveolar block", "nerve anesthesia"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Local Anesthesia",
+    "id": "syn6_016",
+    "concept": "Complications of Local Anesthesia",
+    "explanation": "Hematoma most common with PSA block. Toxicity: >7 µg/ml lidocaine causes seizures. Allergy: usually to preservative methylparaben. Syncope is most common adverse reaction (vasovagal). Methemoglobinemia treated with methylene blue + vitamin C.",
+    "keywords": ["local anesthesia toxicity", "hematoma", "syncope", "methemoglobinemia", "allergy", "methylparaben"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Cysts and Tumors",
+    "id": "syn6_017",
+    "concept": "Aspiration Findings in Jaw Lesions",
+    "explanation": "Straw-colored fluid: dentigerous cyst. Keratinous debris: odontogenic keratocyst. Blood: central giant cell granuloma or aneurysmal bone cyst. Air: maxillary sinus or traumatic bone cavity. Golden yellow fluid: solitary bone cyst.",
+    "keywords": ["aspiration biopsy", "dentigerous cyst", "odontogenic keratocyst", "aneurysmal bone cyst", "traumatic bone cavity"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Cysts and Tumors",
+    "id": "syn6_018",
+    "concept": "Cyst Treatment Modalities",
+    "explanation": "Enucleation: complete removal for small cysts. Marsupialization: for large cysts near vital structures or in children; allows tooth eruption. Enucleation + curettage: for aggressive/recurrent cysts like OKC.",
+    "keywords": ["enucleation", "marsupialization", "curettage", "odontogenic keratocyst", "dentigerous cyst", "cyst management"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Preprosthetic Surgery",
+    "id": "syn6_019",
+    "concept": "Ridge Augmentation and Vestibuloplasty",
+    "explanation": "Vestibuloplasty deepens sulcus without bone addition (Kazanjian, Clark, Obwegeser techniques). Submucosal vestibuloplasty preferred for maxilla with adequate bone but soft tissue attachment on ridge crest.",
+    "keywords": ["vestibuloplasty", "Kazanjian technique", "Obwegeser", "submucosal vestibuloplasty", "ridge extension", "preprosthetic surgery"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Dental Implants",
+    "id": "syn6_020",
+    "concept": "Implant Types and Osseointegration",
+    "explanation": "Endosteal (cylinders: osteointegrated; blades: fibro-osseous). Subperiosteal: for atrophic jaws. Transosteal: mandibular staple. Osseointegration (Branemark): direct bone-implant contact. Healing: 2–3 months (mandible), 4–6 months (maxilla).",
+    "keywords": ["endosteal implant", "subperiosteal implant", "osseointegration", "Branemark", "implant healing", "titanium"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Medical Emergencies",
+    "id": "syn6_021",
+    "concept": "Management of Common Medical Emergencies",
+    "explanation": "Angina: stop procedure, oxygen, sublingual nitroglycerin. Hypoglycemia: oral glucose → IV 50% dextrose → glucagon IM. Asthma: patient’s inhaler, avoid NSAIDs. Syncope: Trendelenburg position, ammonia inhalation.",
+    "keywords": ["angina", "hypoglycemia", "asthma", "syncope", "medical emergency", "nitroglycerin", "glucagon"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Medical Emergencies",
+    "id": "syn6_022",
+    "concept": "Cardiopulmonary Resuscitation (CPR)",
+    "explanation": "Airway: head tilt-chin lift, jaw thrust. Breathing: mouth-to-mouth (12 breaths/min). Circulation: sternal compressions (100/min, 2-inch depth). Ratio: 15:2 (single rescuer), 5:1 (two rescuers). Effective CPR: carotid pulse, pupil constriction.",
+    "keywords": ["CPR", "airway management", "chest compressions", "rescue breathing", "Heimlich maneuver", "cardiac arrest"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Hemorrhage and Shock",
+    "id": "syn6_023",
+    "concept": "Shock Management in Oral Surgery",
+    "explanation": "Hypovolemic shock (most common in trauma): tachycardia is earliest sign; occurs after 40% blood loss. Initial resuscitation: crystalloids (Ringer’s lactate). Vasopressors (dopamine) for cardiogenic shock. Maintain JVP at 10–15 mm Hg.",
+    "keywords": ["hypovolemic shock", "tachycardia", "Ringer's lactate", "dopamine", "JVP", "trauma"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Pharmacology",
+    "id": "syn6_024",
+    "concept": "Antibiotic and Analgesic Considerations",
+    "explanation": "Avoid NSAIDs in warfarin patients (bleeding risk). Penicillin G for non-penicillinase staph; cloxacillin for penicillinase producers. Naloxone reverses opioid overdose. Endocarditis prophylaxis: only for high-risk cardiac conditions (prosthetic valves, cyanotic CHD).",
+    "keywords": ["NSAIDs", "warfarin", "penicillin", "cloxacillin", "naloxone", "endocarditis prophylaxis"]
+  },
+  {
+    "chapter": "Oral and Maxillofacial Surgery",
+    "subtopic": "Surgical Anatomy",
+    "id": "syn6_025",
+    "concept": "Critical Anatomical Relations in Surgery",
+    "explanation": "Submandibular incision: 2 cm below mandible to avoid marginal mandibular nerve. Mental foramen: between premolars, directed backward-laterally. Maxillary first molar: hard to anesthetize due to zygomatic buttress. Lingual nerve at risk during third molar surgery.",
+    "keywords": ["marginal mandibular nerve", "mental foramen", "lingual nerve", "zygomatic buttress", "surgical anatomy", "nerve injury"]
+  }
+]

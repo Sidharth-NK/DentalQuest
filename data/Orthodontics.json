@@ -1,0 +1,202 @@
+[
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Historical Figures",
+    "id": "syn1_001",
+    "concept": "Father of Modern Orthodontics",
+    "explanation": "Edward H. Angle is regarded as the father of modern orthodontics. He developed the classification of malocclusion and invented several appliances including the Ribbon arch, Edgewise, E-arch, and Pin and tube appliances.",
+    "keywords": ["Edward H. Angle", "malocclusion classification", "Edgewise appliance", "Ribbon arch", "orthodontic history"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Historical Figures",
+    "id": "syn1_002",
+    "concept": "Acid Etch Technique",
+    "explanation": "Buonocore developed the acid etch technique, which enables strong bonding of orthodontic brackets to enamel by creating micro-retentive surfaces.",
+    "keywords": ["Buonocore", "acid etch", "bonding", "enamel etching"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Historical Figures",
+    "id": "syn1_003",
+    "concept": "Straight Wire Appliance",
+    "explanation": "Andrews introduced the pre-adjusted straight wire appliance, which incorporates bracket prescriptions to reduce the need for wire bending.",
+    "keywords": ["Andrews", "straight wire appliance", "pre-adjusted appliance", "bracket prescription"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Historical Figures",
+    "id": "syn1_004",
+    "concept": "Activator Appliance",
+    "explanation": "Anderson developed the Activator, a functional appliance used to correct Class II malocclusions by posturing the mandible forward and influencing jaw growth.",
+    "keywords": ["Anderson", "Activator", "functional appliance", "Class II correction"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Historical Figures",
+    "id": "syn1_005",
+    "concept": "Malocclusion Terminology Reform",
+    "explanation": "Lischer replaced Angle’s Class I, II, and III with the terms neutro-occlusion, disto-occlusion, and mesio-occlusion to better reflect jaw relationships.",
+    "keywords": ["Lischer", "neutro-occlusion", "disto-occlusion", "mesio-occlusion", "malocclusion terminology"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Growth and Development",
+    "id": "syn1_006",
+    "concept": "Mixed Dentition Phases",
+    "explanation": "The mixed dentition period is divided into three phases: first transitional (eruption of first molars and incisor replacement), inter-transitional (stable), and second transitional (replacement of canines and molars).",
+    "keywords": ["mixed dentition", "transitional phases", "dental development", "permanent teeth eruption"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Growth and Development",
+    "id": "syn1_007",
+    "concept": "Ugly Duckling Stage",
+    "explanation": "A transient, self-correcting spacing of maxillary incisors occurring at age 8–9 years due to erupting canines; no treatment is required.",
+    "keywords": ["ugly duckling stage", "transient malocclusion", "maxillary spacing", "self-correcting"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Growth and Development",
+    "id": "syn1_008",
+    "concept": "Leeway Space of Nance",
+    "explanation": "The difference in combined mesiodistal width between deciduous canines/molars and permanent canines/premolars; approximately 3.4 mm in the mandible and 1.8 mm in the maxilla, used to achieve Class I molar relation.",
+    "keywords": ["leeway space", "Nance", "space analysis", "molar shift", "mixed dentition"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Diagnosis",
+    "id": "syn1_009",
+    "concept": "Essential Diagnostic Aids",
+    "explanation": "Core diagnostic tools include case history, clinical examination, study models, and facial photographs. Supplemental aids include cephalograms, hand-wrist radiographs, EMG, and physioprints.",
+    "keywords": ["diagnostic aids", "study models", "cephalogram", "clinical examination", "orthodontic diagnosis"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Cephalometry",
+    "id": "syn1_010",
+    "concept": "Cephalometric Exposure Parameters",
+    "explanation": "Standard settings: 75–80 kVp, 7–8 mA, 0.8 sec exposure. Film-to-mid-sagittal distance is 18 cm; tube-to-mid-sagittal distance is 152.4 cm (5 feet), yielding 5–7% magnification.",
+    "keywords": ["cephalometry", "radiographic technique", "kVp", "magnification", "exposure parameters"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Cephalometry",
+    "id": "syn1_011",
+    "concept": "Cephalometric Landmarks",
+    "explanation": "Anatomic landmarks (e.g., Nasion, ANS, Point A, Gonion) represent real structures. Derived landmarks (e.g., Sella, Porion, Orbitale) are constructed from anatomic points on the cephalogram.",
+    "keywords": ["cephalometric landmarks", "anatomic landmarks", "derived landmarks", "Nasion", "Sella"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Cephalometric Analysis",
+    "id": "syn1_012",
+    "concept": "Standard Cephalometric Values",
+    "explanation": "Key norms: SNA = 82°, SNB = 80°, ANB = 2°, Facial angle = 87.8°, IMPA = 90°, FMPA = 25°, Interincisal angle = 135°, Y-axis = 59°.",
+    "keywords": ["SNA", "SNB", "ANB", "IMPA", "cephalometric norms", "Y-axis"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Malocclusion Classification",
+    "id": "syn1_013",
+    "concept": "Angle’s Class II Division 1",
+    "explanation": "Characterized by proclined upper incisors, increased overjet, convex profile, lip trap, deep mentolabial sulcus, and nasolabial angle <110°. Cephalometrically: ↑SNA, ↑ANB, ↓SNB.",
+    "keywords": ["Class II Division 1", "proclined incisors", "overjet", "convex profile", "cephalometric diagnosis"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Malocclusion Classification",
+    "id": "syn1_014",
+    "concept": "Angle’s Class II Division 2",
+    "explanation": "Features retroclined upper centrals, proclined laterals, deep bite, U-shaped maxilla, prominent malar process, and backward path of closure. Interincisal angle >135°.",
+    "keywords": ["Class II Division 2", "retroclined incisors", "deep bite", "U-shaped arch"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Malocclusion Classification",
+    "id": "syn1_015",
+    "concept": "Angle’s Class III Malocclusion",
+    "explanation": "Marked by mandibular prognathism or maxillary deficiency, concave profile, reduced overbite, and narrow maxilla. Cephalometrically: ↓SNA, ↑SNB, negative ANB.",
+    "keywords": ["Class III", "concave profile", "mandibular prognathism", "maxillary deficiency"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Malocclusion Classification",
+    "id": "syn1_016",
+    "concept": "Bennett’s Classification",
+    "explanation": "Class I: local dental causes. Class II: developmental defect of one arch. Class III: skeletal jaw discrepancy affecting facial contour.",
+    "keywords": ["Bennett classification", "skeletal malocclusion", "dental malocclusion", "developmental defects"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Indices and Assessment",
+    "id": "syn1_017",
+    "concept": "Orthodontic Treatment Indices",
+    "explanation": "HLD Index identifies severe malocclusions. IOTN measures treatment need. PAR assesses treatment outcome. Orthodontic Treatment Priority Index screens populations.",
+    "keywords": ["HLD Index", "IOTN", "PAR Index", "treatment need", "epidemiological screening"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Model Analysis",
+    "id": "syn1_018",
+    "concept": "Model Analysis Methods",
+    "explanation": "Maxillary: Pont’s, Linder Harth. Mandibular: Carey’s, Peck & Peck. Both arches: Bolton’s (tooth size), Ashley Howe’s (arch width). Mixed dentition: Moyer’s, Tanaka-Johnson.",
+    "keywords": ["model analysis", "Bolton analysis", "Moyer’s analysis", "space discrepancy", "arch width"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Biomechanics",
+    "id": "syn1_019",
+    "concept": "Theories of Tooth Movement",
+    "explanation": "Accepted theories include Pressure-Tension (Schwarz), Fluid Dynamic/Blood Flow (Bien), and Bone Bending Piezoelectric theory.",
+    "keywords": ["tooth movement", "pressure-tension theory", "piezoelectric theory", "orthodontic biomechanics"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Biomechanics",
+    "id": "syn1_020",
+    "concept": "Optimal Force and Movement Rate",
+    "explanation": "Optimal force is 20–26 g/cm² of root surface; tooth movement should not exceed 1 mm/month. Excessive force prolongs the lag phase and increases root resorption risk.",
+    "keywords": ["optimal force", "tooth movement rate", "lag phase", "root resorption"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Retention",
+    "id": "syn1_021",
+    "concept": "Retention for Rotated Teeth",
+    "explanation": "Rotated teeth require prolonged retention due to slow reorganization of supracrestal fibers. Circumferential supracrestal fiberotomy (Edward’s technique) prevents relapse.",
+    "keywords": ["retention", "rotated teeth", "fiberotomy", "relapse prevention"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Appliances",
+    "id": "syn1_022",
+    "concept": "Removable Appliance Components",
+    "explanation": "Retentive: Adams clasp, C-clasp. Active: labial bows, springs, screws. Base plate provides anchorage and retention.",
+    "keywords": ["removable appliance", "Adams clasp", "labial bow", "springs", "acrylic base"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Appliances",
+    "id": "syn1_023",
+    "concept": "Begg vs Edgewise Technique",
+    "explanation": "Begg: vertical-slot brackets, round wires, tipping allowed, light forces, less root resorption. Edgewise: rectangular-slot brackets, rectangular wires, bodily movement, heavy forces.",
+    "keywords": ["Begg technique", "Edgewise technique", "bracket design", "tooth movement control"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Clinical Considerations",
+    "id": "syn1_024",
+    "concept": "Contraindications for RME",
+    "explanation": "Rapid Maxillary Expansion is contraindicated in single-tooth crossbite, adults with severe AP skeletal discrepancies, vertical growers, and periodontally compromised patients.",
+    "keywords": ["RME", "rapid maxillary expansion", "contraindications", "mid-palatal suture"]
+  },
+  {
+    "chapter": "Orthodontics",
+    "subtopic": "Anatomy and Biology",
+    "id": "syn1_025",
+    "concept": "Cementum vs Bone in Tooth Movement",
+    "explanation": "Cementum is more resistant to resorption than bone due to its avascular nature, enabling controlled orthodontic tooth movement without significant root loss.",
+    "keywords": ["cementum", "bone resorption", "orthodontic movement", "avascular tissue"]
+  }
+]

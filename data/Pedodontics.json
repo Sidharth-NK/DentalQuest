@@ -1,0 +1,202 @@
+[
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Historical Figures",
+    "id": "syn2_001",
+    "concept": "Key Scientists in Pediatric Dentistry",
+    "explanation": "Massler defined rampant caries and contributed to Maslow’s hierarchy of needs in child psychology. Davis coined 'early childhood caries'. Jacobi described 'nursing bottle caries'. Buonocore developed acid etch technique. Herman introduced calcium hydroxide for pulp therapy. Nance is known as the father of serial extraction.",
+    "keywords": ["Massler", "Davis", "Jacobi", "Buonocore", "Herman", "Nance", "rampant caries", "early childhood caries", "acid etch", "calcium hydroxide"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Caries Etiology",
+    "id": "syn2_002",
+    "concept": "Caries Triad and Tetrad",
+    "explanation": "Keyes’ caries triad includes host (tooth), agent (bacteria like S. mutans), and substrate (diet). Newbrun added 'time' as the fourth factor, forming the caries tetrad.",
+    "keywords": ["Keyes", "Newbrun", "caries triad", "caries tetrad", "S. mutans", "dental caries etiology"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Caries Etiology",
+    "id": "syn2_003",
+    "concept": "Critical pH for Demineralization",
+    "explanation": "Demineralization of enamel begins at a critical pH of 5.2–5.5. Below this, net mineral loss occurs due to acid production from bacterial fermentation of sugars.",
+    "keywords": ["critical pH", "demineralization", "enamel", "dental caries", "acidogenic theory"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Caries Etiology",
+    "id": "syn2_004",
+    "concept": "Window of Infectivity",
+    "explanation": "The primary dentition window of infectivity for S. mutans colonization occurs between 19–33 months. A second window exists during permanent dentition eruption (6–12 years). Early colonization increases caries risk.",
+    "keywords": ["window of infectivity", "S. mutans", "early childhood caries", "microbial colonization"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Caries Diagnosis",
+    "id": "syn2_005",
+    "concept": "Infected vs Affected Dentin",
+    "explanation": "Infected dentin is highly demineralized, unremineralizable, lacks sensation, stains with acid red, and must be excavated. Affected dentin is intermediately demineralized, remineralizable, sensitive, and should be preserved.",
+    "keywords": ["infected dentin", "affected dentin", "caries excavation", "remineralization"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Caries Classification",
+    "id": "syn2_006",
+    "concept": "Types of Early Childhood Caries",
+    "explanation": "Rampant caries (Massler): ≥10 new lesions/year. Nursing bottle caries (Jacobi): affects maxillary incisors and molars, spares mandibular incisors due to tongue protection. Early childhood caries (Davis) is synonymous with maternally derived S. mutans disease (MDSMD).",
+    "keywords": ["rampant caries", "nursing bottle caries", "early childhood caries", "MDSMD", "maxillary incisors"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Trauma Management",
+    "id": "syn2_007",
+    "concept": "Trauma Management in Primary Incisors",
+    "explanation": "For uncomplicated crown fractures: smooth edges + fluoride. For pulp exposure: formocresol pulpotomy or pulpectomy. Intruded teeth are monitored for re-eruption unless permanent tooth bud is damaged. Avulsed primary teeth are not replanted; space maintenance is critical.",
+    "keywords": ["primary tooth trauma", "pulpotomy", "intrusion", "avulsion", "space maintainer"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Trauma Management",
+    "id": "syn2_008",
+    "concept": "Trauma Management in Permanent Incisors",
+    "explanation": "Enamel-dentin fractures: Ca(OH)₂ liner + composite. Pulp exposure with open apex: direct pulp capping, pulpotomy, or apexification. Closed apex: pulpectomy. Avulsed teeth should be replanted within 30 mins and splinted for 10–14 days.",
+    "keywords": ["permanent tooth trauma", "apexification", "replantation", "pulp capping", "splinting"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Diagnosis",
+    "id": "syn2_009",
+    "concept": "Vitality Testing Limitations",
+    "explanation": "Electric and thermal pulp tests assess nerve response, not true vitality (which depends on blood supply). False negatives occur with immature roots, calcifications, or temporary restorations. Laser Doppler flowmetry assesses actual pulp blood flow.",
+    "keywords": ["pulp vitality", "electric pulp test", "Laser Doppler", "false negative", "blood supply"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Radiography",
+    "id": "syn2_010",
+    "concept": "Full Mouth Survey Guidelines by Age",
+    "explanation": "1–3 yrs: 4 films (2 anterior IOPA + 2 bitewings). 3–6 yrs: 12 films. 6–12 yrs: 14 films. >12 yrs: 20 films (9 anterior + 8 posterior IOPA + 4 bitewings).",
+    "keywords": ["pediatric radiography", "IOPA", "bitewing", "full mouth survey", "age-based protocol"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Behavior Management",
+    "id": "syn2_011",
+    "concept": "Tell-Show-Do Technique",
+    "explanation": "Introduced by Addleson, this technique involves explaining a procedure (Tell), demonstrating it (Show), and then performing it (Do). Effective in children over 3 years old.",
+    "keywords": ["Tell-Show-Do", "Addleson", "behavior management", "pediatric dentistry", "anxiety reduction"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Behavior Management",
+    "id": "syn2_012",
+    "concept": "HOME Technique",
+    "explanation": "Hand Over Mouth Exercise (HOME), introduced by Evangeline Jordan, is used for healthy 3–6-year-olds who understand verbal commands. It combines voice control and physical restraint to manage negative behavior. Contraindicated in children <3 years or with disabilities.",
+    "keywords": ["HOME", "Evangeline Jordan", "physical restraint", "behavior management", "contraindications"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Child Psychology",
+    "id": "syn2_013",
+    "concept": "Major Psychological Theories in Pedodontics",
+    "explanation": "Freud (psychoanalytic), Erikson (psychosocial), Piaget (cognitive), Bandura (social learning), Pavlov (classical conditioning), Skinner (operant conditioning). These inform behavior guidance strategies.",
+    "keywords": ["Freud", "Erikson", "Piaget", "Bandura", "Pavlov", "Skinner", "child psychology", "behavior modification"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Cleft Lip and Palate",
+    "id": "syn2_014",
+    "concept": "Rule of 10 for Cleft Lip Repair",
+    "explanation": "Surgery is performed when: age = 10 weeks, weight = 10 lbs, hemoglobin = 10 g/dL, and WBC <10,000/mm³. Palate repair is ideally done between 12–18 months.",
+    "keywords": ["cleft lip", "rule of 10", "Millard", "palate repair", "craniofacial protocol"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Cleft Lip and Palate",
+    "id": "syn2_015",
+    "concept": "Dental Care Protocol for Cleft Patients",
+    "explanation": "Birth: feeding plate. 3–5 months: lip repair + palatal expansion. 12 months: palate repair. 2–8 years: preventive/restorative care. 8–15 years: bone grafting + orthodontics.",
+    "keywords": ["cleft protocol", "feeding plate", "palatal expansion", "bone grafting", "multidisciplinary care"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Pharmacological Management",
+    "id": "syn2_016",
+    "concept": "Conscious Sedation vs General Anesthesia",
+    "explanation": "Conscious sedation: patient awake, cooperative, no NPO, minimal monitoring. General anesthesia: single visit, uncooperative patients, requires NPO, ventilation, and pre-op investigations.",
+    "keywords": ["conscious sedation", "general anesthesia", "NPO", "pediatric sedation", "behavior management"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Pharmacological Management",
+    "id": "syn2_017",
+    "concept": "Common Sedative Agents in Pediatrics",
+    "explanation": "Oral: chloral hydrate (most common), midazolam, hydroxyzine. Inhalation: nitrous oxide (requires 100% O₂ post-procedure to prevent diffusion hypoxia). IM: ketamine, midazolam.",
+    "keywords": ["chloral hydrate", "nitrous oxide", "midazolam", "ketamine", "diffusion hypoxia"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Restorative Dentistry",
+    "id": "syn2_018",
+    "concept": "Stainless Steel Crowns (SSCs)",
+    "explanation": "Introduced by Humphrey. Indications: extensive caries, post-pulp therapy, hypoplastic teeth, high caries risk, space maintainer abutments. Composition: 67% iron, 17–19% chromium, 10–13% nickel.",
+    "keywords": ["stainless steel crown", "Humphrey", "SSC", "pediatric crown", "restoration"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Restorative Dentistry",
+    "id": "syn2_019",
+    "concept": "Pulpotomy Medicaments",
+    "explanation": "Formocresol (fixative, 1:5 Buckley’s formula), ferric sulfate (hemostatic), calcium hydroxide (preservative, but risk of internal resorption in primary teeth), and newer agents like glutaraldehyde or electrosurgery.",
+    "keywords": ["pulpotomy", "formocresol", "ferric sulfate", "Ca(OH)2", "Buckley’s formula"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Restorative Dentistry",
+    "id": "syn2_020",
+    "concept": "Root Canal Filling Materials for Primary Teeth",
+    "explanation": "Ideal materials are resorbable: Vitapex (Ca(OH)₂ + iodoform), KRI paste (iodoform-based), Maisto paste. Gutta-percha is contraindicated as it is non-resorbable.",
+    "keywords": ["Vitapex", "KRI paste", "pulpectomy", "resorbable filling", "primary teeth"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Caries Detection",
+    "id": "syn2_021",
+    "concept": "Modern Caries Detection Methods",
+    "explanation": "DIAGNOdent uses laser fluorescence (range: -9 to 99) for early detection. FOTI (Fiber Optic Transillumination) detects occlusal caries as dark shadows. Cariogram visually models caries risk factors.",
+    "keywords": ["DIAGNOdent", "FOTI", "Cariogram", "early caries detection", "fluorescence"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Preventive Dentistry",
+    "id": "syn2_022",
+    "concept": "Sugar Substitutes and Caries Risk",
+    "explanation": "Non-cariogenic sweeteners: xylitol, sorbitol, aspartame, saccharin. Xylitol inhibits S. mutans. Aspartame (NutraSweet) is 200x sweeter than sucrose; saccharin is 100x sweeter and calorie-free.",
+    "keywords": ["xylitol", "aspartame", "saccharin", "sugar substitutes", "caries prevention"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Anatomy and Development",
+    "id": "syn2_023",
+    "concept": "Primary vs Permanent Teeth Differences",
+    "explanation": "Primary teeth: smaller crowns, pronounced cervical bulge, thinner enamel, larger pulp chambers, roots flare widely to accommodate permanent successors. Enamel rods at cervix slope occlusally (vs gingivally in permanent teeth).",
+    "keywords": ["primary teeth", "deciduous teeth", "dental anatomy", "cervical bulge", "pulp chamber"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Space Maintenance",
+    "id": "syn2_024",
+    "concept": "Space Maintainers and Regainers",
+    "explanation": "Lip bumper and Hotz lingual arch distalize molars. Gerber appliance moves posteriors distally and anteriors mesially. Space maintainers are contraindicated in crowded arches.",
+    "keywords": ["space maintainer", "lip bumper", "Hotz lingual arch", "Gerber appliance", "distalization"]
+  },
+  {
+    "chapter": "Pedodontics",
+    "subtopic": "Child Abuse Recognition",
+    "id": "syn2_025",
+    "concept": "Child Abuse Syndromes",
+    "explanation": "Battered Child Syndrome (Kempe, 1962): fractures, retinal hemorrhages, failure to thrive. Munchausen by Proxy: factitious illness induced by caregiver (e.g., bleeding, diarrhea, fever from laxatives/contaminants).",
+    "keywords": ["child abuse", "Battered Child Syndrome", "Munchausen by Proxy", "Kempe", "factitious disorder"]
+  }
+]
