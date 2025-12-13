@@ -1,0 +1,14 @@
+numpy
+scikit-learn
+networkx
+matplotlib
+seaborn
+python-dotenv
+torch>=2.0.0
+transformers
+accelerate
+bitsandbytes
+sentence-transformers
+faiss-cpu
+gradio
+torch_geometric
