@@ -108,8 +108,9 @@ Launch the interactive learning dashboard:
 ```
 python3 app.py
 ```
-Open your browser to the local URL provided. You will see a website like this.
-![Learning Dashboard](images/Learning_dashboard.png)
+Open your browser to the local URL provided. 
+<!--You will see a website like this.
+![Learning Dashboard](images/Learning_dashboard.png)-->
 
 ### Visualizations
 
