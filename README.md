@@ -86,7 +86,7 @@ DentalQuest needs access to the Hugging Face Hub to download the **MedGemma-4b-i
     ```
 3. Save the file. The system will automatically load this token at startup using python-dotenv.
 
-⚠️ Note: Do not commit your `.env` file to GitHub or any version control system. It is already included in `.gitignore`
+Note: Do not commit your `.env` file to GitHub or any version control system. It is already included in `.gitignore`
 
 
 ### 4. Usage
