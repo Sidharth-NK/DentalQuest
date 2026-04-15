@@ -1,0 +1,14 @@
+# ============================================================
+# requirements/test.txt
+# Testing dependencies — used in CI/CD pipelines and local testing.
+# We don't have tests yet, but establishing this file now means
+# the right habit is in place before tests are written.
+# ============================================================
+
+# Inherits everything from base
+-r base.txt
+
+# --- Testing Framework ---
+pytest==8.2.2
+pytest-asyncio==0.23.7       # For testing async FastAPI endpoints (Phase 2)
+httpx==0.27.0                # Async HTTP client used by FastAPI's TestClient

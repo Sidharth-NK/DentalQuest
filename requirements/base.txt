@@ -1,0 +1,36 @@
+# ============================================================
+# requirements/base.txt
+# Runtime dependencies only — what the production server needs.
+# Every version is pinned. Do NOT add dev/training tools here.
+#
+# HOW TO UPDATE: Change the version, run pip install -r this file
+# in a clean venv, test everything works, then commit the change.
+# ============================================================
+
+# --- Core Python Utilities ---
+python-dotenv==1.0.1         # Loads .env files for secrets (HF_TOKEN, DB URL, etc.)
+numpy==1.26.4                # Numerical arrays; 1.x is required — numpy 2.x breaks many torch/sklearn internals
+
+# --- ML: Text Retrieval ---
+scikit-learn==1.4.2          # TF-IDF fallback retriever + cosine similarity
+sentence-transformers==2.7.0 # BioBERT encoder (wraps HuggingFace models cleanly)
+faiss-cpu==1.8.0             # Vector similarity search index
+# NOTE: Switch to faiss-gpu==1.8.0 when you deploy on a GPU server.
+# faiss-cpu and faiss-gpu are mutually exclusive — only one can be installed.
+
+# --- ML: LLM (MedGemma) ---
+# IMPORTANT: torch, transformers, and accelerate must be version-locked together.
+# This combination is validated. Don't upgrade one without testing the others.
+torch==2.3.1
+transformers==4.44.2
+accelerate==0.33.0
+bitsandbytes==0.43.3         # 4-bit quantization for MedGemma. Linux + CUDA only.
+                             # This WILL fail on Mac/Windows — that's expected.
+
+# --- Knowledge Graph ---
+networkx==3.3                # Graph construction, traversal, and community detection
+
+# --- Web Framework (to be added in Phase 2) ---
+# fastapi==0.111.0
+# uvicorn[standard]==0.30.1
+# pydantic==2.7.4

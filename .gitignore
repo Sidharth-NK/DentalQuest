@@ -1,6 +1,31 @@
+# Python
 __pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment — NEVER commit this
+venv/
+.venv/
+env/
+
+# Secrets — NEVER commit these
+.env
+*.env
+
+# Model artifacts (large binary files — store in cloud storage, not git)
 *.pkl
 *.pt
-.env
-.DS_Store
+*.bin
+models/
 
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Logs (will exist once we add structured logging)
+logs/
+*.log

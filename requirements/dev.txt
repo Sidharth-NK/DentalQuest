@@ -1,0 +1,22 @@
+# ============================================================
+# requirements/dev.txt
+# Developer tools — only installed on your local machine.
+# NEVER install this on a production server.
+# Includes base.txt implicitly via the -r directive below.
+# ============================================================
+
+# Inherits everything from base
+-r base.txt
+
+# --- GNN Training (offline, run once to generate embeddings) ---
+# torch_geometric version MUST match your torch version exactly.
+# For torch==2.3.1, use the following. Check https://pytorch-geometric.readthedocs.io/
+torch_geometric==2.5.3
+
+# --- Visualization (used in app.py and gnn_viz.py) ---
+matplotlib==3.9.0
+seaborn==0.13.2
+
+# --- Notebook / Experimentation ---
+jupyter==1.0.0
+ipykernel==6.29.4

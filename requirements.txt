@@ -1,15 +1,8 @@
-numpy
-scikit-learn
-networkx
-matplotlib
-seaborn
-python-dotenv
-torch>=2.0.0
-transformers
-accelerate
-bitsandbytes
-sentence-transformers
-faiss-cpu
-gradio
-torch_geometric
-
+# This file is intentionally minimal.
+# It exists for tools (like some CI systems) that default to looking for requirements.txt.
+#
+# Use the correct file for your context:
+#   Production server:   pip install -r requirements/base.txt
+#   Local development:   pip install -r requirements/dev.txt
+#   Running tests:       pip install -r requirements/test.txt
+-r requirements/base.txt
