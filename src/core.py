@@ -6,15 +6,15 @@ PRODUCTION CHANGES FROM PROTOTYPE:
   - MedGemma model is no longer loaded at import time. It is lazy-loaded on
     first use via the ModelManager singleton. This prevents OOM crashes when
     multiple server workers start simultaneously.
-  - All print() calls replaced with the standard `logging` module. In
-    production, logs are structured, filterable, and can be shipped to
-    log aggregators (e.g., Datadog, CloudWatch). print() cannot do this.
+  - All print() calls replaced with the standard `logging` module.
   - init_system() is now a module-level singleton. The KB/KG/Retriever are
     built once and reused across all requests.
   - generate_mcq_from_context() regex parsing is now non-crashing.
   - generate_formatted_answer() now has proper error handling.
   - Jaccard threshold in build_knowledge_graph raised from > 0.0 to >= 0.25
     to prevent a near-complete dense graph.
+  - All configuration now read from src.config.settings instead of
+    scattered os.getenv() calls throughout this file.
 """
 import os
 import json
@@ -25,41 +25,27 @@ import numpy as np
 import networkx as nx
 import torch
 from typing import List, Dict, Any, Tuple, Optional
-from dotenv import load_dotenv
 
 # ---------------------------------------------------------------------------
-# Logging setup
+# Configuration — single import, no scattered os.getenv() here
 # ---------------------------------------------------------------------------
-# WHY: Every production system needs structured logs. We configure this once
-# here at the top of the module. Other modules get a child logger via
-# logging.getLogger(__name__), which automatically inherits this config.
-# The format includes the timestamp, level, and the module name so you know
-# exactly which file emitted each log line.
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S",
-)
+# WHY: We import from src.config instead of calling os.getenv() directly.
+# This means:
+#   1. All env-var reading happens in ONE place (config.py).
+#   2. Validation already ran before this line — if config is broken,
+#      the process would have already exited. So here, settings is SAFE.
+#   3. Adding a new config variable = change config.py only, not every file.
+from src.config import settings
+
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# Config
+# Config — all values come from settings, not from os.getenv()
 # ---------------------------------------------------------------------------
-load_dotenv()
-HF_TOKEN = os.getenv("HF_TOKEN")
-
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "data")
-
+# These are module-level aliases for convenience inside this file.
+# The real values live in src/config.py.
 EMBED_MODEL_NAME = "dmis-lab/biobert-base-cased-v1.1"
-LLM_MODEL_ID = "google/medgemma-4b-it"
-
-# Jaccard threshold for keyword-overlap edges in the knowledge graph.
-# WHY: The original code used > 0.0 (any single shared keyword creates an
-# edge). With common dental terms like "denture" shared across many concepts,
-# this produces a near-complete dense graph. A threshold of 0.25 means at
-# least 1/4 of the combined keyword set must overlap — a meaningful signal.
-KG_JACCARD_THRESHOLD = 0.25
+LLM_MODEL_ID     = "google/medgemma-4b-it"
 
 # ---------------------------------------------------------------------------
 # Optional dependency checks
@@ -126,7 +112,7 @@ class ModelManager:
 
     def _load(self):
         """Actually loads MedGemma. Called exactly once."""
-        if not HF_TOKEN:
+        if not settings.HF_TOKEN:
             logger.warning("HF_TOKEN not set — MedGemma disabled.")
             self._available = False
             return
@@ -147,9 +133,9 @@ class ModelManager:
                 model_kwargs["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True)
 
             self._model = AutoModelForImageTextToText.from_pretrained(
-                LLM_MODEL_ID, token=HF_TOKEN, **model_kwargs
+                LLM_MODEL_ID, token=settings.HF_TOKEN, **model_kwargs
             )
-            self._processor = AutoProcessor.from_pretrained(LLM_MODEL_ID, token=HF_TOKEN)
+            self._processor = AutoProcessor.from_pretrained(LLM_MODEL_ID, token=settings.HF_TOKEN)
             self._available = True
             logger.info("MedGemma loaded successfully.")
 
@@ -177,7 +163,12 @@ def normalize_text(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "").strip())
 
 
-def load_all_jsons(data_dir: str = DATA_DIR) -> List[Dict[str, Any]]:
+def load_all_jsons(data_dir: str = "") -> List[Dict[str, Any]]:
+    # Default to settings.DATA_DIR. We don't use it as the argument default
+    # directly because argument defaults are evaluated at function-definition
+    # time (module import), before settings is guaranteed to be ready.
+    if not data_dir:
+        data_dir = settings.DATA_DIR
     files = glob.glob(os.path.join(data_dir, "*.json"))
     if not files:
         logger.warning(f"No .json files found in {data_dir}")
@@ -248,7 +239,7 @@ def build_knowledge_graph(kb: List[Dict[str, Any]]) -> nx.Graph:
             if ka and kb_set:
                 union = ka | kb_set
                 jacc = len(ka & kb_set) / len(union) if union else 0.0
-                if jacc >= KG_JACCARD_THRESHOLD:
+                if jacc >= settings.KG_JACCARD_THRESHOLD:
                     G.add_edge(
                         a["concept"], b["concept"],
                         relation="keyword_overlap",
@@ -451,10 +442,20 @@ ANS: [Correct option letter, one of A/B/C/D]
         # Non-crashing regex parsing
         # WHY: re.search returns None if the pattern isn't found. Calling
         # .group(1) on None raises AttributeError. We check for None first
-        # and fall back gracefully, logging the raw output so we can debug
-        # the prompt if MedGemma changes its output format.
+        # and fall back gracefully.
+        #
+        # BUG FIX — re.MULTILINE:
+        # MedGemma's output is a multi-line string, e.g.:
+        #   Q: What is ...
+        #   A: Option one
+        #   B: Option two
+        # Without re.MULTILINE, the ^ anchor only matches the start of the
+        # ENTIRE string, not the start of each line. So ^A:, ^B: etc. would
+        # never match anything except if A: was the very first character.
+        # re.MULTILINE makes ^ match the start of EVERY line — which is
+        # what we actually want here.
         def extract(pattern: str, text: str) -> Optional[str]:
-            m = re.search(pattern, text, re.IGNORECASE)
+            m = re.search(pattern, text, re.IGNORECASE | re.MULTILINE)
             return m.group(1).strip() if m else None
 
         q   = extract(r"Q:\s*(.*)", text)
@@ -481,6 +482,12 @@ ANS: [Correct option letter, one of A/B/C/D]
             "question": q,
             "options": [a, b, c, d],
             "answer": opts.get(ans, a),
+            # correct_letter — the A/B/C/D key of the right answer.
+            # WHY: The UI needs this to highlight the correct radio button.
+            # Without it, the UI has to do a fragile text-equality comparison
+            # between `answer` and each option string (breaks if there's any
+            # whitespace difference). The letter is unambiguous.
+            "correct_letter": ans,
             "is_fallback": False,
         }
 
@@ -562,6 +569,22 @@ def init_system() -> Dict[str, Any]:
         kb = build_flat_kb(entries)
         kg = build_knowledge_graph(kb)
         retriever = Retriever(kb)
+
+        # Auto-load GNN embeddings if they exist.
+        # WHY: Previously, even after running `python -m src.gnn_train`,
+        # the app still used plain BioBERT embeddings because init_system()
+        # never called load_gnn_embeddings(). Now it checks automatically.
+        # If the file doesn't exist yet (first run), it silently skips.
+        gnn_path = os.path.join(settings.MODELS_DIR, "gcn_enhanced_embeddings.pkl")
+        if os.path.exists(gnn_path):
+            logger.info(f"Found GNN embeddings at {gnn_path} — loading...")
+            retriever.load_gnn_embeddings(gnn_path)
+        else:
+            logger.info(
+                "No GNN embeddings found. Using BioBERT embeddings. "
+                "Run `python -m src.gnn_train` to generate them."
+            )
+
         _SYSTEM = {"kb": kb, "kg": kg, "retriever": retriever}
         logger.info("System components ready.")
 
