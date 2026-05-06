@@ -1,26 +1,11 @@
 """
-src/config.py
 Central configuration module for DentalQuest.
-
-WHAT THIS FILE DOES:
-    1. Reads all environment variables in one place.
-    2. Validates that required variables are present and paths exist.
-    3. Exposes a single `settings` object that every other module imports.
-    4. Calls validate() at import time — so the server fails immediately
-       at startup if config is broken, not silently 10 minutes later when
-       a user triggers the broken code path.
-
-PRODUCTION PRINCIPLE — "Fail loud at boot, not silent at runtime":
-    Bad:  Server starts. User asks a question. Server returns empty answer.
-          You have no idea why. You spend 2 hours debugging.
-    Good: Server refuses to start. Prints exactly what's wrong. You fix it
-          in 2 minutes and restart.
-
-HOW OTHER MODULES USE THIS:
-    # Instead of scattered os.getenv() calls everywhere:
-    from src.config import settings
-    token = settings.HF_TOKEN
-    data_dir = settings.DATA_DIR
+1. Reads all environment variables in one place.
+2. Validates that required variables are present and paths exist.
+3. Exposes a single `settings` object that every other module imports.
+4. Calls validate() at import time — so the server fails immediately
+    at startup if config is broken, not silently 10 minutes later when
+    a user triggers the broken code path.
 """
 
 import os
@@ -29,15 +14,9 @@ import logging
 from dataclasses import dataclass, field
 from dotenv import load_dotenv
 
-# Load the .env file before we read any env vars.
-# python-dotenv reads the file and sets the variables into os.environ,
-# so all subsequent os.getenv() calls will see these values.
-# If .env doesn't exist, this is a no-op (won't crash).
 load_dotenv()
 
-# ---------------------------------------------------------------------------
-# The Settings dataclass
-# ---------------------------------------------------------------------------
+
 # A dataclass is Python's clean way to define a plain data-holding class.
 # It auto-generates __init__, __repr__, and __eq__ for you.
 #
@@ -50,7 +29,6 @@ load_dotenv()
 
 @dataclass
 class Settings:
-    # ---- Required ----
     # These MUST be set. validate() will abort startup if they're missing.
     HF_TOKEN: str
 
