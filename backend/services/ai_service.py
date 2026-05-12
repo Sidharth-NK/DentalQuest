@@ -69,6 +69,58 @@ class ModelManager:
 
 
 # ---------------------------------------------------------------------------
+# Template-based fallback question generator (when MedGemma is offline)
+# ---------------------------------------------------------------------------
+def _generate_fallback_question(concept_name: str, explanation: str, all_concepts: list) -> dict:
+    """Build a reasonable MCQ from concept data without an LLM."""
+    # Truncate explanation to first 2 sentences for the question stem
+    sentences = re.split(r'(?<=[.!?])\s+', explanation)
+    if len(sentences) >= 2:
+        # Use a fill-in-the-blank style
+        key_sentence = sentences[0]
+        question = f"Regarding {concept_name}, which of the following statements is correct?"
+        correct_option = sentences[0][:120] + ("…" if len(sentences[0]) > 120 else "")
+    else:
+        question = f"Which of the following best describes {concept_name}?"
+        correct_option = explanation[:120] + ("…" if len(explanation) > 120 else "")
+
+    # Pick 3 distractor explanations from other concepts
+    other_concepts = [c for c in all_concepts if c.get("name", c.get("concept", "")) != concept_name]
+    distractors = []
+    if other_concepts:
+        sampled = random.sample(other_concepts, min(3, len(other_concepts)))
+        for s in sampled:
+            expl = s.get("explanation", "")
+            distractors.append(expl[:120] + ("…" if len(expl) > 120 else ""))
+
+    # Pad if needed
+    while len(distractors) < 3:
+        distractors.append("None of the above")
+
+    # Shuffle options and track correct answer
+    options = [correct_option] + distractors[:3]
+    correct_idx = 0
+    combined = list(enumerate(options))
+    random.shuffle(combined)
+
+    labels = ["A", "B", "C", "D"]
+    option_dict = {}
+    correct_letter = "A"
+    for i, (orig_idx, text) in enumerate(combined):
+        option_dict[labels[i]] = text
+        if orig_idx == correct_idx:
+            correct_letter = labels[i]
+
+    return {
+        "question": question,
+        "options": option_dict,
+        "correct_answer": correct_letter,
+        "explanation": explanation,
+        "concept_name": concept_name,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Public helpers
 # ---------------------------------------------------------------------------
 
@@ -85,13 +137,12 @@ def get_retriever(chapter_slug: str):
     system = mm.system
     kb = system["kb"]
 
-    # Filter KB entries for this chapter
     chapter_kb = [e for e in kb if e.get("chapter", "").lower() == chapter_slug.lower()]
 
     if chapter_kb:
         retriever = Retriever(chapter_kb)
     else:
-        logger.warning("No KB entries for chapter '%s' — using global retriever.", chapter_slug)
+        logger.warning("No KB entries for '%s' — using global retriever.", chapter_slug)
         retriever = system["retriever"]
 
     mm._retrievers[chapter_slug] = retriever
@@ -99,8 +150,8 @@ def get_retriever(chapter_slug: str):
 
 
 def generate_questions(chapter_slug: str, num_questions: int = 10) -> List[dict]:
-    """Generate MCQs for the given chapter using RAG."""
-    from backend.core.core import generate_mcq_from_context
+    """Generate MCQs for the given chapter using RAG + LLM or fallback."""
+    from backend.core.core import generate_mcq_from_context, GENERATOR_AVAILABLE
 
     retriever = get_retriever(chapter_slug)
     kb = retriever.kb
@@ -108,56 +159,65 @@ def generate_questions(chapter_slug: str, num_questions: int = 10) -> List[dict]
     if not kb:
         return []
 
-    # Get all concepts for this chapter from Supabase to pick from
-    concepts_res = supabase.table("concepts") \
-        .select("id, name, explanation, chapters!inner(slug)") \
-        .eq("chapters.slug", chapter_slug) \
-        .execute()
-    
-    chapter_concepts = concepts_res.data
-    if not chapter_concepts:
-        logger.warning("No concepts found in Supabase for chapter %s", chapter_slug)
-        # Fallback to KB if DB query fails or is empty
-        selected_concepts = random.sample(kb, min(num_questions, len(kb)))
-    else:
-        selected_concepts = random.sample(chapter_concepts, min(num_questions, len(chapter_concepts)))
+    # Get concepts from Supabase for this chapter
+    ch_res = supabase.table("chapters").select("id").eq("slug", chapter_slug).single().execute()
+    chapter_id = ch_res.data["id"] if ch_res.data else None
 
+    all_concepts = []
+    if chapter_id:
+        concepts_res = supabase.table("concepts").select("id, name, explanation").eq("chapter_id", chapter_id).execute()
+        all_concepts = concepts_res.data or []
+
+    # Use KB entries if Supabase query returns empty
+    if not all_concepts:
+        all_concepts = [{"name": e["concept"], "explanation": e["explanation"]} for e in kb]
+
+    selected = random.sample(all_concepts, min(num_questions, len(all_concepts)))
     final_questions: List[dict] = []
-    
-    for concept_entry in selected_concepts:
-        concept_name = concept_entry.get("name") or concept_entry.get("concept")
-        base_explanation = concept_entry.get("explanation")
-        
-        # 1. Retrieve top-3 similar context chunks
-        indices = retriever.retrieve(concept_name, top_k=3)
-        # Convert list of (index, score) to list of indices
-        idx_list = [i for i, score in indices]
-        rag_context = retriever.get_context(idx_list)
-        
-        # Use RAG context if found, otherwise fallback to base explanation
-        context = rag_context if rag_context else base_explanation
 
-        # 2. Call generator
-        def attempt_gen(extra_instr=""):
-            raw = generate_mcq_from_context(concept_name, context + "\n" + extra_instr)
-            # Combine question and options for parsing if needed
-            full_text = f"{raw.get('question', '')} {raw.get('options', '')} {raw.get('answer', '')}"
-            parsed = parse_mcq_output(full_text)
-            return raw, parsed
+    for entry in selected:
+        concept_name = entry.get("name") or entry.get("concept")
+        explanation = entry.get("explanation", "")
 
-        raw, parsed = attempt_gen()
-
-        # 3. Retry once with slightly modified prompt if parsing fails
-        if not parsed["parsed"]:
-            logger.info("Parse failed for %s, retrying with explicit format instruction...", concept_name)
-            raw, parsed = attempt_gen(extra_instr="Format your answer as: ANS: A")
-
-        if not parsed["parsed"]:
-            logger.warning("Generation failed twice for %s, skipping.", concept_name)
+        if not GENERATOR_AVAILABLE:
+            # Fallback: generate from template
+            q = _generate_fallback_question(concept_name, explanation, all_concepts)
+            final_questions.append(q)
             continue
 
-        options = raw.get("options", ["A", "B", "C", "D"])
-        # Ensure we have 4 options
+        # LLM path: retrieve context and generate
+        indices = retriever.retrieve(concept_name, top_k=3)
+        idx_list = [i for i, score in indices]
+        rag_context = retriever.get_context(idx_list)
+        context = rag_context if rag_context else explanation
+
+        raw = generate_mcq_from_context(concept_name, context)
+
+        # Try to get answer from the raw dict first, then parse
+        answer = raw.get("answer")
+        if answer and len(answer) == 1 and answer in "ABCD":
+            correct_answer = answer
+        else:
+            full_text = f"{raw.get('question', '')} ANS: {raw.get('answer', '')}"
+            parsed = parse_mcq_output(full_text)
+            if not parsed["parsed"]:
+                # Retry
+                raw = generate_mcq_from_context(concept_name, context + "\nFormat your answer as: ANS: A")
+                answer = raw.get("answer")
+                if answer and len(answer) == 1 and answer in "ABCD":
+                    correct_answer = answer
+                else:
+                    parsed = parse_mcq_output(f"{raw.get('question', '')} ANS: {raw.get('answer', '')}")
+                    if not parsed["parsed"]:
+                        # Use fallback
+                        q = _generate_fallback_question(concept_name, explanation, all_concepts)
+                        final_questions.append(q)
+                        continue
+                    correct_answer = parsed["answer"]
+            else:
+                correct_answer = parsed["answer"]
+
+        options = raw.get("options", ["N/A", "N/A", "N/A", "N/A"])
         if len(options) < 4:
             options = (options + ["N/A"] * 4)[:4]
 
@@ -169,8 +229,8 @@ def generate_questions(chapter_slug: str, num_questions: int = 10) -> List[dict]
                 "C": options[2],
                 "D": options[3],
             },
-            "correct_answer": parsed["answer"],
-            "explanation": base_explanation, # Use the specific explanation for the concept as feedback
+            "correct_answer": correct_answer,
+            "explanation": explanation,
             "concept_name": concept_name,
         })
 

@@ -21,7 +21,7 @@ async def get_user_progress(current_user: dict = Depends(get_current_user)):
         sessions_res = supabase.table("quiz_sessions") \
             .select("*, chapters(slug, title)") \
             .eq("user_id", current_user["id"]) \
-            .order("created_at", desc=True) \
+            .order("started_at", desc=True) \
             .execute()
 
         # 3. Group by chapter
@@ -59,7 +59,7 @@ async def get_user_progress(current_user: dict = Depends(get_current_user)):
             
             progress_map[ch_slug]["sessions"].append({
                 "id": sess["id"],
-                "created_at": sess["created_at"],
+                "started_at": sess["started_at"],
                 "completed_at": sess["completed_at"],
                 "score": sess["score"]
             })

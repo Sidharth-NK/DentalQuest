@@ -5,9 +5,12 @@ All other services import `supabase` from here.
 """
 import os
 import logging
+from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv()
+# Load .env from backend/ directory regardless of working directory
+_ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
+load_dotenv(_ENV_PATH)
 logger = logging.getLogger("dentalquest.supabase")
 
 _SUPABASE_URL = os.getenv("SUPABASE_URL")

@@ -87,7 +87,7 @@ async def get_chapter_detail(slug: str, current_user: dict = Depends(get_current
             .select("*") \
             .eq("user_id", current_user["id"]) \
             .eq("chapter_id", chapter["id"]) \
-            .order("created_at", desc=True) \
+            .order("started_at", desc=True) \
             .limit(1) \
             .execute()
         

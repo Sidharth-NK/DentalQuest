@@ -61,12 +61,12 @@ try:
     if device == "cuda":
         model_kwargs['quantization_config'] = BitsAndBytesConfig(load_in_4bit=True)
 
-    if HF_TOKEN:
-        GEN_MODEL = AutoModelForImageTextToText.from_pretrained(MODEL_ID, token=HF_TOKEN, **model_kwargs)
-        GEN_PROCESSOR = AutoProcessor.from_pretrained(MODEL_ID, token=HF_TOKEN)
-    else:
+    if not HF_TOKEN:
         GENERATOR_AVAILABLE = False
         print("[WARN] HF_TOKEN missing. MedGemma disabled.")
+    elif device != "cuda":
+        GENERATOR_AVAILABLE = False
+        print("[WARN] No CUDA available. MedGemma requires GPU — disabled.")
 except Exception as e:
     GENERATOR_AVAILABLE = False
     print(f"[WARN] MedGemma failed to load: {e}")
