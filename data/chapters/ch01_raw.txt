@@ -1,0 +1,684 @@
+
+--- Page 1 ---
+
+CHAPTER 1 
+The Genesis and Evolution of Cone-Beam 
+Computed Tomography
+
+Chapter Objectives
+
+On completion of this chapter, the reader should be able to:
+• Trace the mathematical origins of CT reconstruction from the Radon Transform 
+(1917) through Cormack and Hounsfield, and explain the significance of the 1979 
+Nobel Prize in Physiology or Medicine.
+• Describe the role of EMI Ltd. and its revenue from The Beatles in funding the 
+research environment that led to the first clinical CT scanner.
+• Explain the Feldkamp-Davis-Kress (FDK) algorithm: its industrial origins at Ford 
+Motor Company, why it is mathematically approximate, and why it remains the 
+standard reconstruction method in commercial CBCT systems.
+• Compare image intensifier and flat-panel detector technologies and explain why the 
+transition between them is considered the most significant technological advance in 
+CBCT history.
+• Describe the individual contributions of Mozzo and Tacconi, Yoshinori Arai, Milan 
+Sukovic, and Rebecca Fahrig to the clinical and commercial development of CBCT.
+• Describe the specific contribution of QR s.r.l. and the NewTom product line to the 
+commercialisation of dental CBCT, including the clinical and engineering significance 
+of the NewTom 9000 and its successors.
+• Describe the four generational phases of CBCT technology, characterising each by 
+detector type, scan time, field-of-view flexibility, and principal clinical limitation.
+CBCT did not emerge from a single breakthrough. Its development depended on prior advances 
+in mathematics, detector physics, and industrial engineering, each of which was contributed 
+independently and in different decades before the technology could be assembled into a clinically 
+usable system. This chapter traces that sequence of contributions, from the mathematical 
+foundations of the early twentieth century to the commercially deployed systems in use today.
+The Road to CBCT: Mathematical and Historical Foundations
+
+1.0.1 The Radon Transform (1917)
+
+The mathematical basis for all CT and CBCT reconstruction was published in 1917 by the 
+Austrian mathematician Johann Radon. In a paper submitted to the proceedings of the Royal 
+Saxon Academy of Sciences, Radon described a mathematical operation — now called the 
+Radon Transform — by which a two-dimensional object could be reconstructed from its 
+complete set of line integral projections taken at different angles. Radon was working on a 
+problem in pure mathematics and had no medical application in mind. The clinical application of 
+his theorem would not occur for more than five decades.
+
+--- Page 2 ---
+
+Definition: The Radon Transform
+A mathematical operation that reconstructs a two-dimensional (or three-dimensional) object 
+from the complete set of its line integral projections at different angles. First described by 
+Johann Radon in 1917. 
+Clinical relevance: All CT and CBCT reconstruction algorithms are implementations of the 
+inverse Radon Transform. The mathematical problem Radon solved in 1917 is the same 
+problem a CBCT machine solves computationally every time it generates a volume from its 
+projection images.
+
+Did You Know?
+Radon's 1917 paper received little attention for more than fifty years after publication. CT 
+reconstruction algorithms now in clinical use trace their mathematical lineage directly to that 
+paper, which predates penicillin, commercial television, and the first transatlantic flight.
+
+1.0.2 Cormack and Hounsfield
+
+In the early 1960s, Allan McLeod Cormack, a South African physicist at Tufts University, 
+independently derived a mathematical method for reconstructing images from projection data. 
+Cormack had no background in radiology; his involvement arose from part-time work at Groote 
+Schuur Hospital in Cape Town, where he identified that existing X-ray techniques did not allow 
+reliable measurement of tissue attenuation coefficients. He published his method in the Journal 
+of Applied Physics in 1963. The paper attracted minimal attention at the time.
+
+Did You Know?
+Cormack's 1963 paper was cited twice in the decade after publication — both times by 
+Cormack himself. One response he did receive came from a Swiss avalanche research 
+centre, which recognised a parallel mathematical problem in mapping snow density from 
+surface readings. Cormack and Hounsfield shared the Nobel Prize in Physiology or 
+Medicine in 1979 despite never having collaborated or communicated with each other 
+before the award.
+
+Historical Note: EMI, The Beatles, and the First CT Scanner
+Godfrey Newbold Hounsfield was a research engineer at EMI Ltd. (Electric and Musical 
+Industries) in Hayes, England. During the 1960s, EMI was generating substantial profits 
+from its music division, principally from the international sales of Beatles recordings. The 
+company used these profits to fund a broad research and development programme that 
+allowed engineers considerable freedom to work on projects unrelated to the core business.
+Hounsfield used this environment to develop the first practical CT scanner. His earliest 
+prototypes used a lathe bed and a gamma-ray source, and he reconstructed test images 
+from a preserved human brain obtained from a nearby hospital.
+
+--- Page 3 ---
+
+The first clinical CT scan was performed on 1 October 1971 at Atkinson Morley Hospital, 
+Wimbledon. The patient had a suspected brain tumour; the scan showed a dark circular 
+cyst, confirmed at subsequent surgery. Hounsfield was awarded the Nobel Prize in 
+Physiology or Medicine in 1979 jointly with Cormack. The unit of CT attenuation — the 
+Hounsfield Unit (HU) — bears his name and is in daily clinical use worldwide.
+
+Did You Know?
+Hounsfield received the Nobel Prize in 1979 without a conventional university degree. His 
+highest qualification was an HNC (Higher National Certificate) from a polytechnic. He is 
+among the very few Nobel laureates who did not hold a university degree at the time of the 
+award.
+
+1.1 The Precursors: Mathematical and Industrial Foundations
+
+The core computational challenge in CBCT is reconstruction: converting a set of two-
+dimensional projection images, acquired at successive angles around the patient, into a three-
+dimensional volumetric dataset. A practical algorithm for this was published in 1984 by Lee 
+Feldkamp, Larry Davis, and James Kress, who were engineers at the Ford Motor Company in 
+Michigan. The algorithm — the Feldkamp-Davis-Kress (FDK) algorithm — was developed for 
+industrial non-destructive testing of manufactured parts, not for medical imaging.
+
+Definition: The Feldkamp-Davis-Kress (FDK) Algorithm
+A filtered back-projection reconstruction algorithm for cone-beam geometry, published by 
+Feldkamp, Davis, and Kress in the Journal of the Optical Society of America A in 1984. It 
+reconstructs a three-dimensional volume from a set of two-dimensional projection images 
+acquired with a cone-shaped X-ray beam along a circular source trajectory. 
+The algorithm is mathematically approximate: a single circular acquisition orbit does not 
+satisfy the data-sufficiency conditions for exact cone-beam reconstruction. In practice, this 
+approximation introduces minor image artefacts at the top and bottom of the reconstructed 
+volume but does not affect diagnostic image quality in the central region of the field of view, 
+which is the clinically relevant area in dental CBCT.
+The FDK algorithm remains the standard reconstruction method in commercially available 
+dental CBCT systems. Modern implementations incorporate GPU acceleration, noise-
+reduction filtering, and scatter correction, but the underlying mathematical framework is 
+unchanged from the 1984 publication.
+
+Did You Know?
+The FDK algorithm was published in an optics journal, not a medical journal, and its authors 
+were automotive engineers, not radiologists. The fact that it became the computational 
+foundation of a medical imaging modality used by millions of patients each year is an
+
+--- Page 4 ---
+
+example of applied mathematics finding its most significant use in an entirely different field 
+from the one in which it was developed.
+
+1.2 The Enabling Technology: The Flat-Panel Detector
+
+The FDK algorithm requires a large-area digital detector capable of capturing two-dimensional 
+projection images in rapid succession as the X-ray source rotates around the patient. Early 
+CBCT prototypes used image intensifier (II) and CCD camera systems — the only large-area 
+digital detection technology available in the mid-1990s. Image intensifiers convert X-ray photons 
+to visible light via a photocathode and accelerating electrodes; the resulting light image is then 
+recorded by a CCD video camera and digitised. This approach introduced several practical 
+limitations.
+Image intensifiers produce measurable geometric distortion across the image field, including 
+pincushion distortion and S-distortion, which require software correction before images can be 
+used for measurement. They have a limited dynamic range, are sensitive to external magnetic 
+fields, and are physically bulky. Their efficiency as X-ray detectors is lower than that of modern 
+solid-state detectors.
+The flat-panel detector (FPD), developed during the 1990s, addressed these limitations. An 
+FPD is a solid-state large-area detector built on a matrix of amorphous silicon (a-Si) thin-film 
+transistors and photodiodes, coated with a scintillator layer — typically caesium iodide (CsI). X-
+ray photons are absorbed by the scintillator, which emits visible light proportional to the 
+absorbed dose; this light is detected by the underlying photodiode matrix and read out digitally. 
+The FPD is compact, produces no geometric distortion, has a wide dynamic range, and requires 
+no warm-up time. Its adoption in CBCT systems from the early 2000s onwards replaced the 
+image intensifier entirely and established the detector architecture used in all current 
+commercial systems.
+
+Definition: Flat-Panel Detector (FPD)
+A solid-state large-area digital X-ray detector. X-ray photons interact with a scintillator layer 
+(typically CsI), producing visible light that is detected by an amorphous silicon (a-Si) thin-film 
+transistor photodiode matrix and read out as a digital image. 
+Advantages over image intensifiers: no geometric distortion; wider dynamic range; compact 
+and rigid construction; no sensitivity to magnetic fields; no warm-up requirement; direct 
+digital output. 
+Current use: All commercially available dental CBCT systems use flat-panel detectors. The 
+transition from image intensifier to FPD technology in the early 2000s is the single most 
+significant detector advance in the history of dental CBCT.
+
+Did You Know?
+The amorphous silicon thin-film transistor technology used in flat-panel X-ray detectors is 
+the same technology used in liquid crystal display (LCD) screens. The detector in a modern
+
+--- Page 5 ---
+
+dental CBCT unit and the screen of a laptop computer share the same fundamental 
+semiconductor architecture.
+
+1.3 The Clinical Pioneers: From Prototype to Practice
+
+With a workable reconstruction algorithm and, by the mid-1990s, usable large-area digital 
+detectors, several research groups and companies independently developed CBCT prototypes 
+for clinical use. The following sections describe the principal contributors.
+Role of Mozzo and Tacconi
+In the mid-1990s, Mozzo, Tacconi, and Procacci at the University of Verona developed one of 
+the earliest CBCT prototypes designed for head and neck imaging. Their system used an image 
+intensifier and CCD camera as the detector. Their 1998 paper in European Radiology, "A new 
+volumetric CT machine for dental imaging based on the cone-beam technique: Preliminary 
+results", reported that the system could produce three-dimensional images of the maxillofacial 
+skeleton at radiation doses substantially lower than conventional medical CT. This was the first 
+published clinical demonstration that dedicated cone-beam CT could be a practical tool for 
+dental and maxillofacial diagnosis.
+<image: DeviceRGB, width: 281, height: 249, bpc: 8>
+Professor Pierluigi Mozzo
+Role of QR s.r.l. and the NewTom Brand
+QR s.r.l. (Quantitative Radiology s.r.l.), a company based in Verona, Italy, was established to 
+develop and commercialise the cone-beam volumetric imaging technology arising from the 
+research of Mozzo, Tacconi, and their colleagues. The company marketed its products under 
+the brand name NewTom. QR s.r.l. brought the first commercially available dental CBCT 
+scanner to market, and its product development over the following two decades tracks the 
+principal technological transitions in the field.
+
+<image:page5_img1>
+
+--- Page 6 ---
+
+The NewTom 9000
+The NewTom 9000 became commercially available in Europe in 1996–1997, making it the first 
+dedicated dental CBCT scanner to reach the market. Its design reflected the detector 
+technology available at the time. It used the following design
+• Patient position — supine: Patients lay on a motorised table with their head positioned 
+within a large gantry ring. The supine design was necessary because of the weight and 
+bulk of the image intensifier and its associated components. This configuration was 
+similar to that of a conventional medical CT scanner and required a purpose-built 
+installation, which limited the machine to hospitals and large specialist centres.
+• Detector — image intensifier and CCD camera: A 9-inch image intensifier tube was 
+coupled to a CCD video camera. This was the standard large-area digital detection 
+approach of the period. It introduced the geometric distortions and dynamic range 
+limitations described in Section 1.2, and required correction software to produce usable 
+images.
+• X-ray beam — pulsed: The X-ray beam was pulsed in synchrony with the CCD camera 
+frame rate, so that radiation was only produced during actual image capture. This 
+reduced total dose relative to a continuously-on beam.
+• Scan time — approximately 70 seconds: A complete 360° rotation required 
+approximately 70 seconds, which placed high demands on patient cooperation. Motion 
+artefacts were a consistent clinical challenge, particularly in paediatric patients.
+• Field of view — fixed: The NewTom 9000 offered a single, fixed field of view. There 
+was no option to restrict imaging to a smaller anatomical region.
+
+Did You Know?
+Because the NewTom 9000 required a supine patient and a large shielded room, dental 
+CBCT examinations in the late 1990s were routinely performed in hospital radiology 
+departments rather than in dental practices. Patients were referred for CBCT in the same 
+way they were referred for medical CT. The transition to upright compact systems, which 
+allowed installation in dental operatories, did not occur until the second-generation NewTom 
+units.
+FDA Clearance and Entry into the United States Market
+The NewTom 9000 received FDA 510(k) clearance in 2001, becoming the first dental CBCT 
+system approved for clinical use in the United States. Prior to this clearance, the technology had 
+been available only in Europe. The US approval opened the largest dental equipment market in 
+the world to cone-beam volumetric imaging and drew the attention of competing manufacturers, 
+several of whom began development programmes for their own CBCT systems in the early 
+2000s.
+The NewTom 3G, introduced in the early 2000s, replaced the image intensifier with an 
+amorphous silicon flat-panel detector. This change addressed the principal technical 
+limitations of the NewTom 9000: geometric distortion was eliminated, dynamic range increased, 
+and dose efficiency improved. The NewTom 3G was also redesigned for upright patient
+
+--- Page 7 ---
+
+positioning — patients sat or stood within the gantry rather than lying on a table. This change 
+in patient position had practical consequences for installation requirements and clinical 
+workflow.
+The clinical and practical effects of the shift from supine to upright positioning were as follows:
+1. Reduced installation requirements: An upright unit could be installed in a standard
+dental operatory or dedicated dental radiology room rather than in a purpose-built 
+hospital radiology suite. This removed the infrastructure barrier that had confined first-
+generation systems to large specialist institutions.
+2. Natural head position imaging: Acquiring images with the patient upright, in their
+habitual head posture, has diagnostic relevance in orthodontics and orthognathic 
+surgical planning. Supine positioning alters the postural relationship of the mandible to 
+the cranial base and changes the spatial position of the condyles within the glenoid 
+fossae, which can introduce systematic errors in cephalometric analysis and surgical 
+planning.
+3. Patient acceptability: Upright positioning, particularly in open-gantry designs, is better
+tolerated by claustrophobic patients, children, and patients who cannot comfortably lie 
+flat for 70 seconds. Patient cooperation rates, and therefore image quality, improved as 
+a result.
+4. Clinical workflow: Positioning and repositioning a patient at an upright unit is faster
+than the supine procedure, contributing to shorter appointment times.
+
+Definition: The NewTom Product Lineage
+NewTom 9000 (1996–97): First commercial dental CBCT scanner. Supine patient position. 
+Image intensifier and CCD camera detector. Fixed field of view. Scan time approximately 70 
+seconds. First FDA clearance for dental CBCT (2001).
+NewTom 3G (early 2000s): Replaced image intensifier with amorphous silicon flat-panel 
+detector. Upright patient positioning introduced. Improved image quality and dose efficiency. 
+Established FPD as the standard detector architecture for dental CBCT. 
+NewTom 5G / VGi / VGi EVO (2010s): Variable field of view; panoramic radiograph 
+integration; improved reconstruction software; scan times of 10–18 seconds. 
+NewTom Go / Giano / Evo XL (present): AI-assisted workflows; expanded FOV up to 18×16 
+cm; sub-10-second acquisition; optional integrated facial surface scanning.
+Market Impact
+By demonstrating that a dedicated dental CBCT unit could sustain commercial production and 
+clinical adoption, QR s.r.l. established the dental CBCT scanner as a distinct product category. 
+This prompted other established dental imaging manufacturers to develop their own systems. 
+Planmeca (Finland), Carestream (USA), Dentsply Sirona (Germany), Vatech (South Korea), 
+Instrumentarium, and KaVo all entered the dental CBCT market in the years following the 
+NewTom's commercial establishment. The i-CAT system, which achieved the widest adoption in 
+North America in the mid-2000s, was developed partly in response to the market that the 
+NewTom had demonstrated.
+
+--- Page 8 ---
+
+.
+
+Historical Note: Verona and the Origins of Dental CBCT
+The first commercial dental CBCT scanner was produced not in a major medical device 
+manufacturing centre but in Verona, a mid-sized city in northern Italy. Verona sits within a 
+northern Italian industrial zone characterised by specialised precision engineering firms, 
+proximity to university research groups, and a tradition of small-company product 
+development. QR s.r.l. emerged from this environment, combining the clinical research 
+conducted at the University of Verona with the manufacturing and engineering infrastructure 
+of the region. The same geographical area has historically produced precision mechanical 
+and optical instruments, and the skills base required for CBCT development — precision 
+mechanics, digital electronics, software, and medical optics — was available locally.
+The acquisition of QR s.r.l. by the Cefla Group in 2009 was consistent with this regional 
+pattern: Cefla is an Imola-based cooperative with operations spanning dental equipment, 
+industrial painting systems, and retail fit-out — a company whose product range has little 
+obvious relationship to CBCT imaging, but whose manufacturing and distribution capabilities 
+provided the scale needed to compete internationally.
+
+Did You Know?
+The product name "NewTom" was chosen to signal a new form of tomography — 
+distinguishing the technology from the conventional dental tomographic methods 
+(laminography and pantomography) that it was designed to supplement or replace. The 
+name reflects the product's positioning as a next step from existing dental tomographic 
+imaging rather than as an entirely alien technology, which may have aided its clinical 
+acceptance in a market already familiar with three-dimensional tomographic concepts from 
+OPG and conventional tomography.
+Role of Dr. Yoshinori Arai
+Concurrently with the Italian work, Dr. Yoshinori Arai, a radiologist in Japan, developed a 
+dedicated dentomaxillofacial CBCT scanner with a different design philosophy. Arai's primary 
+concern was radiation dose: existing medical CT scanners produced diagnostic quality images 
+of the maxillofacial region but at dose levels that were disproportionate to the diagnostic 
+information required for dental applications. His system, the 3DX Ortho-CT, addressed this by 
+restricting the field of view to the specific region of clinical interest. A small FOV means fewer 
+projections are required to cover the volume, the detector captures a smaller area, and the total 
+irradiated tissue volume is reduced. The 3DX was subsequently commercialised in collaboration 
+with J. Morita Corporation.
+The principle of restricted, region-specific volumetric imaging introduced by Arai became a 
+defining characteristic of dental CBCT. It underlies the variable-FOV design of all third and 
+fourth-generation systems, in which the operator selects the smallest FOV appropriate for the
+
+--- Page 9 ---
+
+clinical task before each acquisition — the practical application of the ALARA principle to cone-
+beam volumetric imaging.
+Role of Milan Sukovic
+Milan Sukovic, while a graduate student at the University of Michigan, formalised the use of a 
+large-area amorphous silicon flat-panel detector in a CBCT system designed specifically for 
+dental applications and filed the associated intellectual property. This work provided the IP 
+foundation for the i-CAT (Imaging Sciences International), which received FDA 510(k) clearance 
+and became the most widely adopted dental CBCT system in North America through the mid-
+2000s and 2010s. The i-CAT's commercial success was attributable to its upright patient 
+position, its FPD-based image quality, and a software ecosystem that made volumetric dental 
+imaging accessible to private practitioners rather than only to academic radiology departments.
+
+Did You Know?
+The i-CAT was the first dental CBCT system to gain widespread adoption in North American 
+private dental and oral surgery practices, rather than primarily in academic medical centres. 
+Its pricing, physical footprint, and software interface were all designed with the private 
+practice market in mind. This commercial positioning, more than any single technical 
+feature, is what drove its adoption rate in the mid-2000s.
+Role of Dr. Rebecca Fahrig
+At Stanford University and later at GE Healthcare, Dr. Rebecca Fahrig led research on the 
+integration of CBCT with mobile C-arm systems for use in interventional radiology and 
+orthopaedic surgery. C-arm CBCT allowed three-dimensional volumetric imaging within the 
+operating room, providing real-time guidance during procedures. Her research group published 
+quantitative data on four aspects of cone-beam imaging that had practical implications for all 
+CBCT applications, including dental:
+• Scatter radiation: characterisation and correction methods for the elevated scatter 
+produced by large-volume cone-beam acquisitions, which degrades image contrast and 
+introduces cupping artefacts.
+• Image quality: systematic measurement of the spatial resolution, contrast resolution, 
+and noise performance of C-arm CBCT systems and the parameters that govern them.
+• Dose reduction: development of pulsed and reduced-frame-rate acquisition protocols 
+for procedures requiring prolonged exposure periods.
+• Motion artefacts: characterisation of image degradation from patient or organ motion 
+and methods for its reduction.
+This body of work contributed to the scientific understanding of cone-beam imaging physics and 
+influenced the scatter correction and artefact reduction methods subsequently incorporated into 
+dental CBCT systems, though its primary focus was on interventional rather than dental 
+applications.
+
+--- Page 10 ---
+
+1.4 The Generational Evolution of CBCT Technology
+
+Unlike medical CT, where generational classification is based on specific architectural changes 
+in the configuration of X-ray sources and detector arrays (rotating source and detector, fixed 
+detector ring, etc.), CBCT generational classification is less precisely defined. The following four 
+phases are a practical framework for organising the principal technological transitions, not a 
+strictly defined classification. Many commercial systems incorporate features associated with 
+more than one generational phase.
+
+1.4.1 First Generation: Prototype Systems (Mid-1990s to Early 2000s)
+
+• Detector: Image intensifier and CCD camera.
+• Scan time: 60–120 seconds for a full 360° rotation.
+• Field of view: Fixed; no option to restrict to a smaller anatomical region.
+• Patient position: Supine in most systems; upright in the Arai prototype.
+• Image quality: Adequate for clinical use but subject to the geometric distortions inherent 
+to image intensifier detection, requiring software correction.
+• Principal limitation: Long scan times, geometric distortion, bulky installation 
+requirements, and limited dynamic range.
+• Examples: NewTom 9000 (QR s.r.l., Italy); Arai/Morita 3DX prototype (Japan).
+
+Did You Know?
+A first-generation CBCT scan with a 70-second acquisition time required the patient to 
+remain still for longer than it takes to listen to the average three-minute pop song. Even 
+minor patient movement during this period — swallowing, breathing heavily, or adjusting 
+head position — was sufficient to produce motion artefacts significant enough to render a 
+scan non-diagnostic.
+
+1.4.2 Second Generation: Flat-Panel Detector Systems (Early to Mid-2000s)
+
+• Detector: Amorphous silicon flat-panel detector, replacing the image intensifier entirely.
+• Scan time: 20–40 seconds.
+• Image quality: No geometric distortion; wider dynamic range; improved dose efficiency 
+relative to image intensifier systems.
+• Patient position: Upright (seated or standing) in most systems, allowing installation 
+outside hospital radiology departments.
+• Field of view: Largely fixed in early second-generation systems; limited FOV options 
+beginning to appear.
+• Principal limitation: Limited FOV flexibility; reconstruction software less developed than 
+in later generations.
+• Examples: NewTom 3G; first i-CAT models; early Planmeca and Instrumentarium units.
+
+--- Page 11 ---
+
+1.4.3 Third Generation: Versatility and Software Integration (Late 2000s to Mid-
+
+2010s)
+• Detector: Refined FPD with improved readout speed and sensitivity.
+• Scan time: 10–20 seconds.
+• Field of view: Variable FOV selectable by the operator, from approximately 5×5 cm 
+(single tooth) to 15×15 cm (full craniofacial). Electronic collimation adjusts both the beam 
+and the active detector area to restrict irradiation to the selected volume.
+• Software: Dedicated reconstruction and viewing software for implant planning, 
+orthodontic analysis, endodontic diagnosis, and airway assessment. Integration with 
+CAD/CAM workflows and 3D printing for surgical guide fabrication.
+• Principal limitation: Reconstruction times, while faster than earlier generations, still 
+required post-processing before full volumetric datasets were available; AI integration 
+limited or absent.
+• Examples: i-CAT Next Generation; Planmeca ProMax 3D; NewTom Giano; Carestream 
+CS 9300; J. Morita systems with multi-FOV capability.
+
+1.4.4 Fourth Generation: Integration and Artificial Intelligence (Mid-2010s to 
+
+Present)
+• Scan time: Under 10 seconds; some systems capable of sub-5-second acquisitions.
+• Reconstruction: Iterative reconstruction algorithms, which produce lower-noise images 
+at equivalent dose compared to FDK filtered back-projection, are available in current 
+high-specification systems. Adaptive exposure control modulates tube output in real time 
+based on patient anatomy.
+• Integrated surface imaging: Many current systems include an integrated facial surface 
+scanner or camera, producing a colour surface model of the face and dentition that can 
+be fused with the CBCT volume for prosthetic and surgical planning (the "digital patient" 
+workflow).
+• Artificial intelligence: AI tools are available for automated cephalometric landmark 
+identification, segmentation of the mandibular canal, sinuses, and individual teeth, metal 
+artefact reduction, and — in research and early commercial implementations — 
+screening for periapical pathology and bone loss.
+• Hybrid units: Combined panoramic/CBCT units, and in some systems 
+panoramic/cephalometric/CBCT combinations, allow multiple imaging modalities from a 
+single installation.
+• Examples: Planmeca ProMax 4D; Carestream CS 9300 Select; VATECH PaX-iPlus 3D; 
+Dentsply Sirona Orthophos SL.
+
+Did You Know?
+Iterative reconstruction, the algorithm used for dose reduction in current CBCT systems, was 
+originally developed for use in positron emission tomography (PET) and was subsequently 
+adapted for CT. The same mathematical approach has been used to reconstruct images
+
+--- Page 12 ---
+
+from radio telescope data in astronomy. Its adoption in dental CBCT is a further example of 
+computational methods developed for one application finding use in a different clinical or 
+scientific field.
+Summary Table: Generational Evolution of CBCT Technology
+Generation 
+Key Technology 
+Scan 
+Time
+Key Feature 
+Principal Limitation
+1st (mid-
+1990s to early 
+2000s)
+Image intensifier + 
+CCD camera
+60–120 
+sec
+First clinical systems; 
+fixed FOV; supine 
+patient
+Geometric distortion; 
+long scan time; bulky 
+installation
+2nd (early to 
+mid-2000s)
+Amorphous silicon 
+flat-panel detector
+20–40 
+sec
+Distortion-free images; 
+upright patient; private 
+practice installation 
+possible
+Limited FOV flexibility; 
+basic software
+3rd (late 
+2000s to mid-
+2010s)
+Refined FPD + 
+advanced 
+software
+10–20 
+sec
+Variable FOV; 
+CAD/CAM integration; 
+dedicated clinical 
+applications
+Limited AI; post-
+processing delays
+4th (mid-
+2010s to 
+present)
+AI + iterative 
+reconstruction + 
+surface imaging
+Under 10 
+sec
+Digital patient workflow; 
+AI segmentation and 
+detection; adaptive dose 
+control
+Higher unit cost; data 
+management 
+requirements
+Table 1.1 Summary of the four generational phases of dental CBCT technology. Generational
+boundaries are approximate; individual commercial systems may incorporate features from more than
+one phase.
+Generational Leap of NewTom CBCT Machines
+The images below show successive NewTom CBCT units from QR s.r.l. and Cefla, illustrating 
+the changes in gantry design, patient positioning, and form factor across the generational 
+phases described in this chapter.
+
+--- Page 13 ---
+
+<image: DeviceRGB, width: 632, height: 550, bpc: 8>
+<image: DeviceRGB, width: 648, height: 555, bpc: 8>
+
+<image:page13_img1>
+<image:page13_img2>
+
+--- Page 14 ---
+
+<image: DeviceRGB, width: 634, height: 568, bpc: 8>
+<image: DeviceRGB, width: 686, height: 558, bpc: 8>
+
+<image:page14_img1>
+<image:page14_img2>
+
+--- Page 15 ---
+
+NewTom VGi evo. Ltaeted alaninlatetlan Jcwg eLAle 4eoretonat ba-bJmudmE snlndbe FUA VeEtua 4lt-abttur 4clalAhiaruu punuln{4 014dL0b741o7 de= alenol An ErttVenentten~Gral mlt G LTiman Lpira PubrLG0 fttatp ntte nanametetun Femtfe44 Al C tt cateia Fun fact: Tnn Ihatel nndne eltn Ltt4LqB
+
+<image:page15_img1>
+
+--- Page 16 ---
+
+NewTom 56 XL. enelee [dipern Fe nea cetahntdrloio foaue J rubv 2 419 cm ONRtount Enltrd [LU nddit AfCMgor Elum QAlCAulr teH uannetanadettamal Cnx-eiman Knn Fnel! LalateHelt runiineIce I Enbxtortha %ud4 0t Vd Uamumer Fun fact; Bman4bru4#0piEuu m ctneduderna tin Uiea Neennt untmealeha
+
+<image:page16_img1>
+
+--- Page 17 ---
+
+NewTom GO 20/3D Ceph_ Ih C th "tman mal walelbt temnat Ath DDEqrubnTE Hotng ed mncol cuh-koncot vmnxur toto Teburhmtdnt acdaldtudaqu Iaah Lrodle_L umtbp nmuacin RAizruftty Fuhud 4dund jdller tcuLck O4muedudmyenrhtz Ife4y Llunalulx 4 Tudr] lu 0404rp7uun KbchLezuldulu memn-natular Fun fact: In mrhannetn Qin Melaatte Eltex-T4 Peno [ltutnnantto 70 near Lte
+
+<image:page17_img1>
+
+--- Page 18 ---
+
+<image: DeviceRGB, width: 693, height: 561, bpc: 8>
+Chapter Summary: The Genesis and Evolution of Cone-Beam Computed Tomography
+The following key concepts have been introduced in this chapter:
+• The mathematical basis for CT and CBCT reconstruction — the Radon Transform — 
+was published in 1917 as a problem in pure mathematics. Its application to medical 
+imaging did not occur until more than five decades later.
+• Hounsfield developed the first clinical CT scanner at EMI Ltd. in London. EMI's 
+research and development programme was funded in part by profits from its music 
+division, which in the 1960s was generating substantial revenue from Beatles 
+recordings. The first clinical scan was performed in 1971; Hounsfield and Cormack 
+shared the Nobel Prize in 1979.
+• The FDK algorithm (Feldkamp, Davis, Kress, 1984), published by Ford Motor 
+Company engineers for industrial non-destructive testing, is the reconstruction 
+method used in virtually all commercial dental CBCT systems. It is mathematically 
+approximate but clinically adequate.
+• Early CBCT prototypes used image intensifier and CCD camera detectors. The 
+replacement of the image intensifier by the amorphous silicon flat-panel detector
+
+<image:page18_img1>
+
+--- Page 19 ---
+
+(FPD) in the early 2000s eliminated geometric distortion, improved dynamic range, 
+and reduced dose. All current dental CBCT systems use FPD technology.
+• QR s.r.l. (Verona, Italy), under the NewTom brand, produced the first commercial 
+dental CBCT scanner (NewTom 9000, 1996–97) and the first FDA-cleared dental 
+CBCT system (2001). The NewTom 3G introduced the FPD and upright patient 
+positioning to the market. QR s.r.l. was acquired by the Cefla Group in 2009.
+• Mozzo and Tacconi (Italy) provided the first published clinical evidence for dental 
+CBCT. Yoshinori Arai (Japan) introduced the principle of restricted, region-specific 
+FOV imaging. Milan Sukovic (University of Michigan) provided the IP basis for the i-
+CAT. Rebecca Fahrig (Stanford/GE) characterised scatter, dose, and artefact in 
+cone-beam imaging through interventional C-arm research.
+• CBCT technological development can be divided into four phases: first-generation 
+image intensifier systems (60–120 sec scan time); second-generation FPD systems 
+(20–40 sec); third-generation variable-FOV systems with dedicated software (10–20 
+sec); and fourth-generation AI-integrated systems with sub-10-second acquisitions. 
+Generational boundaries are approximate; systems in current use may incorporate 
+features from multiple phases.
+Self-Assessment Questions
+Worked answers are available in the accompanying online resource.
+1. The FDK algorithm is mathematically approximate. Explain what this means, what 
+causes the approximation, where in the reconstructed volume its effects are most 
+pronounced, and why this has not prevented its universal adoption in clinical dental CBCT 
+systems.
+2. Compare the image intensifier and the flat-panel detector as detection systems for 
+dental CBCT. For each, describe the physical mechanism of X-ray detection, identify the 
+principal technical limitations, and explain the clinical consequences of those limitations.
+3. The NewTom 9000 required patients to lie supine and had a scan time of 
+approximately 70 seconds. Describe three specific clinical problems that arose directly 
+from these design characteristics, and explain how each was addressed in subsequent 
+NewTom generations.
+4. QR s.r.l. is described as having established dental CBCT as a commercial product 
+category. Explain what this means in practical terms: what evidence is there that the market 
+for dental CBCT did not exist in a commercially developed form before the NewTom 9000, 
+and how did QR s.r.l.'s activities change this?
+5. Compare the approaches of Yoshinori Arai and Pierluigi Mozzo to dental CBCT 
+development. What was Arai's primary design concern, and how did it differ from the 
+primary concern of the Italian group? How does the principle Arai introduced continue to 
+influence the design and clinical use of dental CBCT systems today?
+6. Describe two examples from this chapter where a mathematical method or 
+engineering technology developed in a non-medical context was subsequently 
+adopted as a component of dental CBCT. For each, identify the original context, the 
+method or technology, and the specific CBCT application it was adapted to serve.
+
+--- Page 20 ---
+
+References
+Organised by Section
+Sections 1.0–1.1 — Mathematical Foundations and the FDK Algorithm
+1. Radon J. Über die Bestimmung von Funktionen durch ihre Integralwerte längs gewisser 
+Mannigfaltigkeiten. Ber Verh Sächs Akad Wiss Leipzig Math-Phys Kl. 1917;69:262–277.
+The original Radon Transform paper. The mathematical basis for all CT and CBCT 
+reconstruction.
+2. Cormack AM. Representation of a function by its line integrals, with some radiological 
+applications. J Appl Phys. 1963;34:2722–2727.
+Cormack's independently derived formulation for image reconstruction from projections, forming 
+part of the basis for the 1979 Nobel Prize in Physiology or Medicine.
+3. Hounsfield GN. Computerized transverse axial scanning (tomography): Part 1. Description of 
+system. Br J Radiol. 1973;46:1016–1022.
+Hounsfield's original description of the clinical CT scanner and its first use.
+4. Feldkamp LA, Davis LC, Kress JW. Practical cone-beam algorithm. J Opt Soc Am A. 
+1984;1(6):612–619.
+The original FDK algorithm paper. The standard reconstruction method for commercial dental 
+CBCT systems.
+Section 1.3 — Clinical Pioneers and Commercial Development
+5. Mozzo P, Procacci C, Tacconi A, Martini PT, Bergamo Andreis IA. A new volumetric CT 
+machine for dental imaging based on the cone-beam technique: Preliminary results. Eur Radiol. 
+1998;8:1558–1564.
+The first published clinical demonstration of dedicated cone-beam CT for dental and 
+maxillofacial imaging.
+6. Arai Y, Tammisalo E, Iwai K, Hashimoto K, Shinoda K. Development of a compact computed 
+tomographic apparatus for dental use. Dentomaxillofac Radiol. 1999;28:245–248.
+Arai's description of the first region-specific FOV dental CBCT system and the rationale for 
+restricted-volume imaging.
+
+--- Page 21 ---
+
+7. Fahrig R, Fox AJ, Lownie S, Holdsworth DW. Use of a C-arm system to generate true three-
+dimensional computed rotational angiograms. Med Phys. 1997;24(10):1507–1514.
+Fahrig's paper on C-arm cone-beam imaging for interventional use; the basis for the scatter, 
+dose, and artefact research described in Section 1.3.
+Section 1.4 — Generational Evolution and Current Systems
+8. Scarfe WC, Farman AG. What is cone-beam CT and how does it work? Dent Clin North Am. 
+2008;52:707–730.
+The standard introductory reference for CBCT technology and clinical applications in the dental 
+literature.

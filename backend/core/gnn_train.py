@@ -1,6 +1,7 @@
 """
-src/gnn_train.py
+backend/core/gnn_train.py
 Full GNN training script including GCN, GAT, and Contrastive Loss.
+Preserved from the original src/gnn_train.py with import path updated.
 """
 import torch
 import os
@@ -10,7 +11,7 @@ import torch.nn.functional as F
 from torch_geometric.data import Data
 from torch_geometric.nn import GCNConv, GATConv
 from sklearn.metrics.pairwise import cosine_similarity
-from src.core import init_system
+from backend.core.core import init_system
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
@@ -83,8 +84,6 @@ class GATEmbedder(torch.nn.Module):
 # --- 3. Loss ---
 def contrastive_loss(emb, pos, neg, margin=0.5):
     loss = 0
-    # Process in batches or simple loop
-    # Simplified logic matching notebook intent
     for i in range(min(len(pos), len(neg))):
         u1, v1 = pos[i]
         u2, v2 = neg[i]

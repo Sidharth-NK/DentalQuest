@@ -1,6 +1,7 @@
 """
-src/core.py
+backend/core/core.py
 Core backend of the DentalQuest system.
+Preserved from the original src/core.py with path updates for the new layout.
 """
 import os
 import json
@@ -18,9 +19,10 @@ HF_TOKEN = os.getenv("HF_TOKEN")
 
 # --- Config ---
 # Dynamically find the data folder relative to this file
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# backend/core/core.py -> backend/ -> project root
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
-EMBED_MODEL_NAME = "dmis-lab/biobert-base-cased-v1.1"
+EMBED_MODEL_NAME = "pritamdeka/S-BioBert-snli-multinli-stsb"
 EMB_DIM = 768
 
 # --- Dependencies Check ---
@@ -75,7 +77,11 @@ def normalize_text(s: str) -> str:
     return re.sub(r'\s+', ' ', (s or '').strip())
 
 def load_all_jsons(data_dir: str = DATA_DIR) -> List[Dict[str,Any]]:
+    # Search top-level and subdirectories for JSON files
     files = glob.glob(os.path.join(data_dir, "*.json"))
+    files += glob.glob(os.path.join(data_dir, "**", "*.json"), recursive=True)
+    # Deduplicate while preserving order
+    files = list(dict.fromkeys(files))
     if not files:
         print(f"[WARN] No .json files found in {data_dir}")
         return []
@@ -84,8 +90,14 @@ def load_all_jsons(data_dir: str = DATA_DIR) -> List[Dict[str,Any]]:
         try:
             with open(fp, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-                if isinstance(data, list): entries.extend(data)
-                elif isinstance(data, dict): entries.append(data)
+                if isinstance(data, list):
+                    entries.extend(data)
+                elif isinstance(data, dict):
+                    # Handle wrapper format: {"chapter":..., "concepts":[...]}
+                    if "concepts" in data and isinstance(data["concepts"], list):
+                        entries.extend(data["concepts"])
+                    else:
+                        entries.append(data)
         except Exception as e:
             print(f"[ERROR] {fp}: {e}")
     return entries
@@ -294,7 +306,7 @@ ANS: [Correct option letter]
         print(f"MCQ Gen Error: {e}")
         return {'question': f"Q about {concept}", 'options': ["A","B","C","D"], 'answer': "A"}
 
-def generate_formatted_answer(query: str, retriever: Retriever, top_k=3) -> str:
+def generate_formatted_answer(query: str, retriever: 'Retriever', top_k=3) -> str:
     if not GENERATOR_AVAILABLE: return "MedGemma unavailable."
     
     res = retriever.retrieve(query, top_k)
