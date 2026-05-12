@@ -1,21 +1,16 @@
 """
 backend/services/ai_service.py
 Bridge between the existing core.py AI pipeline and the FastAPI layer.
-
-Exposes:
-    - ModelManager    (singleton — initialised once in the lifespan handler)
-    - get_retriever   (cached per chapter slug)
-    - generate_questions
-    - parse_mcq_output (robust multi-pattern MCQ answer parser)
 """
 from __future__ import annotations
 
 import re
 import logging
-from typing import Dict, List, Optional
+import random
+from typing import Dict, List, Optional, Any
+from backend.services.supabase_service import supabase
 
 logger = logging.getLogger("dentalquest.ai_service")
-
 
 # ---------------------------------------------------------------------------
 # Robust MCQ parser
@@ -40,12 +35,7 @@ def parse_mcq_output(raw_text: str) -> dict:
 # ModelManager singleton
 # ---------------------------------------------------------------------------
 class ModelManager:
-    """Lazy singleton that wraps the heavy core.py initialisation.
-
-    Call ``ModelManager().initialize()`` once during the FastAPI lifespan
-    startup so MedGemma and the FAISS index are warm before the first
-    request arrives.
-    """
+    """Lazy singleton that wraps the heavy core.py initialisation."""
 
     _instance: Optional["ModelManager"] = None
     _initialized: bool = False
@@ -55,19 +45,15 @@ class ModelManager:
             cls._instance = super().__new__(cls)
         return cls._instance
 
-    # -- public API --------------------------------------------------------
-
     def initialize(self) -> None:
         """Trigger the expensive imports and model loads from core.py."""
         if self._initialized:
-            logger.info("ModelManager already initialised — skipping.")
             return
 
         logger.info("ModelManager: importing core pipeline …")
-        from backend.core.core import init_system  # heavy import
-
+        from backend.core.core import init_system
         self._system = init_system()
-        self._retrievers: Dict[str, object] = {}  # chapter_slug -> Retriever
+        self._retrievers: Dict[str, Any] = {}
         self._initialized = True
         logger.info("ModelManager: initialisation complete.")
 
@@ -87,32 +73,24 @@ class ModelManager:
 # ---------------------------------------------------------------------------
 
 def get_retriever(chapter_slug: str):
-    """Return a Retriever for *chapter_slug*, cached after first build.
-
-    If a chapter-specific FAISS index exists it is loaded; otherwise we
-    fall back to the global retriever built from all JSON files.
-    """
+    """Return a chapter-specific Retriever."""
     mm = ModelManager()
     if not mm.is_ready:
         mm.initialize()
 
-    # Return cached retriever if available
     if chapter_slug in mm._retrievers:
         return mm._retrievers[chapter_slug]
 
-    # Try to build a chapter-specific retriever
-    from backend.core.core import Retriever, build_flat_kb, load_all_jsons
-
+    from backend.core.core import Retriever
     system = mm.system
     kb = system["kb"]
 
-    # Filter KB entries whose chapter field matches the slug
+    # Filter KB entries for this chapter
     chapter_kb = [e for e in kb if e.get("chapter", "").lower() == chapter_slug.lower()]
 
     if chapter_kb:
         retriever = Retriever(chapter_kb)
     else:
-        # Fall back to the global retriever
         logger.warning("No KB entries for chapter '%s' — using global retriever.", chapter_slug)
         retriever = system["retriever"]
 
@@ -121,53 +99,82 @@ def get_retriever(chapter_slug: str):
 
 
 def generate_questions(chapter_slug: str, num_questions: int = 10) -> List[dict]:
-    """Generate *num_questions* MCQs for the given chapter.
-
-    Uses the chapter retriever to find relevant concepts, then calls
-    ``generate_mcq_from_context`` for each.  On a parse failure the
-    generation is retried once.
-    """
+    """Generate MCQs for the given chapter using RAG."""
     from backend.core.core import generate_mcq_from_context
 
     retriever = get_retriever(chapter_slug)
     kb = retriever.kb
 
     if not kb:
-        logger.warning("Empty KB for chapter '%s' — cannot generate questions.", chapter_slug)
         return []
 
-    import random
-    selected = random.sample(kb, min(num_questions, len(kb)))
+    # Get all concepts for this chapter from Supabase to pick from
+    concepts_res = supabase.table("concepts") \
+        .select("id, name, explanation, chapters!inner(slug)") \
+        .eq("chapters.slug", chapter_slug) \
+        .execute()
+    
+    chapter_concepts = concepts_res.data
+    if not chapter_concepts:
+        logger.warning("No concepts found in Supabase for chapter %s", chapter_slug)
+        # Fallback to KB if DB query fails or is empty
+        selected_concepts = random.sample(kb, min(num_questions, len(kb)))
+    else:
+        selected_concepts = random.sample(chapter_concepts, min(num_questions, len(chapter_concepts)))
 
-    questions: List[dict] = []
-    for entry in selected:
-        concept = entry["concept"]
-        context = entry["explanation"]
+    final_questions: List[dict] = []
+    
+    for concept_entry in selected_concepts:
+        concept_name = concept_entry.get("name") or concept_entry.get("concept")
+        base_explanation = concept_entry.get("explanation")
+        
+        # 1. Retrieve top-3 similar context chunks
+        indices = retriever.retrieve(concept_name, top_k=3)
+        # Convert list of (index, score) to list of indices
+        idx_list = [i for i, score in indices]
+        rag_context = retriever.get_context(idx_list)
+        
+        # Use RAG context if found, otherwise fallback to base explanation
+        context = rag_context if rag_context else base_explanation
 
-        # First attempt
-        raw = generate_mcq_from_context(concept, context)
-        parsed = parse_mcq_output(raw.get("question", "") + " " + str(raw))
+        # 2. Call generator
+        def attempt_gen(extra_instr=""):
+            raw = generate_mcq_from_context(concept_name, context + "\n" + extra_instr)
+            # Combine question and options for parsing if needed
+            full_text = f"{raw.get('question', '')} {raw.get('options', '')} {raw.get('answer', '')}"
+            parsed = parse_mcq_output(full_text)
+            return raw, parsed
 
-        # Retry once on parse failure
+        raw, parsed = attempt_gen()
+
+        # 3. Retry once with slightly modified prompt if parsing fails
         if not parsed["parsed"]:
-            logger.info("Retrying MCQ generation for concept: %s", concept)
-            raw = generate_mcq_from_context(concept, context)
-            parsed = parse_mcq_output(raw.get("question", "") + " " + str(raw))
+            logger.info("Parse failed for %s, retrying with explicit format instruction...", concept_name)
+            raw, parsed = attempt_gen(extra_instr="Format your answer as: ANS: A")
+
+        if not parsed["parsed"]:
+            logger.warning("Generation failed twice for %s, skipping.", concept_name)
+            continue
 
         options = raw.get("options", ["A", "B", "C", "D"])
-        option_dict = {
-            "A": options[0] if len(options) > 0 else "",
-            "B": options[1] if len(options) > 1 else "",
-            "C": options[2] if len(options) > 2 else "",
-            "D": options[3] if len(options) > 3 else "",
-        }
+        # Ensure we have 4 options
+        if len(options) < 4:
+            options = (options + ["N/A"] * 4)[:4]
 
-        questions.append({
-            "question": raw.get("question", f"Question about {concept}"),
-            "options": option_dict,
-            "correct_answer": parsed["answer"] or raw.get("answer", "A"),
-            "explanation": context,
-            "concept_name": concept,
+        final_questions.append({
+            "question": raw.get("question", f"Question about {concept_name}"),
+            "options": {
+                "A": options[0],
+                "B": options[1],
+                "C": options[2],
+                "D": options[3],
+            },
+            "correct_answer": parsed["answer"],
+            "explanation": base_explanation, # Use the specific explanation for the concept as feedback
+            "concept_name": concept_name,
         })
 
-    return questions
+        if len(final_questions) >= num_questions:
+            break
+
+    return final_questions
