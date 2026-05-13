@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * globals.css
+ *
+ * This file is loaded once for the entire app.
+ * Tailwind's @tailwind directives inject its utility classes.
+ * Below we add our own custom styles.
+ */
+
+/* ─── Base Styles ────────────────────────────────────────────────── */
+
+body {
+  color: #0F172A;          /* deep navy — our primary text colour */
+  background: #F8FAFC;     /* warm white background */
+  font-family: 'Inter', sans-serif;
+}
+
+/* ─── Custom Utilities ───────────────────────────────────────────── */
+
+/* Smooth page transitions */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── MasteryBar fill animation ──────────────────────────────────── */
+@keyframes fillBar {
+  from { width: 0%; }
+}
+
+.mastery-bar-fill {
+  animation: fillBar 0.8s ease-out forwards;
+}
