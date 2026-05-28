@@ -25,7 +25,7 @@ async def start_quiz(payload: Dict[str, str] = Body(...), current_user: dict = D
         chapter_id = ch_res.data["id"]
 
         # 2. Call ai_service.generate_questions
-        questions = ai_service.generate_questions(chapter_slug, num_questions=10)
+        questions = ai_service.generate_questions(chapter_slug, num_questions=10, user_id=current_user["id"])
         if not questions:
             raise HTTPException(status_code=500, detail="Failed to generate questions")
 
