@@ -1,0 +1,976 @@
+
+--- Page 1 ---
+
+CHAPTER 3 
+Image Acquisition: Sensors, Field of View, and 
+the Formation of the Digital Volume
+
+Chapter Objectives
+
+On completion of this chapter, the reader should be able to:
+• Explain the distinction between indirect and direct conversion sensor architectures 
+and the clinical consequences of each for image sharpness and dose efficiency.
+• Define detective quantum efficiency (DQE) and modulation transfer function (MTF), 
+and interpret their significance for image quality and patient dose in CBCT.
+• Describe the construction and operating principle of the image intensifier, CCD, 
+indirect flat-panel detector, direct flat-panel detector, CMOS, IGZO, and photon-
+counting sensor types, and identify the clinical contexts in which each is most 
+appropriate.
+• Define pixel and voxel, distinguish between the two, and explain how voxel 
+dimensions are determined by detector pixel pitch and acquisition geometry.
+• Explain the relationship between field of view, voxel size, spatial resolution, image 
+noise, and patient dose, and apply this understanding to FOV and voxel size 
+selection for specified clinical tasks.
+• Explain isotropic versus anisotropic voxels and their implications for multiplanar 
+reconstruction and measurement accuracy.
+• Identify the principal sensor artefacts arising from gain non-uniformity, dark current, 
+dead pixels, and detector lag, and explain how calibration corrects each.
+• Apply the ALARA principle to acquisition parameter selection, balancing voxel size, 
+FOV, and dose against the spatial frequency requirements of the diagnostic task.
+The previous chapter addressed how X-rays are produced inside the tube. This chapter 
+addresses what happens after the beam exits the patient — how the attenuated photons are 
+captured, measured, and converted into the three-dimensional numerical dataset that the 
+clinician will interrogate for diagnosis. This process, from photon capture to volume formation, is 
+called image acquisition. Every clinical decision made about acquisition — which field of view to 
+select, which voxel size to use, whether the sensor in the system is suited to the task at hand — 
+directly determines the fidelity of the final volume and the dose delivered to the patient to 
+produce it.
+
+3.1 From Beam to Volume: The Acquisition Chain
+
+CBCT image acquisition is not a single event — it is a chain of interdependent steps, each of 
+which introduces constraints on what the final volume can reveal. The chain begins when the 
+cone-shaped X-ray beam, shaped by the collimator and filtered as described in Chapter 2, 
+passes through the patient. The beam that emerges on the other side is attenuated differently at 
+each point in space, because different tissues absorb different fractions of the incident photons. 
+That spatial pattern of emerging photon intensities — the projection image — is captured by the
+
+--- Page 2 ---
+
+sensor at that rotation angle. As the gantry completes its rotation, hundreds of such projections 
+are acquired at successive angles, and the reconstruction algorithm assembles them into the 
+three-dimensional volume.
+Three components of this chain are most directly under the clinician's conceptual control. The 
+sensor determines how faithfully each projection is recorded — whether the detector captures a 
+high or low fraction of incident photons, and whether fine spatial detail is preserved or blurred. 
+The field of view determines what volume of anatomy is captured in each projection. The voxel 
+size determines how that captured information is spatially represented in the final volume. None 
+of these three is independent: changing the field of view changes the effective voxel size, 
+changing the voxel size changes the dose required to maintain adequate signal-to-noise ratio, 
+and changing the sensor changes both the DQE and MTF — with direct consequences for the 
+minimum dose needed for a given diagnostic task. Understanding how they interact is the basis 
+of rational protocol selection, and the structure of this chapter follows the acquisition chain from 
+sensor to volume.
+
+3.2 The Sensor: Converting Attenuation into Signal
+
+The sensor is the imaging receptor of the CBCT system — the component that translates the 
+spatial pattern of X-ray attenuation across the emerging beam into a digital signal that can be 
+stored, processed, and ultimately reconstructed. To do this reliably, it must measure a two-
+dimensional intensity distribution across its entire active area hundreds of times during a single 
+rotation, across a dynamic range that may span more than four orders of magnitude between 
+the most and least attenuating structures in the same projection. How well it does this — how 
+efficiently it uses the X-ray photons it receives, and how accurately it preserves spatial 
+information — sets the ceiling on everything the system can achieve diagnostically. A 
+reconstruction algorithm, however sophisticated, cannot recover information that the sensor 
+failed to capture.
+
+3.2.1 The Evaluation Framework: DQE, MTF, and Dynamic Range
+
+Before examining specific sensor technologies, it is necessary to establish the framework 
+against which all of them are assessed. Three quantities — DQE, MTF, and dynamic range — 
+describe sensor performance more completely than any others, and the relative balance of 
+strengths and weaknesses on each metric largely determines whether a given sensor is suited 
+to a given clinical task.
+a. Detective Quantum Efficiency (DQE)
+DQE is the most important single metric of sensor performance. It quantifies how efficiently a 
+sensor converts incident X-ray photons into useful image signal — specifically, as the ratio of 
+the squared output signal-to-noise ratio to the squared SNR that a theoretically perfect detector 
+would achieve from the same input:
+DQE(f) = [SNRout(f)]² / [SNRin(f)]²
+DQE as a function of spatial frequency f. A perfect detector has DQE = 1.0 at all spatial frequencies.
+
+--- Page 3 ---
+
+The clinical significance of this definition is direct. If a sensor has a DQE of 0.65, it uses 65% of 
+the incoming X-ray photons to form the image; the remaining 35% are lost to detector 
+inefficiency. A detector with DQE 0.65 therefore requires more radiation than a perfect detector 
+to produce the same image quality — or, equivalently, will produce a noisier image than a 
+perfect detector at the same dose. DQE is not an engineering benchmark abstracted from 
+clinical practice; it is a direct determinant of the minimum dose required to complete a given 
+diagnostic task to a given standard. A 15 percentage point difference in DQE between two 
+CBCT systems translates directly into a 15% difference in the dose each requires to achieve 
+equivalent image quality — a difference that compounds meaningfully over repeated 
+examinations in the same patient.
+
+Clinical Correlation: DQE and Paediatric Dose Justification
+When procuring a CBCT system for a practice with a significant paediatric caseload, DQE 
+should be among the primary technical criteria. A 15 percentage point difference in DQE 
+between two systems translates directly into a 15% difference in dose required to achieve 
+equivalent image quality. Over a lifetime of monitoring in a growing patient — impaction 
+assessment, orthodontic planning, airway evaluation — this difference is clinically 
+meaningful. Manufacturers do not always publish DQE data in accessible form; clinicians 
+should request spatial-frequency-resolved DQE curves, not single-number summaries.
+b. Modulation Transfer Function (MTF)
+Where DQE describes how efficiently the sensor uses photons, MTF describes how accurately 
+it preserves spatial information. The MTF is the ratio of output contrast to input contrast at each 
+spatial frequency, expressed in line pairs per millimetre. At low spatial frequencies — large 
+structures — the MTF is close to 1, meaning contrast is well preserved. As spatial frequency 
+increases and the structures become finer, MTF falls, because no detector can reproduce 
+arbitrarily fine spatial detail without progressive loss of contrast. The MTF₁₀ — the spatial 
+frequency at which MTF drops to 10% of its low-frequency value — defines the practical 
+resolution limit of the system.
+The principal causes of MTF reduction differ between detector types. In indirect detectors, the 
+limiting factor is typically lateral light spread within the scintillator: X-ray photons produce visible 
+light that fans outward through the scintillator before reaching the photodetector, blurring the 
+signal across neighbouring pixels. In direct detectors, where no scintillator is involved, MTF is 
+governed by pixel geometry and the lateral drift of charge carriers — a much smaller effect. This 
+distinction in mechanism has direct consequences for which sensor technologies are most 
+suited to fine-detail diagnostic tasks, a point developed further in Section 3.2.3.
+Common Misconception: More Pixels Always Means Better Resolution
+Pixel pitch sets the theoretical resolution limit, but in most indirect-conversion CBCT sensors 
+the actual limiting factor is light spread in the scintillator, not pixel size. A detector with 0.1 
+mm pixel pitch coupled to a thick granular gadolinium oxysulphide (GOS) scintillator will 
+have a worse MTF than one with 0.15 mm pixel pitch coupled to columnar CsI:Tl, because 
+the columnar CsI:Tl architecture constrains lateral light spread more effectively. Evaluating a 
+CBCT system's resolution by pixel pitch alone — without examining the MTF curve — is
+
+--- Page 4 ---
+
+therefore misleading. The scintillator architecture matters as much as, and often more than, 
+the pixel pitch.
+c. Dynamic Range
+The third parameter is dynamic range: the ratio of the maximum to the minimum detectable 
+signal. In a single CBCT projection, the sensor must simultaneously record signal transmitted 
+through dense metallic restorations and through air spaces — a ratio exceeding 10,000:1. 
+Insufficient dynamic range causes saturation in low-attenuation areas (where the signal exceeds 
+the detector ceiling) or noise-limited response in high-attenuation areas (where the signal falls 
+below the detection floor). Either effect introduces errors in the projection data that propagate 
+into artefacts in the reconstructed volume. Modern flat-panel detectors achieve dynamic ranges 
+exceeding 10,000:1 through 14-to-16-bit analogue-to-digital conversion, which is why they have 
+replaced older detector technologies for which this range was unachievable.
+
+3.2.2 Indirect versus Direct Conversion
+
+With the evaluation framework established, it is possible to understand the most fundamental 
+architectural distinction in sensor design — the difference between indirect and direct 
+conversion. This distinction determines not just the resolution characteristics of a sensor but the 
+entire chain of physical events between X-ray absorption and charge collection, and 
+understanding it is the key to understanding why different sensor technologies perform 
+differently on the DQE and MTF dimensions described above.
+
+Definition: Indirect Conversion
+X-ray photons are first absorbed by a scintillator that emits visible light; that light is then 
+detected by a photodetector and converted to electrical charge. The intermediate light stage 
+introduces a resolution penalty because scintillation photons spread laterally through the 
+scintillator before detection, blurring the signal across neighbouring pixels. 
+The central engineering challenge of indirect conversion is the trade-off between scintillator 
+thickness and lateral light spread. Thicker scintillators absorb more X-ray photons 
+(improving DQE) but spread light further (degrading MTF); thinner scintillators preserve 
+resolution but sacrifice dose efficiency. Columnar scintillator architectures, discussed in 
+Section 3.2.3, address this trade-off by physically constraining lateral light spread.
+
+Definition: Direct Conversion
+X-ray photons are absorbed directly in a photoconducting semiconductor, generating 
+electron-hole pairs that are driven vertically to collection electrodes by a strong applied 
+electric field. There is no intermediate light stage. Charge carriers drift with negligible lateral 
+displacement, so the point spread function is governed by pixel geometry rather than carrier 
+diffusion. 
+Because the mechanism that causes MTF degradation in indirect detectors — lateral light 
+spread — is absent in direct conversion, direct conversion sensors consistently achieve 
+better MTF at high spatial frequencies. This advantage is most clinically significant for tasks
+
+--- Page 5 ---
+
+requiring resolution of fine structures: root canal morphology, root fracture lines, and fine 
+periodontal bone detail.
+Key Concept: Why Direct Conversion Has Better Spatial Resolution
+In an indirect detector, each X-ray interaction produces a diverging cone of visible light 
+photons that spreads across neighbouring pixels as it travels through the scintillator. Even 
+columnar CsI:Tl, which confines this spread considerably, cannot eliminate it entirely. In a 
+direct conversion detector, the electron-hole pairs generated at the point of X-ray interaction 
+are driven almost vertically by the applied electric field, depositing charge within or very 
+close to the originating pixel. The point spread function approaches the pixel boundary, and 
+MTF at high spatial frequencies is substantially better. This is a difference in physical 
+mechanism — not an incremental engineering refinement — and it produces a measurably 
+different clinical result for fine-detail imaging tasks.
+
+3.2.3 Sensor Technologies: From Intensifier to Photon Counting
+
+The seven sensor architectures described below span the full range of CBCT detection 
+technology, from the first-generation systems of the late 1990s to detectors that are only now 
+entering early clinical use. Each is best understood as a response to the physical limitations of 
+its predecessor — and reading them in sequence reveals how the field has progressively 
+improved DQE, MTF, and dynamic range while reducing the constraints on system size, cost, 
+and acquisition speed.
+1. Image Intensifier and CCD Camera
+The image intensifier (II) was the first large-area detector used in CBCT prototypes. In this 
+system, X-ray photons strike a curved CsI input phosphor, releasing photoelectrons that are 
+electrostatically accelerated and focused onto a small output screen captured by a CCD 
+camera. The multiple conversion steps — X-ray to light, light to photoelectron, photoelectron 
+back to light, light to charge — introduce noise at each stage and produce a DQE of only 30–
+50%. More consequentially, the curved input surface introduces intrinsic geometric distortions 
+• pincushion and S-distortion — that software correction cannot fully eliminate. Because CBCT 
+reconstruction assumes geometrically consistent projections, even small residual distortions 
+propagate into reconstruction artefacts. The MTF of II-based systems drops sharply at higher 
+spatial frequencies, limiting the resolution to structures larger than approximately 0.2 mm. This 
+made II-based CBCT adequate as a proof of concept but unsuitable as a long-term clinical 
+platform.
+Image intensifier-based CBCT has been entirely replaced by flat-panel detector technology. Its 
+limitations are described here because understanding them explains the engineering priorities 
+that shaped every subsequent generation of sensor design.
+Common Misconception: The Image Intensifier Was Simply an Older Version of the 
+Flat-Panel Detector
+
+--- Page 6 ---
+
+The image intensifier and the flat-panel detector are physically distinct technologies, not 
+different generations of the same device. The II is a vacuum tube based on thermionic 
+photoemission and electrostatic electron acceleration. The FPD is a solid-state 
+semiconductor device. The II introduces geometric distortion intrinsic to its curved input 
+surface; the FPD has a flat, geometrically stable active surface and introduces no such 
+distortion. The transition from II to FPD was a change of physical principle, not an 
+incremental upgrade, and the two cannot be treated as equivalent for the purposes of 
+comparing system performance.
+2. CCD (Charge-Coupled Device) Sensor
+The CCD sensor addressed one of the principal weaknesses of the II — the geometric distortion 
+introduced by the curved vacuum tube — by replacing the II with a solid-state photodetector. In 
+a CCD, absorbed light photons liberate electrons stored in potential wells, which are then 
+clocked sequentially to a shared output amplifier and digitised. Because all pixels share one 
+amplifier, CCD sensors achieve exceptional uniformity and a very low noise floor — advantages 
+that make CCD the standard in scientific and astronomical imaging where noise performance is 
+paramount. In X-ray applications, the CCD always functions as part of an indirect system, 
+detecting scintillation light from CsI or GOS via fibre optic or lens coupling.
+However, the CCD's serial readout architecture creates a new limitation in CBCT: it cannot 
+sustain the 30–75 frames per second required by modern fast-rotation systems, because 
+reading all pixels through a single amplifier takes time that scales with pixel count. Large-area 
+CCD fabrication is also expensive. These constraints mean that CCD sensors are not used as 
+the primary detector in current CBCT platforms, though they remain the standard in intraoral 
+periapical sensors and high-resolution scientific systems where frame rate is not a priority.
+3. Indirect Flat-Panel Detector (a-Si + CsI:Tl)
+The indirect conversion flat-panel detector — combining an amorphous silicon (a-Si) thin-film 
+transistor array with a columnar caesium iodide (CsI:Tl) scintillator — resolved the frame-rate 
+limitation of the CCD while retaining its geometric stability and extending the active detection 
+area to sizes large enough for full craniofacial CBCT. This is the detector architecture that made 
+dental CBCT clinically and commercially viable, and it remains the dominant sensor in clinical 
+systems today.
+The columnar architecture of CsI:Tl is the key innovation that distinguishes this FPD from earlier 
+scintillator-based detectors. Rather than an amorphous granular layer in which light spreads 
+freely in all directions, columnar CsI:Tl grows as a forest of thin parallel crystal columns, each 
+acting as a light pipe that channels scintillation photons toward the underlying photodiode array 
+while limiting lateral spread. This substantially improves MTF compared to granular scintillators, 
+bringing the practical resolution of clinical FPDs to a level adequate for most dental diagnostic 
+tasks. The combination delivers DQE of 50–70%, pixel pitches of 0.1–0.4 mm, and active areas 
+large enough for the full range of dental through to craniofacial fields of view.
+
+--- Page 7 ---
+
+Common Misconception: All Flat-Panel Detectors Are Essentially the Same
+FPDs vary substantially in scintillator type (columnar CsI:Tl versus granular GOS), pixel 
+pitch (0.1–0.4 mm), and ADC bit depth (12–16 bit). A 12-bit GOS detector at 0.4 mm pitch 
+and a 16-bit CsI:Tl detector at 0.1 mm pitch are both flat-panel detectors, but their MTF, 
+DQE, and dynamic range differ by margins that are clinically significant for fine-detail tasks. 
+The term FPD describes a category of architecture, not a performance level. When 
+comparing systems, the scintillator type and pixel pitch must be examined, not simply 
+whether the system uses a flat-panel detector.
+4. Direct Flat-Panel Detector (a-Se)
+As described in Section 3.2.2, the MTF limitation of indirect FPDs arises from lateral light spread 
+within the scintillator — a constraint that exists even in columnar CsI:Tl, which confines but does 
+not eliminate the spread. Direct conversion detectors address this by eliminating the scintillator 
+stage entirely. In the most widely implemented direct conversion FPD, a thick layer of 
+amorphous selenium (a-Se) is deposited directly on the TFT array. Absorbed X-ray photons 
+generate electron-hole pairs that are driven almost vertically to collection electrodes by an 
+applied electric field of 10 V/μm. Because charge migration is vertical rather than lateral, the 
+point spread function approaches the pixel boundary, and MTF at high spatial frequencies is 
+substantially better than in any indirect system at equivalent pixel pitch.
+The price of this MTF advantage is engineering complexity. Amorphous selenium's electrical 
+properties are temperature-sensitive, requiring either active thermal stabilisation of the detector 
+panel or correction algorithms that model and compensate for the temperature dependence in 
+real time. Both approaches are well implemented in current clinical systems. Published DQE 
+values of 60–80% are achievable. Direct conversion FPDs are now available in several dental 
+CBCT platforms, and their adoption is growing particularly in small-field, high-resolution 
+applications.
+
+Clinical Correlation: Direct Conversion Detectors and High-Resolution Dental CBCT
+The MTF advantage of direct conversion detectors is most clinically significant for small-
+field, high-resolution applications: endodontic treatment planning, root fracture assessment, 
+and detailed periodontal bone measurement. These tasks require resolving structures at 
+0.15–0.3 mm — precisely the spatial frequency range where direct conversion consistently 
+outperforms indirect detectors. For large-FOV craniofacial and orthodontic applications 
+where fine structural detail is not the diagnostic priority, the MTF advantage provides 
+proportionally less additional clinical value, and a high-quality indirect FPD with CsI:Tl may 
+offer equivalent diagnostic performance at lower cost and simpler operation.
+5. CMOS (Complementary Metal-Oxide Semiconductor) Detectors
+The a-Si FPD solved the problems of geometric distortion and limited area inherent to the II and 
+CCD, and its columnar CsI:Tl scintillator substantially improved MTF over earlier indirect 
+detectors. However, its readout architecture — sequential row-by-row activation of TFTs, all 
+pixels sharing external column amplifiers — limits frame rates and introduces readout noise that 
+scales with the length of the readout chain. CMOS technology addresses both limitations 
+through a different architecture: in a CMOS sensor, each pixel contains its own amplifier and
+
+--- Page 8 ---
+
+readout circuitry, enabling all pixels to be read simultaneously in parallel rather than 
+sequentially.
+This architectural change has multiple consequences. Parallel readout enables substantially 
+higher frame rates — relevant for CBCT systems that acquire more projections per rotation to 
+improve reconstruction quality. Per-pixel amplification reduces readout noise, improving 
+performance at the low signal levels associated with reduced-dose acquisitions. Pixel pitches in 
+CMOS sensors can be reduced below 100 μm in current large-area implementations, 
+approaching the resolution limits set by scintillator MTF rather than by readout electronics. 
+Several current CBCT systems use large-area CMOS sensors with columnar CsI:Tl scintillators, 
+achieving DQE and MTF values that match or exceed equivalent a-Si FPDs at lower read noise 
+and higher frame rates.
+Common Misconception: CMOS Sensors Are Inferior to Flat-Panel Detectors
+This misconception conflates sensor architecture with performance tier. CMOS and flat-
+panel detector are not opposing categories — a CMOS-based sensor is itself a type of flat-
+panel detector. The relevant distinction is between a-Si TFT readout (the traditional FPD 
+architecture) and CMOS pixel readout. The perception that CMOS sensors are inferior 
+belongs to an earlier generation of small-format sensor technology that predates large-area 
+CMOS fabrication. Modern large-area CMOS sensors paired with columnar CsI:Tl achieve 
+DQE and MTF values that match or exceed equivalent a-Si FPDs while offering lower read 
+noise and higher frame rates.
+
+Clinical Correlation: CMOS Sensors in CBCT Practice
+For clinicians, CMOS detectors translate to faster acquisition, smaller effective pixel size, 
+and lower readout noise. Higher frame rates reduce the probability of motion artefact during 
+acquisition — relevant for children and anxious patients. Smaller pixel pitches support 
+higher spatial resolution for endodontic and implant applications. The compact CMOS 
+architecture also makes smaller, lighter CBCT units mechanically feasible, supporting the 
+development of chairside and portable systems that were not achievable with the bulkier a-
+Si FPD format.
+6. IGZO (Indium Gallium Zinc Oxide) Detectors
+While CMOS addresses the limitations of a-Si FPDs through a change in pixel architecture, 
+IGZO addresses them through a change in the semiconductor material used in the TFT 
+backplane, while retaining the conventional row-by-row readout structure. Indium gallium zinc 
+oxide exhibits substantially higher electron mobility than amorphous silicon — a property that 
+governs how quickly charge can be transported through the transistor and read out — while 
+retaining the ability to be deposited over large areas using the same low-temperature 
+manufacturing processes used for a-Si. This makes IGZO a manufacturable upgrade path for 
+FPD fabrication lines already producing a-Si panels.
+The practical consequences of higher carrier mobility are faster charge transport, reduced 
+electronic noise, and lower image lag — the residual ghost signal from a previous frame that 
+contaminates the next. Detector lag is particularly relevant in CBCT systems acquiring
+
+--- Page 9 ---
+
+projections at high frame rates, where incomplete charge clearing between successive frames 
+would degrade image quality. IGZO detectors achieve improved DQE and contrast resolution 
+compared with equivalent a-Si designs under the same exposure conditions. They are 
+beginning to appear in advanced CBCT systems as the successor to conventional a-Si FPDs 
+within the TFT-based product family.
+Common Misconception: IGZO and CMOS Are the Same Technology
+IGZO refers to the semiconductor material used in the thin-film transistor backplane — it is a 
+material choice within a conventional TFT-array architecture. CMOS refers to a pixel 
+architecture in which each pixel contains its own amplifier and readout circuit. Both 
+approaches address the performance limitations of a-Si FPDs but through entirely different 
+engineering routes. IGZO detectors retain the sequential row-by-row readout of conventional 
+FPDs; CMOS detectors use parallel per-pixel readout. The distinction matters for 
+understanding their respective performance profiles — IGZO primarily improves lag and 
+noise within the TFT architecture; CMOS additionally enables faster frame rates through 
+parallel readout.
+7. Photon-Counting Detectors
+All of the detector types described above — from the image intensifier to IGZO — share one 
+fundamental characteristic: they integrate the total charge deposited by all absorbed photons 
+during an exposure interval and report a single summed signal per pixel. This energy-integrating 
+approach means that electronic noise is added to the photon signal and cannot be separated 
+from it, limiting performance at low photon counts. Photon-counting detectors (PCDs) take a 
+different approach: rather than integrating total charge, they detect each individual photon 
+interaction as a discrete event and count only those that exceed an energy threshold, thereby 
+rejecting electronic noise entirely.
+The physical implementation uses cadmium telluride (CdTe) or cadmium zinc telluride (CZT) 
+photoconductors in which each absorbed photon generates a charge pulse. Application-specific 
+integrated circuits (ASICs) bonded directly to the detector measure the amplitude of each pulse 
+and compare it against one or more energy thresholds. Pulses above threshold are counted; 
+those below — predominantly electronic noise — are rejected. Multiple thresholds applied 
+simultaneously sort photons into separate energy bins, enabling spectral imaging: different 
+tissue types can be distinguished not just by how many photons they absorb but by the energies 
+at which they absorb preferentially. DQE approaches unity at low count rates because the noise 
+floor is essentially zero. The principal engineering challenge at clinical photon flux levels is 
+count-rate pile-up, where two nearly simultaneous photon interactions are registered as a single 
+event, distorting energy measurements. Photon-counting CT is already in clinical use in medical 
+CT systems, and adaptation to dental CBCT is under active development.
+
+Clinical Correlation: Photon-Counting Detectors in Dental CBCT
+A 2025 study published in Dentomaxillofacial Radiology (Jervis et al.) compared photon-
+counting sensors, standard CBCT protocols, and CMOS sensors for detecting gaps 
+between gutta-percha and root canal walls. Photon-counting sensors achieved the highest 
+sensitivity (88.5%) and accuracy (81.6%), substantially above CBCT (sensitivity 50.7–
+56.3%; accuracy 45.9–53.2%). However, photon-counting specificity was low (40.3%),
+
+--- Page 10 ---
+
+compared with CBCT specificity of 90.3–97.2%. CMOS detectors showed balanced 
+performance across sensitivity, specificity, and accuracy (approximately 72–75%), with AUC 
+values of approximately 83% versus 74% for CBCT. The data suggest that photon-counting 
+sensors are highly sensitive but currently prone to false positives from artefact over-
+interpretation in endodontic applications. CMOS sensors represent the most reliable current 
+option for high-accuracy endodontic imaging. Photon-counting systems for dental CBCT 
+remain at the research and early clinical prototype stage.
+The following table places all seven sensor architectures against the parameters most relevant 
+to clinical CBCT, summarising the performance profile of each:
+Sensor Type 
+Conversion 
+Spatial 
+Resolution
+DQE 
+(Approx.)
+Clinical Status
+Image Intensifier + 
+CCD
+Indirect (vacuum 
+tube)
+Moderate; intrinsic 
+geometric 
+distortion
+30–50% 
+Legacy; replaced 
+entirely
+CCD (direct-
+coupled)
+Indirect 
+(scintillator + 
+fibre/lens)
+High; limited 
+frame rate
+40–60% 
+Niche / scientific use
+High 
+50–70% 
+Current mainstream 
+standard
+Indirect FPD (a-Si 
++ CsI:Tl)
+Indirect 
+(columnar 
+scintillator + a-Si 
+TFT)
+Direct FPD (a-Se) 
+Direct (no 
+scintillator)
+Superior MTF; no 
+light spread
+60–80% 
+Emerging in dental 
+CBCT
+CMOS Active Pixel 
+Sensor
+Indirect 
+(scintillator + 
+CMOS)
+Very high; fast 
+parallel readout
+55–75% 
+Current — growing 
+rapidly
+IGZO FPD (IGZO + 
+CsI:Tl)
+Indirect 
+(columnar 
+scintillator + 
+IGZO TFT)
+Very high; 
+reduced lag
+65–80% 
+Emerging — advanced 
+systems
+Photon Counting 
+(CdTe/CZT)
+Direct + energy-
+resolved
+Ultra-high; energy-
+selective bins
+Up to 
+~90%
+Research / early clinical
+Table 3.1 Comparative characteristics of sensor technologies in CBCT. DQE values are approximate
+published ranges at low spatial frequencies. Clinical status reflects the position at time of writing.
+Common Misconception: Higher DQE Always Means Better Clinical Image Quality
+DQE is necessary but not sufficient for clinical diagnostic performance. A sensor with high 
+DQE but poor MTF produces low-noise images in which fine detail is blurred — adequate for 
+large-structure assessment but insufficient for endodontic or periodontal bone tasks 
+requiring resolution of structures at 0.15–0.3 mm. Conversely, excellent MTF with moderate
+
+--- Page 11 ---
+
+DQE resolves fine detail but may require a dose increase to maintain acceptable SNR. The 
+clinically appropriate sensor balances DQE and MTF for the spatial frequency range of the 
+diagnostic task, not simply the one with the highest DQE figure. This is why sensor selection 
+should always be matched to the clinical task profile of the practice.
+
+3.3 Pixels, Voxels, and the Spatial Representation of Anatomy
+
+The sensor, as described in Section 3.2, captures each projection as a two-dimensional array of 
+intensity values. The reconstruction algorithm then takes these hundreds of two-dimensional 
+projections and assembles them into a three-dimensional volume. To do this, it must assign 
+every measurement a location in space — a coordinate in the two-dimensional detector plane 
+for each projection, and ultimately a position in the three-dimensional reconstructed grid. The 
+units of these spatial coordinates are the pixel (in the two-dimensional projection) and the voxel 
+(in the three-dimensional volume). Understanding what these units are, how large they are, and 
+what governs their dimensions is essential for interpreting what a CBCT volume can and cannot 
+resolve.
+
+3.3.1 The Pixel
+
+The pixel — picture element — corresponds to the area of the detector covered by a single 
+photodiode or CMOS photodetector unit. The pixel pitch, the centre-to-centre distance between 
+adjacent pixels, is the fundamental sampling interval of the projection image: it determines how 
+finely the spatial distribution of X-ray intensity across the detector is sampled. In current clinical 
+CBCT sensors, pixel pitch ranges from approximately 0.076 mm in dedicated small-FOV high-
+resolution systems to 0.4 mm in large-FOV craniofacial systems.
+It is tempting to equate a smaller pixel pitch with unconditionally better image quality, but this 
+relationship is more nuanced. The pixel pitch does set the theoretical upper limit on achievable 
+resolution — the Nyquist frequency — but the actual achieved spatial resolution in a real system 
+is almost always lower than this theoretical limit, because of additional blurring from the 
+scintillator MTF and from geometric unsharpness produced by the finite focal spot of the X-ray 
+tube. Reducing pixel pitch below the level at which these other factors dominate the resolution 
+budget gains little in real spatial resolution while increasing data volume, processing demands, 
+and, if voxel size is reduced proportionally, the dose required to maintain adequate signal-to-
+noise ratio per voxel.
+
+Definition: The Nyquist Limit and Spatial Sampling
+The Nyquist sampling theorem states that to represent a signal at a given spatial frequency 
+without aliasing, the sampling interval must be at least twice as fine as that frequency. For a 
+detector with pixel pitch d, the maximum spatial frequency that can be represented is 1/(2d) 
+line pairs per millimetre — the Nyquist frequency. For a 0.2 mm pixel pitch, this is 2.5 lp/mm. 
+Structures finer than the Nyquist frequency cannot be represented in the projection image 
+regardless of how sharp the X-ray beam or how large the detector. This places an absolute 
+limit on resolution that is independent of the reconstruction algorithm — and it explains why
+
+--- Page 12 ---
+
+reducing voxel size beyond a certain point, without also reducing focal spot size and 
+scintillator thickness, produces no further improvement in resolved detail in the final volume.
+
+3.3.2 The Voxel
+
+The voxel — volume element — is the three-dimensional equivalent of the pixel. It is the 
+smallest unit of the reconstructed CBCT volume: a rectangular parallelepiped to which the 
+reconstruction algorithm assigns a single grey value representing the mean X-ray attenuation of 
+all tissue contained within that volume element. The reconstructed volume is a three-
+dimensional matrix of such voxels, containing several million to several hundred million 
+individual elements depending on the field of view and voxel size. Voxel sizes in dental CBCT 
+range from 0.07 mm in ultra-high resolution small-FOV systems to 0.4 mm in large-FOV 
+craniofacial protocols.
+Two common misconceptions about the voxel are worth addressing directly, because both 
+affect how clinicians interpret acquisition parameters. The first is that the voxel is simply a 
+captured unit of data — something the hardware collects in the same way the pixel collects light. 
+This is incorrect. The voxel is mathematically constructed during reconstruction: its value is 
+computed from the intersection of hundreds of X-ray beams that have each traversed that point 
+in space from different angles during the full rotation. The voxel does not exist in the raw 
+projection data; it is derived from it. The second misconception is that the voxel size equals the 
+detector pixel size. In fact, voxel size is related to detector pixel pitch by the geometric 
+magnification of the system:
+Voxel size ≈ Detector pixel pitch / Magnification factor
+where Magnification factor = Source-to-Detector Distance (SDD) / Source-to-Isocentre Distance (SID)
+Because the magnification factor is always greater than 1 — the detector is always farther from 
+the source than the isocentre — the reconstructed voxel at the isocentre is always smaller than 
+the physical detector pixel. This is a direct consequence of the cone-beam geometry and 
+applies to all CBCT systems regardless of detector type.
+
+3.3.3 Isotropic and Anisotropic Voxels
+
+Having established what a voxel is and how its size is determined, a further distinction is 
+needed: whether the voxel is the same size in all three spatial directions, or different sizes in 
+different directions. An isotropic voxel has equal dimensions in all three axes (x = y = z) — it is 
+a cube. An anisotropic voxel has differing dimensions along different axes — typically a larger 
+slice thickness in the z-direction than in the in-plane x and y dimensions.
+Most dental CBCT systems are designed to produce isotropic voxels, and this is a clinically 
+important property. Because the voxel is cubic, the reconstructed volume can be reformatted in 
+any plane — axial, coronal, sagittal, or any oblique orientation — without loss of resolution or 
+introduction of geometric distortion. A cross-section reformatted along the long axis of an
+
+--- Page 13 ---
+
+impacted canine contains the same voxel dimension as an axial cross-section through the same 
+volume, and measurements made in either plane are equally reliable. This multiplanar equality 
+is directly dependent on isotropy.
+Anisotropic voxels are occasionally produced in CBCT systems using extended rotation 
+protocols or reduced projection sets. When the slice thickness exceeds the in-plane pixel 
+dimension, measurements made perpendicular to the thicker dimension carry greater 
+uncertainty. Clinicians working with systems that do not specify isotropic reconstruction should 
+verify the voxel dimensions before performing submillimetre measurements in planes 
+perpendicular to the z-axis.
+
+Clinical Correlation: Isotropic Voxels and Multiplanar Reconstruction
+The value of isotropic voxels is most apparent when the anatomy of interest does not align 
+with any standard anatomical plane — which is the case more often than not in dental 
+CBCT. Impacted teeth, ectopic canines, root canal morphology, and mandibular nerve 
+course all typically require oblique reformatting to be assessed in a diagnostically useful 
+orientation. Because all planes through an isotropic volume contain the same voxel 
+dimension, the clinician can freely rotate and reformat the volume to align cross-sections 
+with any anatomical reference without resolution penalty. This multiplanar flexibility is not 
+achievable with conventional two-dimensional radiographic techniques, and it is directly 
+dependent on the isotropic nature of the voxel.
+
+3.3.4 Voxel Size and Its Clinical Consequences
+
+Voxel size selection is not a default that should be left to the system preset — it is a clinical 
+decision with consequences for spatial resolution, image noise, dose, and the reliability of 
+measurements. The interactions between these factors are governed by straightforward 
+physics, but they are frequently misunderstood in clinical practice.
+Effect on Spatial Resolution and Image Noise
+Smaller voxels increase the theoretical spatial resolution of the reconstructed volume, because 
+finer sampling allows the reconstruction algorithm to represent detail at higher spatial 
+frequencies. However, when voxel size is reduced while keeping the total dose constant, the 
+number of X-ray photons contributing to each voxel's grey value decreases — because the 
+same total photon fluence is now divided among more, smaller sampling elements. Quantum 
+noise increases accordingly. The quantitative relationship is unforgiving: to maintain the same 
+signal-to-noise ratio while halving the voxel size in all three dimensions requires approximately 
+eight times the dose (a factor of two in each of three spatial dimensions). If dose is not 
+increased proportionally, the smaller-voxel image is noisier, potentially making fine structures 
+less visible, not more, because the noise floor rises relative to the signal from small low-contrast 
+features.
+
+--- Page 14 ---
+
+Effect on Contrast, Measurement Accuracy, and Artefacts
+Smaller voxels improve the sharpness of high-contrast interfaces such as enamel-dentine 
+junctions and the cortical-trabecular bone boundary. Soft-tissue contrast, already limited in 
+CBCT, does not improve proportionally, because scatter and beam hardening dominate over 
+voxel sampling at the tissue contrast frequencies relevant to soft tissue. For measurement 
+accuracy, published studies demonstrate that CBCT maintains linear accuracy within ±0.2 mm 
+at voxel sizes of 0.3–0.4 mm (Waltrick et al., 2013; Fokas et al., 2018; Leung et al., 2010), 
+meaning that reducing voxel size further does not substantially improve implant planning or 
+orthodontic measurement precision — but does increase dose and noise. For artefact 
+behaviour, beam-hardening and scatter artefacts are more visually prominent at smaller voxel 
+sizes because the noise floor is lower and the artefact signal stands out more sharply. Larger 
+voxels average the artefact signal across a greater tissue volume, smoothing but not eliminating 
+it.
+Clinical Note: Voxel Size Selection by Diagnostic Task
+• Implant planning: 0.2–0.3 mm voxel size is adequate. The diagnostic task — 
+assessing bone volume, nerve course, and adjacent tooth proximity — does not 
+require sub-0.2 mm resolution, and using a smaller voxel increases dose without 
+improving the diagnostic decision.
+• Endodontic assessment and root fracture detection: 0.08–0.125 mm voxel size 
+provides the spatial resolution required to identify canal morphology, fine fracture 
+lines, and periapical anatomy. These structures are at or below the resolution 
+threshold of larger voxel protocols.
+• Orthodontic and craniofacial assessment: 0.3–0.4 mm voxel size is appropriate. The 
+goal is visualisation of skeletal structures and dental positions at a scale that does 
+not require fine voxel resolution. Smaller voxels would increase dose without 
+improving the clinical decision for these tasks.
+Common Misconception: Smaller Voxel Size Always Produces a Better Diagnostic 
+Image
+Smaller voxels increase theoretical spatial resolution but do not automatically improve 
+diagnostic image quality. Reducing voxel size while maintaining dose increases noise per 
+voxel; maintaining signal-to-noise ratio at smaller voxel size requires substantially more 
+dose — approximately eight times for halving all three voxel dimensions. For most clinical 
+tasks, the limiting factor on diagnostic performance is not spatial resolution but noise and 
+subject contrast — factors that are unimproved or worsened by voxel size reduction without 
+proportional dose increase. Voxel size should be matched to the spatial frequency 
+requirement of the diagnostic task, not minimised by default.
+
+3.4 Sensor Calibration and Correction
+
+--- Page 15 ---
+
+Even a sensor with excellent DQE and MTF will produce diagnostically unreliable images if it is 
+not correctly calibrated. Raw projection data from any CBCT sensor contains systematic errors 
+• non-uniform pixel sensitivity, residual electrical signal without X-ray exposure, non-
+responsive pixels, and residual signal from previous frames — that would propagate into the 
+reconstructed volume as characteristic artefacts if uncorrected. CBCT systems apply a set of 
+calibration corrections to the raw data automatically before reconstruction. These processes are 
+invisible to the clinical user, but their physical basis is worth understanding because calibration 
+failure — or gradual drift in calibration accuracy over time — produces specific, recognisable 
+artefact patterns.
+Flat-field (gain) calibration is the most fundamental correction. It addresses the fact that not all 
+pixels in the detector respond identically to the same incident X-ray intensity — differences in 
+scintillator thickness, photodiode sensitivity, and transistor gain create a fixed spatial pattern of 
+sensitivity variation across the active area. A reference image is acquired with a uniform X-ray 
+field and no patient, mapping this sensitivity variation. All subsequent projections are normalised 
+pixel-by-pixel against this reference. Without flat-field correction, the fixed pattern of sensitivity 
+variation — sampled identically at every rotation angle because the same pixels are always in 
+the same position — is interpreted by the reconstruction algorithm as a circularly symmetric 
+density variation in the object, producing ring artefacts centred on the rotation axis.
+Dark-field correction removes the residual electrical signal present in the detector without any 
+X-ray exposure, arising from thermally generated electron-hole pairs in the semiconductor. This 
+dark signal adds a systematic offset to all projection values. A dark frame is acquired with the X-
+ray source off and subtracted from all projection images before flat-field normalisation is applied. 
+Together, flat-field and dark-field corrections form the two-point calibration that is universally 
+applied in clinical CBCT.
+Dead pixel correction addresses individual non-responsive pixels — caused by manufacturing 
+defects or progressive radiation damage accumulated over the detector's operating life. Non-
+responsive pixels contribute a fixed incorrect value to their projection location at every rotation 
+angle, producing a fixed-pattern artefact in the reconstructed volume. The system maps 
+defective pixels and replaces their values by interpolation from functional neighbouring pixels. 
+The dead pixel count is a standard quality-assurance measurement; a rapid increase between 
+calibration intervals may indicate radiation damage accumulation and should prompt 
+manufacturer inspection.
+Lag correction addresses a subtler source of systematic error: incomplete charge discharge 
+between successive detector frames. If charge accumulated during one projection is not fully 
+cleared before the next projection is read, a ghost of the previous frame contaminates the 
+current one — detector lag. At high frame rates, lag from each projection bleeds into all 
+subsequent ones, progressively smearing the projection dataset and producing artefacts in the 
+reconstructed volume. Lag is minimised by using scintillator materials with fast decay constants 
+(one reason CsI:Tl is preferred over GOS in high-frame-rate applications) and by correction 
+algorithms that model and subtract the predicted residual signal from each frame based on the 
+known decay behaviour of the scintillator.
+
+--- Page 16 ---
+
+Common Misconception: Calibration Performed at Installation Does Not Need 
+Repeating
+Detector calibration is not a one-time procedure. Pixel gain drifts as the detector ages and 
+accumulates radiation exposure, new dead pixels appear with accumulated dose, and dark 
+current levels shift with temperature and time. A flat-field calibration performed months 
+earlier at a different room temperature may not accurately represent current detector 
+response, producing subtle ring artefacts or systematic grey-value shifts that are not 
+immediately obvious on clinical images but may affect quantitative measurements and 
+diagnostic confidence. CBCT manufacturers specify recalibration intervals — typically daily 
+or weekly for flat-field and dark-field, with more comprehensive recalibration monthly or 
+quarterly. These schedules are specified for physical reasons and are a required component 
+of clinical quality assurance, not optional housekeeping.
+
+3.5 Acquisition Parameters: Bringing It Together
+
+The physics described in the preceding sections does not operate in isolation — sensor 
+performance, field of view, voxel size, kVp, and calibration state all interact in the final 
+reconstructed volume. The clinician who understands these interactions is in a position to make 
+protocol choices that are matched to the diagnostic task, rather than accepting system defaults 
+that may have been optimised for a different clinical context.
+A high-DQE direct conversion sensor operating at a large FOV with a coarse voxel is not the 
+same clinical instrument as the same sensor at a small FOV with a fine voxel. The spatial 
+resolution, noise characteristics, dose, and susceptibility to artefact are fundamentally different 
+in each configuration. Equally, using a small-FOV, fine-voxel protocol for a task that requires 
+only craniofacial coverage at moderate resolution irradiates the patient more than necessary 
+and may produce a noisier image than a larger-voxel protocol at the same dose. Responsible 
+CBCT practice requires pre-selecting the configuration that is appropriate for each patient and 
+each clinical question.
+Table 3.2 summarises recommended acquisition parameter ranges for the most common dental 
+CBCT clinical tasks, drawing together the DQE, MTF, voxel size, and dose considerations 
+described in this chapter:
+Clinical Task 
+Recommended 
+FOV
+Voxel 
+Size
+kVp 
+Rationale
+Endodontic 
+assessment / root 
+fracture
+Small (4–6 cm) 
+0.08–
+
+0.125 mm
+
+70–80 
+Fine structural detail requires 
+small voxel; small FOV limits 
+dose and scatter
+Implant site planning 
+(single tooth)
+Small–medium 
+(6–8 cm)
+0.15–0.25 
+mm
+80–90 
+Bone volume and nerve course 
+assessment does not require 
+sub-0.15 mm resolution
+
+--- Page 17 ---
+
+Full-arch implant 
+planning
+Medium (8–10 
+cm)
+0.2–0.3 
+mm
+90 
+Full-arch coverage with 
+adequate bone detail; larger 
+voxel maintains acceptable SNR
+Orthodontic / impaction 
+assessment
+Medium–large 
+(10–15 cm)
+0.25–0.4 
+mm
+80–90 
+Dental positions and skeletal 
+relationships do not require high 
+spatial resolution
+Craniofacial / 
+orthognathic planning
+Large (15+ cm) 
+0.3–0.4 
+mm
+90–110 
+Full craniofacial coverage; 
+higher kVp improves penetration 
+across large patient cross-
+section
+Temporomandibular 
+joint assessment
+Small–medium 
+(8 cm, bilateral)
+0.15–0.2 
+mm
+80–90 
+Condylar surface detail requires 
+adequate resolution; bilateral 
+coverage in single acquisition
+Table 3.2 Recommended acquisition parameter ranges for common dental CBCT clinical tasks. Values
+are indicative; the protocol for a specific patient and system should be confirmed against the
+manufacturer's validated protocols and adjusted for patient size and anatomy.
+Chapter Summary: The Genesis and Evolution of Cone-Beam Computed Tomography
+The following key concepts have been introduced in this chapter:
+• The CBCT acquisition chain — sensor, field of view, and voxel size — forms an 
+interdependent set of parameters. Changing any one of them affects the others, and 
+protocol selection requires understanding how they interact rather than treating each 
+in isolation.
+• DQE — detective quantum efficiency — quantifies the fraction of incident X-ray 
+photons converted to useful image signal. It directly determines the minimum dose 
+required for a given diagnostic task. A 15 percentage point difference in DQE 
+between systems translates to a 15% difference in dose at equivalent image quality.
+• MTF — modulation transfer function — describes how a sensor preserves image 
+contrast across spatial frequencies. In indirect detectors, MTF is limited primarily by 
+lateral light spread in the scintillator. In direct conversion detectors, charge is driven 
+vertically by an applied electric field, eliminating light spread and improving MTF at 
+high spatial frequencies. The clinically significant consequence is that direct 
+conversion sensors outperform indirect sensors for fine-detail tasks at 0.15–0.3 mm.
+• The image intensifier has been entirely replaced by flat-panel detector technology. 
+The current clinical standard is the indirect FPD with a-Si and CsI:Tl. CMOS and 
+IGZO-based detectors are increasing in adoption. Direct conversion a-Se FPDs are 
+emerging in high-resolution applications. Photon-counting detectors remain at the 
+research and early clinical prototype stage.
+• The voxel is mathematically constructed during reconstruction, not captured by 
+hardware. Its size equals detector pixel pitch divided by the geometric magnification 
+factor. Halving voxel size in all three dimensions while maintaining signal-to-noise 
+ratio requires approximately eight times the dose. Voxel size must therefore be 
+matched to the spatial frequency requirement of the diagnostic task, not minimised 
+by default.
+
+--- Page 18 ---
+
+• Isotropic voxels — equal in all three spatial dimensions — allow reformatting in any 
+plane without resolution penalty. This is the basis of CBCT's multiplanar capability. 
+Anisotropic voxels, where slice thickness exceeds in-plane dimensions, reduce the 
+reliability of measurements made perpendicular to the thicker axis.
+• Sensor calibration — flat-field, dark-field, dead pixel, and lag correction — must be 
+repeated at manufacturer-specified intervals. Calibration drift produces specific, 
+recognisable artefacts: ring patterns from gain non-uniformity, fixed-pattern noise 
+from dead pixels, and ghost images from detector lag. Calibration performed at 
+installation is not a substitute for routine scheduled recalibration.
+Self-Assessment Questions
+Worked answers are available in the accompanying online resource.
+1. A CBCT manufacturer quotes a DQE of 0.72 for their flat-panel detector. Explain 
+what this value means in physical terms, and describe the clinical consequence for a 
+practice deciding between this system and a competing system with a DQE of 0.55. Include 
+a specific example referencing paediatric dose management.
+2. Compare the indirect and direct conversion flat-panel detector architectures. For 
+each, identify the mechanism by which X-ray photons are converted to electrical signal, the 
+principal factor limiting spatial resolution, and the clinical application for which the 
+architecture is most appropriate.
+3. A CBCT volume acquired for endodontic assessment shows fixed-pattern 
+concentric rings centred on the rotation axis. Identify the most likely cause, explain the 
+physical mechanism producing the artefact, and describe the corrective action. What finding 
+would indicate that a service call is warranted rather than routine recalibration?
+4. A colleague argues that using a 0.08 mm voxel size for all CBCT acquisitions 
+produces the best possible diagnostic images. Using the physical relationships between 
+voxel size, dose, and SNR described in this chapter, explain why this is not correct, and 
+describe a more appropriate approach to voxel size selection for a practice performing 
+implant planning, endodontic assessment, and orthodontic work.
+5. Explain the difference between a pixel and a voxel in CBCT, including how the 
+voxel size is mathematically determined from detector pixel pitch and system 
+geometry. Why is the reconstructed voxel at the isocentre always smaller than the physical 
+detector pixel, and what is the consequence of this relationship for the minimum achievable 
+voxel size in a given system?
+6. A CBCT system produces anisotropic voxels with in-plane dimensions of 0.2 mm 
+and a slice thickness of 0.6 mm. Describe the clinical consequence for: (a) multiplanar 
+reformatting in the coronal and sagittal planes; (b) linear measurements made across the 
+thicker voxel dimension; and (c) the assessment of the periodontal ligament space.
+7. Compare the CMOS and IGZO sensor architectures as successors to conventional 
+a-Si FPDs. For each, describe the specific limitation of a-Si that it addresses, the 
+engineering mechanism by which it does so, and the performance improvement that results. 
+Why are these two approaches not interchangeable descriptions of the same technology?
+
+--- Page 19 ---
+
+References
+Organised by Section
+Sections 3.1–3.2 — Sensor Physics and Performance Metrics
+1. Seibert JA, Boone JM. X-ray imaging physics for nuclear medicine technologists. Part 2: X-
+ray interactions and image formation. J Nucl Med Technol. 2005;33(1):3–18.
+Accessible review of detector physics, DQE, MTF, and dynamic range as applied to digital 
+radiographic sensors; provides the physical basis for the evaluation framework in Section 3.2.1.
+2. Chotas HG, Dobbins JT, Ravin CE. Principles of digital radiography with large-area, 
+electronically readable detectors: a review of the basics. Radiology. 1999;210(3):595–599.
+Overview of flat-panel detector principles including indirect versus direct conversion, pixel 
+architecture, and the DQE/MTF framework; foundational reference for the detector physics in 
+Section 3.2.2 and 3.2.3.
+3. Samei E, Flynn MJ, Reimann DA. A method for measuring the presampled MTF of digital 
+radiographic systems using an edge test device. Med Phys. 1998;25(1):102–113.
+Standard methodology paper for MTF measurement in digital radiography; provides the 
+technical basis for the MTF discussion and the MTF₁₀ resolution criterion in Section 3.2.1.
+Section 3.2.3 — Sensor Technology Types
+4. Zhao W, Rowlands JA. X-ray imaging using amorphous selenium: feasibility of a flat panel 
+self-scanned detector for digital radiology. Med Phys. 1995;22(10):1595–1604.
+The foundational paper describing direct conversion amorphous selenium flat-panel detectors 
+and their MTF advantage over indirect systems; primary reference for the a-Se detector 
+discussion.
+5. Jervis I, Davies J, Patel S, Drage N, Thomas D. Accuracy of photon-counting detectors, 
+CBCT protocols, and CMOS sensors for detecting endodontic obturation voids. Dentomaxillofac 
+Radiol. 2025 [Epub ahead of print].
+2025 comparative study of photon-counting sensors, CMOS, and CBCT for endodontic void 
+detection; primary source for the photon-counting clinical correlation data in Section 3.2.3.
+6. Renger B, Brieskorn C, Behrends C, Bernhardt P. Evaluation of the image quality of digital 
+flat-panel detectors in comparison with screen-film systems — a multireader study. Eur Radiol. 
+2007;17(7):1816–1822.
+
+--- Page 20 ---
+
+Comparative evaluation of flat-panel detector performance metrics; provides context for the FPD 
+versus CCD and II comparison in Section 3.2.3.
+Sections 3.3 — Pixels, Voxels, and Spatial Representation
+7. Brüllmann D, Schulze R. Spatial resolution in CBCT machines for dental and maxillofacial 
+radiology — what do we know today? Dentomaxillofac Radiol. 2015;44(1):20140202.
+Systematic review of spatial resolution in dental CBCT, including the relationship between voxel 
+size, pixel pitch, and MTF; cited in Section 3.3.2 for the pixel-voxel distinction and the 
+magnification factor relationship.
+8. Waltrick KB, de Abreu-Júnior MJ, Corrêa M, Zastrow MD, d'Avila Dutra V. Accuracy of linear 
+measurements and visibility of the mandibular canal of cone-beam computed tomography 
+images with different voxel sizes: an in vitro study. J Periodontol. 2013;84(1):68–75.
+Demonstrates CBCT measurement accuracy within ±0.2 mm at voxel sizes of 0.3–0.4 mm; cited 
+in Section 3.3.4 for the relationship between voxel size and measurement accuracy.
+9. Fokas G, Vaughn VM, Fritton JC, Mauldin CC. Accuracy of linear measurements on 
+panoramic radiographs and cone-beam computed tomography images. Clin Oral Implants Res. 
+2018;29(Suppl 18):153–159.
+Comparative measurement accuracy study across voxel sizes; cited in Section 3.3.4 for the 
+evidence base on voxel size and precision in clinical measurement tasks.
+10. Leung CC, Palomo L, Griffith R, Hans MG. Accuracy and reliability of cone-beam computed 
+tomography for measuring alveolar bone height and detecting bony dehiscences and 
+fenestrations. Am J Orthod Dentofacial Orthop. 2010;137(4 Suppl):S109–119.
+Validates CBCT measurement accuracy at standard voxel sizes for alveolar bone assessment; 
+supports the measurement accuracy discussion in Section 3.3.4.
+Section 3.4 — Sensor Calibration
+11. European Commission. Radiation Protection No. 172: Cone Beam CT for Dental and 
+Maxillofacial Radiology — Evidence-Based Guidelines. Luxembourg: Publications Office of the 
+EU; 2012.
+EC guidance document for dental CBCT including sensor quality assurance and calibration 
+requirements; regulatory basis for the recalibration interval discussion in Section 3.4.
+12. Siewerdsen JH, Jaffray DA. A ghost story: spatio-temporal response characteristics of an 
+indirect-detection flat-panel imager. Med Phys. 1999;26(8):1624–1641.
+
+--- Page 21 ---
+
+Quantitative characterisation of detector lag (ghosting) in indirect flat-panel detectors and the 
+correction methods used to address it; primary reference for the lag correction discussion in 
+Section 3.4.
+Section 3.5 — Acquisition Parameter Selection
+13. Scarfe WC, Farman AG. What is cone-beam CT and how does it work? Dent Clin North Am. 
+2008;52(4):707–730.
+Comprehensive overview of CBCT acquisition physics and clinical protocol considerations; the 
+standard introductory reference for the acquisition parameter content of Section 3.5.
+14. Pauwels R, Beinsberger J, Collaert B, et al. Effective dose range for dental cone beam 
+computed tomography scanners. Eur J Radiol. 2012;81(2):267–271.
+Multi-system dose comparison demonstrating the effect of FOV, voxel size, and kVp selection 
+on effective dose; provides the dose basis for the clinical task protocol recommendations in 
+Table 3.2.
+15. Ludlow JB, Timothy R, Walker C, et al. Effective dose of dental CBCT — a meta analysis of 
+published data and additional data for nine CBCT units. Dentomaxillofac Radiol. 
+2015;44(1):20140197.
+Meta-analysis of effective dose data across dental CBCT systems; supports the dose-
+optimisation discussion and the rationale for task-specific protocol selection in Table 3.2.

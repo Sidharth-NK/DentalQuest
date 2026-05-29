@@ -1,0 +1,1247 @@
+
+--- Page 1 ---
+
+CHAPTER 2 
+The X-Ray Tube: Principles, Engineering and 
+CBCT Practice
+
+Chapter Objectives
+
+On completion of this chapter, the reader should be able to:
+• Describe the construction and function of each component of the X-ray tube: 
+envelope, cathode assembly, anode assembly, and tube housing.
+• Explain the mechanisms of bremsstrahlung and characteristic radiation production 
+and identify the factors that determine the energy of each.
+• Describe the effects of kVp, mA, and exposure time on beam quality, beam quantity, 
+patient dose, and image noise, and explain why mAs — not mA — is the primary 
+exposure control.
+• Explain the line-focus principle, define actual and effective focal spot, and relate focal 
+spot size to geometric unsharpness in CBCT images.
+• Describe the engineering demands placed on X-ray tubes in CBCT systems, 
+including pulsed operation, partial-arc acquisition, and stationary anode design.
+• Identify the principal tube failure modes — vacuum loss, anode crazing, focal spot 
+blooming, oil overheating — and their clinical signs.
+• Explain inherent and added filtration, describe their effect on beam quality and 
+patient dose, and identify the minimum filtration requirement for CBCT.
+• Describe a minimum quality-assurance programme for CBCT tube performance, 
+including acceptance testing parameters and routine check frequency.
+• Outline current research directions in X-ray source development relevant to future 
+CBCT systems.
+CBCT systems produce X-rays by the same physical mechanism as every other diagnostic X-
+ray device — accelerated electrons striking a metal target in a vacuum. The clinical 
+consequences of this process — image sharpness, artefact patterns, patient dose, and tube 
+longevity — depend on the engineering of the tube and the parameters selected at the console. 
+This chapter describes the construction of the X-ray tube, the physics of photon production, the 
+function of each electrical parameter, and the specific engineering requirements of CBCT tube 
+assemblies.
+
+--- Page 2 ---
+
+2.1 From Crookes to CBCT: A Brief History of the X-Ray Tube
+
+The history of the X-ray tube is the history of three successive engineering problems: controlling 
+electron production, managing heat at the target, and maintaining a stable vacuum. Each 
+problem had to be solved before the technology could progress.
+
+Historical Note: Roentgen and the Crookes Tube (1895)
+On 8 November 1895, Wilhelm Conrad Roentgen observed that a fluorescent screen across 
+his darkened laboratory was glowing despite being shielded from the gas-discharge tube he 
+was using. He identified the cause as a previously unknown radiation, which he named X-
+rays. His first radiograph — of his wife Bertha's hand — was published within weeks. Within 
+a year, X-rays were in use in military field hospitals. Roentgen received the first Nobel Prize 
+in Physics in 1901.
+The tube Roentgen used was a Crookes discharge tube: residual gas molecules were 
+ionised by high voltage, and the accelerated ions struck the glass wall. Output depended on 
+residual gas pressure, which varied with temperature and use. Consistent clinical exposures 
+were not reproducible.
+The critical limitation of gas-discharge tubes — unpredictable and uncontrollable output — was 
+resolved in 1913 by William D. Coolidge at General Electric. Coolidge introduced the hot-
+cathode thermionic tube, in which electrons are liberated from a heated tungsten filament in a 
+hard vacuum. This separated the control of electron number (determined by filament 
+temperature) from the control of electron energy (determined by kilovoltage). Tube current and 
+beam quality could for the first time be independently selected.
+
+Definition: The Coolidge Tube (1913)
+A thermionic vacuum tube in which electrons are emitted from a heated tungsten filament. In 
+a hard vacuum, filament temperature controls electron emission rate, and applied 
+kilovoltage controls electron acceleration energy. These two variables are independent of 
+each other. 
+Clinical significance: every diagnostic X-ray tube in clinical use today is, in its fundamental 
+design, a Coolidge tube. The engineering refinements of the past century — rotating 
+anodes, fine focal spots, flat-panel detectors — are built onto this basic architecture.
+The next major development was the rotating anode, introduced commercially in the 1930s. 
+Rather than striking a fixed target, the electron beam hits the rim of a spinning tungsten disk. 
+Heat is distributed over a large annular track, dramatically increasing thermal capacity for high-
+power, short-duration exposures. Dental and CBCT tubes, which operate at low mA over longer 
+scan times, often retain stationary anodes because the thermal advantage of rotation is not 
+required at dental operating parameters.
+
+--- Page 3 ---
+
+Historical Note: CBCT for Dentistry (1998–2001)
+The application of cone-beam geometry to dental imaging was developed in parallel by Arai 
+and colleagues in Japan (published 1999) and by QR s.r.l. in Italy under the NewTom brand 
+(commercial launch in Europe 1996–97, US FDA clearance 2001). Medical CT uses a 
+narrow fan beam with multiple detector rows; dental CBCT uses a diverging cone beam and 
+a flat-panel detector that rotates around the patient's head in a single sweep.
+The X-ray tube in these early CBCT systems was derived from conventional dental 
+panoramic equipment — a heritage that continues to influence CBCT tube design in terms 
+of focal spot size, mA range, and thermal capacity requirements.
+From 2001 to the present, CBCT technology has diversified in field-of-view size, detector 
+technology, dose reduction strategies, and AI-driven reconstruction. The X-ray tube itself, 
+however, remains recognisably the Coolidge tube: a tungsten filament in a vacuum, kilovoltage-
+accelerated electrons, and a metal target. The engineering refinements around this architecture 
+• pulsed emission, fine focal spots, controlled filtration — are the subject of this chapter.
+
+2.2 The Physics of X-Ray Production
+
+X-rays are produced when fast-moving electrons decelerate or when they displace inner-shell 
+electrons from target atoms. These two mechanisms produce two distinct components of the X-
+ray spectrum: bremsstrahlung and characteristic radiation.
+
+2.2.1 Bremsstrahlung Radiation
+
+The word bremsstrahlung is German for braking radiation. When an accelerated electron 
+passes close to the nucleus of a target atom, the Coulomb attraction between the negatively 
+charged electron and the positively charged nucleus deflects the electron and decelerates it. 
+The kinetic energy lost in this deceleration is emitted as an X-ray photon. The energy of the 
+photon depends on the degree of deceleration, which in turn depends on how close the electron 
+passes to the nucleus.
+Because electrons undergo many such interactions at varying distances from nuclei, 
+bremsstrahlung produces a continuous spectrum of photon energies from near-zero up to a 
+maximum equal to the full kinetic energy of the incident electron. This maximum — the quantum 
+limit — is reached when an electron loses all its kinetic energy in a single interaction:
+Emax = e × Vpeak = hνmax = hc / λmin
+where e is the electron charge, Vpeak is the peak kilovoltage (kVp), h is Planck's constant, c is 
+the speed of light, and λmin is the minimum wavelength. At 80 kVp — a typical CBCT setting — 
+the maximum photon energy is 80 keV and the minimum wavelength is approximately 0.0155 
+nm.
+
+--- Page 4 ---
+
+The bremsstrahlung spectrum rises from zero at the quantum limit, reaches a broad peak at 
+roughly one-third to one-half of the peak energy, and falls at low energies. In clinical practice, 
+the low-energy portion of this spectrum is removed by filtration before reaching the patient, 
+because low-energy photons contribute to surface dose without contributing to image formation.
+
+Clinical Correlation: kVp and the Bremsstrahlung Spectrum in CBCT
+In CBCT systems, kVp is typically fixed or selectable in coarse steps (70, 85, 90, 110 kVp). 
+Higher kVp shifts the bremsstrahlung spectrum toward higher energies, improving 
+penetration through dense structures such as the mandibular condyle or cortical bone, but 
+reducing inherent contrast between tissues of similar density. For dento-alveolar CBCT 
+where soft-tissue contrast is not the primary diagnostic goal, 80–90 kVp offers the best 
+balance between penetration and contrast. For implant assessment in heavily restored jaws, 
+90–110 kVp reduces beam-hardening artefacts from metallic materials.
+
+2.2.2 Characteristic Radiation
+
+Characteristic radiation arises when an incident electron ejects an inner-shell electron from a 
+target atom, creating a vacancy in that shell. An outer-shell electron drops to fill the vacancy, 
+and the energy difference between the two shells is emitted as an X-ray photon. Because 
+electron binding energies are fixed for each element, the emitted photon has a precisely defined 
+energy — it is characteristic of the target material.
+For tungsten — the near-universal anode material — the clinically important characteristic lines 
+are the K-series transitions, which occur when K-shell vacancies are filled. The principal 
+tungsten K-lines are:
+Transition 
+Notation 
+Photon Energy 
+(keV)
+Clinical Relevance
+L → K 
+Kα₁ 
+
+59.3 Significant contribution to CBCT beam at ≥70 kVp
+
+L → K 
+Kα₂ 
+
+57.9 As above
+
+M → K 
+Kβ₁ 
+
+67.2 Dominant at higher kVp settings
+
+M → K 
+Kβ₂ 
+
+69.1 As above
+
+N → K 
+Kβ₃ 
+~69.5 
+Minor contribution
+Table 2.1 Principal characteristic K-radiation lines for tungsten. K-shell characteristic radiation is only
+produced when kVp exceeds the K-edge binding energy of 69.5 keV — approximately 70 kVp. Below this
+threshold, only bremsstrahlung is produced.
+Common Misconception: Characteristic Radiation Dominates the X-Ray Spectrum
+Bremsstrahlung accounts for approximately 80–95% of total X-ray output in diagnostic 
+radiology. Characteristic radiation adds discrete intensity peaks superimposed on the 
+continuous bremsstrahlung background. Its clinical significance in dental CBCT lies not in
+
+--- Page 5 ---
+
+quantity but in energy: the tungsten K-lines fall between 57 and 70 keV, close to the energy 
+of maximum photoelectric absorption in bone and dental hard tissues, giving them 
+disproportionate value for contrast generation relative to their proportion of total output.
+
+2.2.3 The X-Ray Spectrum in Practice
+
+The spectrum reaching the patient is the raw emission spectrum modified by the tube's inherent 
+and added filtration. Filtration preferentially removes low-energy photons, shifting the mean 
+photon energy upward — a process called beam hardening. The resulting spectrum is more 
+penetrating than the raw emission spectrum, reducing skin dose relative to absorbed dose at 
+depth.
+Three properties define the clinical character of the X-ray beam:
+• Beam quality: described by the half-value layer (HVL) — the thickness of aluminium 
+that reduces beam intensity by 50%. A higher HVL indicates a harder, more penetrating 
+beam. HVL is determined primarily by kVp and filtration.
+• Beam quantity: the number of photons produced per unit time, determined by tube 
+current (mA) and exposure time. Beam quantity governs detector exposure and image 
+noise.
+• Beam energy: the distribution of photon energies across the spectrum, set by kVp and 
+filtration. Beam energy determines tissue penetration and the degree of photoelectric 
+versus Compton interactions.
+
+Clinical Correlation: Beam Hardening Artefacts in CBCT
+The polychromatic nature of the X-ray spectrum is the direct cause of beam-hardening 
+artefacts. As the beam traverses dense objects such as amalgam, implants, or cortical bone, 
+low-energy photons are preferentially absorbed, leaving a harder beam on the other side. 
+Reconstruction algorithms assume uniform beam behaviour and cannot fully correct for this 
+effect. The result is dark streaks between dense objects, cupping artefacts within round 
+dense structures, and bright rings at tissue-air interfaces. Clinicians who understand this 
+mechanism can anticipate which CBCT volumes are likely to be artefact-affected before 
+acquisition — particularly when multiple metallic restorations are present.
+
+2.3 Anatomy of the X-Ray Tube
+
+A diagnostic X-ray tube is a high-vacuum thermionic diode contained within a sealed envelope 
+and mounted in an oil-filled housing. Each structural component embodies specific engineering 
+choices with direct consequences for image quality, safety, and tube longevity.
+
+2.3.1 The Vacuum Envelope
+
+--- Page 6 ---
+
+The envelope maintains the high vacuum (10⁻⁶ to 10⁻⁸ Pa) essential for electron transport 
+without collision. Early tubes used borosilicate glass; modern tubes commonly use glass-metal 
+or metal-ceramic composite envelopes. Metal envelopes — typically stainless steel or titanium 
+• offer better heat dissipation and eliminate glass tracking, the progressive deposition of 
+vaporised tungsten on inner glass surfaces that can cause arcing and failure.
+The exit window is a thin region of the envelope — or a beryllium insert — that provides a low-
+attenuation path for X-rays to exit toward the patient. Beryllium (Z = 4) is the preferred material 
+for exit windows because its low atomic number minimises inherent filtration while providing 
+adequate structural strength to maintain the vacuum boundary against atmospheric pressure.
+Failure Mode: Vacuum Loss
+If the envelope develops a microcrack or weld failure, air enters the vacuum. Oxygen and 
+nitrogen molecules scatter accelerated electrons, reducing X-ray output and causing arcing 
+between anode and cathode. Clinical signs include sudden unexplained reduction in image 
+density, audible arcing from the tube head, tripping of tube protection circuits, and 
+occasionally a burnt smell. A tube with vacuum failure cannot be repaired and must be 
+replaced. Modern tube housings include vacuum monitoring sensors that trigger automatic 
+shutdown before catastrophic arcing occurs.
+
+2.3.2 The Cathode Assembly
+
+The cathode is the electron-emitting component of the tube. It comprises three elements: the 
+filament, the focusing cup, and the connecting leads.
+The filament is a tightly wound coil of tungsten wire, typically 0.1–0.2 mm in diameter, heated to 
+2200–2700°C by a low-voltage (6–12 V) supply. At these temperatures, tungsten emits 
+electrons by thermionic emission — thermal energy enables electrons to overcome the work-
+function barrier and escape the metal surface. Emission current follows the Richardson-
+Dushman equation, with strong temperature sensitivity: a small increase in filament temperature 
+produces a disproportionately large increase in emission current.
+Most clinical tubes contain two filaments of different sizes — a broad focus and a fine focus — 
+seated in the focusing cup (also called the Wehnelt cylinder). The clinician selects between 
+them by choosing the focal spot size at the console. The focusing cup surrounds the filament 
+and is held at a slightly negative potential relative to it. Its geometry creates an electrostatic lens 
+that focuses the electron stream into a narrow beam directed at the anode focal track. Focusing 
+cup geometry is one of the primary determinants of effective focal spot size.
+Common Misconception: Filament Current Controls Radiation Quality
+The filament heating current (3–6 A at 8–12 V) heats the filament to produce thermionic 
+emission — it sets the reservoir of available electrons. The tube current (mA) is the current 
+that flows across the tube when kilovoltage is applied. These are distinct circuits. Filament 
+current governs mA by controlling how many electrons are available; kVp governs beam
+
+--- Page 7 ---
+
+quality by controlling how fast those electrons travel. Increasing filament temperature 
+increases mA and therefore beam quantity — it has no effect on photon energy or beam 
+quality.
+
+Clinical Correlation: Filament Ageing and CBCT Consistency
+With each use, tungsten evaporates from the filament surface and deposits on the cooler 
+inner envelope. Over thousands of hours, the filament thins, resistance increases, and 
+emission efficiency falls. In CBCT systems where consistent, reproducible volumetric 
+acquisition is required, filament ageing manifests as a gradual reduction in mA for a given 
+filament current setting. Automatic exposure control circuits in modern CBCT systems 
+partially compensate, but periodic quality-assurance measurements of output consistency 
+are required to detect progressive filament degradation before it compromises diagnostic 
+images.
+
+2.3.3 The Anode Assembly
+
+The anode is the positive electrode of the tube — the target that receives the electron beam and 
+converts a small fraction of its kinetic energy into X-rays. At diagnostic energies, the efficiency 
+of X-ray production at a tungsten target is approximately 1–2%. The remaining 98–99% of input 
+energy is converted to heat at the focal spot. Managing this heat is the dominant engineering 
+constraint in X-ray tube design.
+Tungsten (W, atomic number 74) is the near-universal anode target material for three reasons: 
+its melting point (3422°C) allows operation at temperatures that would destroy other metals; its 
+high atomic number maximises bremsstrahlung and characteristic radiation yield; and its 
+thermal conductivity (173 W/m·K) facilitates heat distribution within the anode.
+Many anodes incorporate a rhenium-tungsten (Re-W) alloy at the focal track surface. 
+Rhenium increases surface hardness and ductility at high temperatures and suppresses the 
+surface roughening that occurs with repeated thermal cycling — a process called focal track 
+cracking or crazing. A rough focal track causes irregular penumbra and non-uniform intensity 
+across the beam. Re-W alloys maintain smoother focal track surfaces over the operating life of 
+the tube.
+Beneath the tungsten focal track, the anode body is typically a graphite core (in high-power 
+rotating-anode tubes) or a molybdenum stem (in stationary-anode dental tubes). Graphite is 
+valued for its high specific heat capacity (0.71 J/g·°C), which allows the anode body to absorb 
+and store large amounts of thermal energy for subsequent conduction to the oil bath. 
+Molybdenum provides structural rigidity and adequate thermal conductance for low-power 
+dental applications.
+
+2.3.4 Stationary versus Rotating Anodes
+
+--- Page 8 ---
+
+Dental X-ray tubes — including most CBCT tubes — use stationary anodes. The electron beam 
+strikes a fixed, inclined tungsten target embedded in a copper heat sink. Copper's high thermal 
+conductivity (401 W/m·K) conducts heat away from the focal spot to the tube wall and oil bath. 
+This arrangement is mechanically simple, reliable, and adequate for the low power loadings of 
+dental and CBCT radiography.
+Medical CT tubes and high-power interventional tubes use rotating anodes: a tungsten-alloy 
+disk, 60–200 mm in diameter, that spins at 3000–10,000 rpm during exposure. The electron 
+beam strikes the rim of the disk at a fixed point; as the disk rotates, fresh cool tungsten 
+continuously enters the beam. Heat is distributed over the entire annular focal track rather than 
+a fixed point, increasing thermal capacity by one to two orders of magnitude relative to 
+stationary-anode designs.
+Feature 
+Stationary Anode 
+Rotating Anode
+Construction 
+Tungsten target in copper block 
+Spinning disk on magnetic 
+bearing
+Heat capacity 
+Limited — single focal spot 
+High — distributed over annular 
+focal track
+Typical mA range 
+1–25 mA 
+50–1200 mA
+CBCT suitability 
+Low-volume dental CBCT 
+High-throughput or research 
+CBCT
+Maintenance 
+No moving parts; high reliability 
+Bearing wear; higher 
+maintenance requirement
+Cost 
+Low 
+Significantly higher
+Operating noise 
+Silent 
+Audible rotation (30–60 dB)
+Table 2.2 Comparison of stationary and rotating anode X-ray tubes for CBCT applications.
+Failure Mode: Anode Crazing
+Repeated thermal cycling causes fatigue fractures in the tungsten focal track, producing a 
+network of fine surface cracks. Crazing roughens the focal track, scattering electrons non-
+uniformly and enlarging the effective focal spot irregularly. CBCT images show increased 
+blurring and loss of fine structural detail at high-contrast margins such as the lamina dura, 
+crestal bone, and implant threads. Crazing cannot be repaired. Monitoring spatial resolution 
+with a line-pair test phantom every six months will detect crazing-related resolution loss 
+before it reaches clinical significance.
+
+2.3.5 The Tube Housing and Oil Bath
+
+The sealed vacuum tube is mounted inside a lead-lined steel housing filled with transformer oil. 
+The oil serves three functions: dielectric insulation (preventing high-voltage arcing between tube 
+components and the housing wall), thermal management (conducting heat from the tube
+
+--- Page 9 ---
+
+envelope to the housing), and radiation attenuation (absorbing low-energy scattered X-rays that 
+have passed through the tube wall).
+The housing incorporates a radiation exit port aligned with the anode target, covered by a 
+collimator assembly. All other surfaces are lead-lined to reduce leakage radiation to the 
+regulatory limit of 1 mGy/hour at 1 metre from the focal spot (ICRP and IEC standards). The 
+housing contains an expansion bellows or thermal switch to accommodate the increase in oil 
+volume with heating and to trigger automatic shutdown if oil temperature exceeds the rated 
+maximum — typically 90°C.
+
+2.4 Electrical Parameters and Their Clinical Significance
+
+Three electrical parameters govern tube performance: kilovoltage peak (kVp), tube current 
+(mA), and exposure time (s). Each controls a different property of the X-ray beam, and their 
+interactions determine image quality, patient dose, and tube thermal loading.
+
+2.4.1 Kilovoltage Peak (kVp)
+
+The kVp is the peak electrical potential applied between cathode and anode. It determines: (1) 
+the maximum kinetic energy of electrons at impact and therefore the maximum photon energy in 
+the bremsstrahlung spectrum; (2) the penetrating ability of the beam (beam quality); and (3) 
+above the 69.5 keV threshold, the presence and intensity of characteristic K-radiation from 
+tungsten.
+The relationship between kVp and X-ray output intensity is nonlinear. Exposure increases 
+approximately with the square of kVp (some sources report kVp² to kVp³ depending on energy 
+range). Manufacturers use this relationship to offer dose-equivalent technique substitutions: 
+reducing mAs by approximately half while increasing kVp by 15% maintains approximately 
+equal detector exposure while shifting the beam toward higher, more penetrating energies.
+Effect of kVp on CBCT Image Quality
+The choice of kVp in CBCT involves a balance between penetration, contrast, and artefact 
+behaviour. The following applies to dental and maxillofacial CBCT:
+• Low kVp (60–80 kVp): Higher proportion of lower-energy photons; interactions 
+predominantly photoelectric, producing high contrast between enamel, dentine, and 
+bone. Disadvantage: greater proportion of photons absorbed in the patient, increasing 
+dose; more susceptible to beam-hardening artefacts at dense bone and metallic 
+restorations.
+• Moderate kVp (~90 kVp): Balance between photoelectric and Compton interactions. 
+Offers the best compromise between contrast and penetration for most maxillofacial
+
+--- Page 10 ---
+
+applications. Frequently selected for endodontic and periodontal CBCT where fine tissue 
+detail is required.
+• Higher kVp (110–120 kVp): Improved penetration through dense bone and metallic 
+restorations; reduced severity of beam-hardening artefacts. Reduced soft-tissue contrast 
+due to greater Compton contribution. Indicated for large-FOV craniofacial scans and 
+implant assessment in heavily restored jaws where artefact reduction is the priority.
+An important distinction from medical CT: In medical CT, soft-tissue contrast typically 
+benefits from moderate-to-high kVp (120–140 kVp), because the increased photon flux 
+improves the signal-to-noise ratio and reduces beam-hardening artefacts, with the net effect 
+favouring better soft-tissue differentiation. In CBCT, the opposite applies for soft-tissue contrast: 
+lower kVp produces better photoelectric-based contrast between soft tissues and adjacent 
+structures. Clinicians familiar with CT technique selection should note this difference when 
+adapting their understanding to CBCT protocols.
+
+Clinical Correlation: kVp Selection in CBCT
+CBCT manufacturers offer two to four fixed kVp settings. Higher kVp improves penetration 
+through dense objects and reduces the photoelectric dose contribution — but reduces 
+inherent contrast and increases the scatter-to-primary ratio. For endodontic CBCT (small 
+FOV, limited overlying tissue), 70–80 kVp is often optimal. For implant planning in a dentate 
+jaw with multiple metallic restorations, 90–110 kVp reduces beam-hardening artefacts. For 
+large-FOV craniofacial assessment, 90–120 kVp depending on patient anatomy and 
+diagnostic task.
+
+2.4.2 Milliamperage (mA)
+
+Milliamperage (mA) is the tube current — the rate of electron flow from cathode to anode, 
+measured in thousandths of an ampere. One milliampere represents 6.24 × 10¹⁵ electrons per 
+second crossing the tube. The mA is controlled by the filament heating current: increasing 
+filament temperature increases thermionic emission and therefore the available electron current.
+The mA controls beam quantity — the number of photons produced per unit time — but not 
+beam quality. Doubling mA doubles the number of photons in the spectrum without changing 
+the energy distribution. This makes mA the appropriate parameter for adjusting photon output 
+without affecting tissue contrast.
+In CBCT systems, the available mA range is typically 1–25 mA — much narrower than in 
+medical CT (50–1200 mA). This reflects the CBCT acquisition geometry: the tube makes a 
+single slow rotation over 5–40 seconds rather than the sub-second rotation of medical CT, and 
+the flat-panel detector is more dose-efficient than older image intensifier systems. The lower mA 
+range also reduces tube heating, which is important for the stationary-anode designs used in 
+most dental CBCT units.
+
+--- Page 11 ---
+
+2.4.3 Exposure Time and mAs
+
+Exposure time determines how long the tube current flows and therefore the total number of 
+electrons reaching the anode during an acquisition. The product of tube current and time — 
+milliampere-seconds (mAs) — is the fundamental quantity governing total photon production. 
+Doubling either mA or time doubles the mAs and doubles the number of photons produced. 
+These are equivalent in terms of detector exposure.
+In CBCT, the total scan duration (typically 5–40 seconds) is the exposure time for a continuous 
+acquisition. For pulsed systems, the effective mAs is the product of pulse current, pulse 
+duration, and pulse number. Most modern CBCT systems present technique as kVp and mAs at 
+the console, abstracting the mA/time separation from the operator.
+Common Misconception: mAs is Only a Dose Parameter
+mAs governs both patient dose and image noise. When mAs is halved, the number of 
+detected photons per voxel decreases, and quantum noise increases in proportion to the 
+inverse square root of the photon count. Halving mAs increases noise by approximately 
+41%. In low-contrast diagnostic tasks — periapical bone level, early caries, fine canal 
+anatomy — this noise increase may render structures undetectable. Reduced-dose CBCT 
+protocols are appropriate for simple tasks (eruption assessment, trauma screening) but are 
+not interchangeable with standard-dose protocols for complex diagnostic requirements.
+
+2.4.4 mA versus mAs: The Key Distinction
+
+The distinction between mA and mAs is among the most frequently confused concepts in 
+radiographic technique. Confusing them leads to errors in exposure selection, dose estimation, 
+and quality-assurance interpretation.
+
+Definition: mA and mAs — Definitions
+Milliamperage (mA): the tube current — the rate of electron flow from cathode to anode per 
+second. It is a rate, not a total. It determines how many electrons cross the tube per second. 
+Milliampere-seconds (mAs): the product of tube current and exposure time. It represents the 
+total charge delivered across the tube during the entire acquisition. mAs = mA × time 
+(seconds). 
+mAs is directly proportional to the total number of X-ray photons produced and therefore to 
+patient dose and detector exposure. mA alone — without knowing the exposure time — tells 
+you nothing about total output or dose.
+Consider three CBCT acquisitions at identical kVp:
+Setting 
+mA 
+Time 
+(s)
+mAs 
+Photon 
+Output
+Image Noise
+Patient 
+Dose
+
+--- Page 12 ---
+
+A 
+10 
+10 
+100 
+Baseline 
+Baseline 
+Baseline
+B 
+20 
+5 
+100 
+Equal to A 
+Equal to A 
+Equal to A
+C 
+5 
+20 
+100 
+Equal to A 
+Equal to A 
+Equal to A
+D 
+10 
+5 
+50 
+50% of A 
+50% of A 
+~41% higher 
+than A
+E 
+20 
+10 
+200 
+200% of A 
+200% of A 
+~29% lower 
+than A
+Table 2.3 The reciprocity principle: settings A, B, and C produce identical photon output, patient dose, 
+and image noise despite different combinations of mA and time, because mAs is equal. Setting D (lower
+mAs) has higher noise; setting E (higher mAs) has lower noise.
+Settings A, B, and C produce identical output, dose, and noise — this is the reciprocity principle 
+of radiography. For a fixed kVp, equal mAs always produces equal output regardless of how mA 
+and time are combined.
+Common Misconception: A Higher mA System Delivers a Higher Dose
+If system X uses 10 mA for 10 seconds and system Y uses 20 mA for 5 seconds, both 
+deliver 100 mAs — identical dose and output. System Y's higher mA does not make it a 
+higher-dose system; it makes it a faster system. Correct dose comparison between CBCT 
+systems requires comparing mAs (not mA), kVp, and filtration. A system that quotes a high 
+mA specification with a short scan time may deliver less total dose than a lower-mA system 
+with a longer scan time.
+The mA/time distinction has two practical implications in CBCT:
+• Motion artefact reduction: Shorter acquisition time reduces the probability of patient 
+movement during the scan. If a system allows the operator to increase mA while 
+decreasing time (maintaining mAs), this reduces motion artefact without changing dose 
+or noise. This is particularly relevant for children, anxious patients, and patients with 
+involuntary movement.
+• Tube thermal loading: A short high-mA acquisition and a long low-mA acquisition with 
+the same mAs deposit the same total energy in the anode. However, the instantaneous 
+power (W = kVp × mA) is higher during the high-mA scan. Some tubes are limited by 
+peak instantaneous power rather than total energy — relevant for systems operating at 
+the upper limit of their thermal ratings.
+
+2.4.5 The Parameter Interaction Matrix
+
+The three primary parameters interact in ways that are not always intuitive. The following table 
+summarises the principal interactions for CBCT practice:
+
+--- Page 13 ---
+
+Parameter 
+Changed
+Effect on 
+Beam Quality
+Effect on 
+Beam 
+Quantity
+Effect on 
+Noise
+Effect on 
+Dose
+Effect on 
+Tube Heating
+↑ kVp 
+Harder (higher 
+energy)
+↑ (approx. 
+kVp²)
+↓ for equal 
+mAs
+↑ (less dose 
+per image for 
+equal 
+detector 
+signal)
+↑
+↓ kVp 
+Softer (lower 
+energy)
+↓ 
+↑ for equal 
+mAs
+↓ 
+↓
+↑ mA 
+Unchanged 
+↑ proportional 
+↓ 
+proportional
+↑ proportional 
+↑ proportional
+↓ mA 
+Unchanged 
+↓ proportional 
+↑ 
+proportional
+↓ proportional 
+↓ proportional
+↑ Time/mAs 
+Unchanged 
+↑ proportional 
+↓ 
+proportional
+↑ proportional 
+↑ proportional
+↓ Time/mAs 
+Unchanged 
+↓ proportional 
+↑ 
+proportional
+↓ proportional 
+↓ proportional
+↑ Filtration 
+Harder 
+↓ (total output 
+falls)
+↑ for same 
+technique
+↓ 
+No direct effect
+Table 2.4 Parameter interaction matrix for CBCT technique selection. Reducing dose always increases 
+image noise; the clinical question is at what noise level diagnostic performance is compromised for the
+specific task.
+
+Clinical Correlation: Paediatric CBCT Technique
+Children have smaller anatomy and greater radiosensitivity than adults. The ALARA 
+principle requires the lowest mAs consistent with diagnostic adequacy. A reasonable 
+starting point for a paediatric dento-alveolar CBCT is: FOV 6 cm or smaller, kVp 70–80, mAs 
+reduced by 50–70% relative to the adult equivalent. The parameter interaction matrix 
+confirms that this mAs reduction will increase image noise — the clinician should assess 
+whether the diagnostic task can tolerate that increase before proceeding. Simple screening 
+tasks (tooth position, eruption sequence) tolerate higher noise better than complex 
+diagnostic tasks (root canal morphology, periodontal bone level).
+
+2.5 The Focal Spot
+
+The focal spot is the area on the anode target from which X-rays are produced. Its size and 
+shape have a direct effect on image sharpness — a relationship that is particularly significant in 
+CBCT because the cone-beam geometry magnifies the effect of focal spot size on geometric 
+unsharpness at points away from the isocentre.
+
+2.5.1 Actual and Effective Focal Spots
+
+--- Page 14 ---
+
+The actual focal spot is the true area on the anode surface bombarded by the electron beam. 
+It is rectangular, with dimensions set by the focusing cup geometry and electron beam cross-
+section. A typical dental tube actual focal spot is approximately 3 mm × 3 mm; a fine-focus 
+CBCT tube may be 0.5 mm × 0.5 mm or smaller.
+The effective focal spot (projected focal spot) is the apparent source size as seen from the 
+direction of the useful beam. Because the anode is inclined at the target angle to the beam axis, 
+the effective focal spot is foreshortened in the direction perpendicular to the anode-cathode 
+axis. The relationship is:
+Effective focal spot length = Actual focal spot length × sin(θ)
+where θ is the target angle. For a target angle of 15°, sin(15°) = 0.259, so a 3 mm actual focal 
+spot appears as an effective focal spot of approximately 0.78 mm — more than three times 
+smaller. This foreshortening is the basis of the line-focus principle.
+
+2.5.2 The Line-Focus Principle
+
+The line-focus principle, introduced by Goetze in 1918, resolves the conflicting requirements of 
+high power loading (which favours a large focal area to distribute heat) and fine image 
+resolution (which requires a small apparent source). By tilting the anode surface at a small 
+angle to the beam axis, the large actual focal area is compressed into a much smaller projected 
+area in the imaging direction. The anode handles high power inputs while presenting a fine 
+effective source.
+The target angle is a permanent engineering choice in tube design. Smaller angles produce 
+smaller effective focal spots (better resolution) but restrict the usable beam to narrower angles 
+and create greater heel-effect intensity variation. CBCT tubes require wide-angle cone beams to 
+illuminate large flat-panel detectors and must therefore use larger target angles than tubes 
+designed for conventional periapical or panoramic radiography — a constraint that limits how 
+small the effective focal spot can be in CBCT tube design.
+
+Clinical Correlation: Focal Spot and CBCT Geometric Unsharpness
+In CBCT, geometric unsharpness is calculated as: Ug = f × (M − 1), where f is the effective 
+focal spot size and M is the magnification factor at a given point in the volume. Because 
+CBCT uses a divergent cone beam, points at the periphery of the field of view experience 
+greater magnification than points at the isocentre, and therefore greater geometric 
+unsharpness from a given focal spot. A 0.5 mm focal spot that produces acceptable 
+sharpness at the isocentre may noticeably degrade sharpness near the edge of a large-FOV 
+scan. This is why high-resolution endodontic CBCT units use focal spots as small as 0.1 
+mm, accepting the consequent power limitation.
+Common Misconception: A Smaller Focal Spot Always Gives a Better Image
+
+--- Page 15 ---
+
+A smaller effective focal spot reduces geometric unsharpness but also limits the maximum 
+power that can be applied. A fine focal spot achieves its small size by reducing the actual 
+bombarded area, concentrating heat. If mAs is set too high for the focal spot size, local 
+anode temperature may exceed the tungsten melting point, producing a pit or blister on the 
+focal track. Once pitted, the focal spot becomes irregular, degrading resolution more than 
+the original larger spot would have. Modern CBCT systems limit mAs automatically as a 
+function of selected focal spot, but cumulative thermal damage from repeated near-limit 
+exposures is insidious and only detectable by regular quality-assurance testing.
+Failure Mode: Focal Spot Blooming
+At the upper limit of rated mA for a given focal spot setting, space-charge effects cause the 
+electron beam to expand beyond the design dimensions of the focusing cup — focal spot 
+blooming. The effective focal spot grows, resolution decreases, and the relationship 
+between the selected focal spot and actual performance breaks down. In CBCT, blooming 
+causes blur most noticeable at high-contrast edges: bone margins, implant threads, canal 
+walls. If resolution testing reveals unexpectedly poor performance at specific technique 
+settings, blooming should be considered, and the manufacturer's maximum mA limit for the 
+fine focus should be verified against the technique being used.
+
+2.6 Filtration and Collimation
+
+Filtration is the selective removal of photons from the X-ray beam before it reaches the patient. 
+This removes primarily lower-energy photons, increasing mean photon energy (beam 
+hardening), reducing patient skin dose, and shifting the effective beam energy toward the range 
+most useful for diagnostic imaging.
+
+2.6.1 Inherent Filtration
+
+Inherent filtration is the unavoidable attenuation of the beam by the materials composing the 
+tube itself: the glass or metal envelope, the exit window, the insulating oil, and any beam-
+shaping components. For most clinical tubes, inherent filtration is expressed in aluminium-
+equivalent terms: 0.5–2.0 mm Al equivalent. Tubes with beryllium exit windows have lower 
+inherent filtration, as beryllium's low atomic number (Z = 4) causes minimal attenuation — 
+appropriate for applications requiring a low-energy beam but generally not indicated for 
+standard CBCT operating ranges.
+
+2.6.2 Added Filtration
+
+Added filtration consists of metal sheets inserted in the beam path between the exit window and 
+the patient. Aluminium (Z = 13) is the standard filter material for general diagnostic use; its K-
+edge (1.56 keV) lies below the diagnostic energy range, so it attenuates by Compton scatter 
+and photoelectric absorption without introducing selective K-edge absorption at clinically useful 
+energies. IEC and national regulatory standards require a minimum total filtration (inherent plus
+
+--- Page 16 ---
+
+added) of 2.5 mm aluminium equivalent for tubes operating above 70 kVp — the range 
+applicable to most CBCT systems.
+Compound and K-edge filters offer more selective spectral shaping. A copper-aluminium (Cu + 
+Al) combination removes a broader low-energy tail than aluminium alone. Some manufacturers 
+use rare-earth filters (erbium, holmium) whose K-edges fall within the CBCT energy range, 
+creating a notch-filter effect that selectively removes photons of limited diagnostic value while 
+preserving those in the peak absorption range for bone and dental hard tissues.
+
+2.6.3 Clinical Implications of Filtration
+
+Increasing filter thickness reduces patient surface dose by removing photons that would have 
+been absorbed without contributing to image formation. It also improves beam uniformity, which 
+reduces artefacts from differential absorption. However, filtration has disadvantages:
+• Reduced tissue contrast: As mean photon energy rises, the probability of photoelectric 
+interactions — responsible for contrast between tissues of different atomic number — 
+decreases, while Compton scatter becomes more dominant. In dental CBCT, where 
+contrast resolution is already limited compared to medical CT, excessive filtration can 
+further reduce the ability to distinguish between similar tissues.
+• Increased tube loading: Because more photons are removed from the beam, the tube 
+must operate at higher mAs to maintain adequate detector exposure, increasing tube 
+thermal loading.
+The choice of filtration in CBCT represents a balance: sufficient to remove low-energy photons 
+that contribute only to surface dose, but not so much that contrast is compromised or tube 
+loading increased beyond practical limits.
+
+Clinical Correlation: Additional Filtration for Dose Reduction
+For CBCT in paediatric patients or for repeat-acquisition protocols, additional beam filtration 
+provides dose reduction without requiring changes to kVp or mAs. Studies have shown that 
+adding 0.1–0.3 mm copper to the standard aluminium filter reduces effective dose by 30–
+50% while maintaining diagnostically adequate image quality for bone-level assessment 
+tasks. Clinicians specifying or procuring CBCT systems should enquire whether selectable 
+filtration options are available, as this feature is present in some systems but not routinely 
+highlighted in manufacturer specifications.
+
+2.6.4 Collimation
+
+The collimator is a lead-alloy device that shapes the X-ray beam to the selected field of view. By 
+confining radiation to the clinical region of interest, collimation reduces patient dose and 
+minimises scatter radiation — both of which improve image quality. CBCT systems typically 
+offer one of the following collimation configurations:
+
+--- Page 17 ---
+
+• Fixed aperture collimators: Pre-formed lead apertures that produce one or a small 
+number of fixed FOV sizes. The operator selects the appropriate aperture for the clinical 
+task. Using the smallest available FOV is an important and straightforward dose 
+optimisation step.
+• Variable z-collimation (adjustable blade): Movable lead blades that adjust beam 
+height in the z-direction, allowing continuous selection of FOV height within the 
+mechanical limits of the system. Permits precise matching of irradiated volume to the 
+anatomical region of interest.
+• Rectangular aperture collimation: Shapes the beam to a rectangle closely matching 
+the detector geometry. Compared to round or conical apertures, rectangular collimation 
+reduces the irradiated area and substantially lowers patient dose and scatter. Used in 
+some CBCT systems and more widely in intraoral radiography.
+• Cone or cylindrical collimator: A round cone producing a beam that approximates the 
+detector shape. Less dose-efficient than rectangular designs. Common in older or 
+simpler CBCT units.
+The principle underlying all collimation is the same: the irradiated volume should be no larger 
+than the volume required to answer the clinical question. Collimation should be selected before 
+every acquisition, not left at a default setting.
+
+2.7 The X-Ray Tube in CBCT Systems
+
+The X-ray tube in a CBCT unit operates under constraints that differ from those of intraoral and 
+panoramic equipment, and also from those of medical CT. These differences determine specific 
+design choices in CBCT tube assemblies.
+
+2.7.1 Pulsed versus Continuous Radiation
+
+Early CBCT systems emitted continuous X-radiation throughout the 360° rotation. This is 
+mechanically simple but wasteful: the detector is only sensitive during its integration period, and 
+continuous emission during detector readout adds dose without contributing useful signal. 
+Modern CBCT systems use pulsed radiation — the tube is active only during the detector 
+integration period and is blanked during readout.
+Pulse widths are typically 10–50 ms, with repetition rates matched to the detector frame rate 
+(10–60 frames per second). Pulsed operation reduces effective patient dose by 20–40% 
+compared to equivalent continuous-mode acquisition. Shorter pulses also reduce the effect of 
+patient motion during exposure.
+From the tube's perspective, pulsed operation requires the filament and high-voltage circuits to 
+switch rapidly and reproducibly. The filament is maintained at a standby temperature between 
+pulses — warm enough to emit electrons within microseconds of the next kV pulse, but not 
+actively conducting tube current. This reduces tungsten evaporation compared to continuous 
+operation, extending tube life.
+
+--- Page 18 ---
+
+2.7.2 Partial-Arc and Reduced-Dose Acquisition Modes
+
+Standard CBCT acquisition uses 360° rotation. For many diagnostic tasks, a 180° half-scan (or 
+half-scan plus fan angle) is sufficient to reconstruct a diagnostic volume, with some artefact 
+penalty from angular undersampling. Several manufacturers offer half-scan modes that halve 
+acquisition time and dose. These modes exploit the mathematical redundancy in full-rotation 
+CBCT data: opposite-angle projections contain partially redundant information, so fewer unique 
+projections are required than a full-rotation dataset provides.
+From the tube's perspective, reduced-arc modes place the same peak thermal demand on the 
+anode but for a shorter period, reducing total energy deposited and allowing faster repeat 
+acquisitions. This is useful for paediatric patients, anxious patients, or patients with involuntary 
+movement, where shorter acquisition times reduce motion artefact.
+
+Clinical Correlation: Matching Acquisition Mode to Clinical Task
+A 16×13 cm full-rotation volume at standard mAs for craniofacial assessment delivers 
+substantially more effective dose than a 6×6 cm partial-arc scan at reduced mAs for a single 
+implant site. Responsible CBCT practice requires pre-selection of the smallest FOV and the 
+lowest mAs consistent with the diagnostic task — not defaulting to a standard protocol for 
+every patient. Where a system provides task-specific preset protocols, the clinician should 
+understand the tube and detector physics underlying those presets well enough to adjust 
+them when the preset does not match the clinical requirement.
+
+2.8 Heat Management
+
+Approximately 99% of the electrical power input to an X-ray tube is converted to heat at the 
+focal spot. The capacity to generate, store, and dissipate this heat determines maximum tube 
+output, inter-scan interval, and tube longevity. Heat management is therefore the dominant 
+engineering constraint in X-ray tube design for CBCT.
+
+2.8.1 Heat Units and Thermal Capacity
+
+The traditional measure of X-ray tube thermal loading is the heat unit (HU), defined as HU = 
+kVp × mA × s for single-phase equipment. For the high-frequency, constant-potential generators 
+used in modern CBCT systems, a correction factor of 1.35–1.41 applies. Modern tube data 
+sheets increasingly express thermal performance in joules (W·s), which is more physically 
+meaningful. For high-frequency generators, 1 HU ≈ 1.4 J.
+Each tube has three critical thermal ratings:
+• Anode thermal capacity: the maximum energy (in joules or HU) the anode can store at 
+any instant without exceeding the maximum safe surface temperature. Typically 
+150,000–1,000,000 HU for stationary-anode dental tubes.
+
+--- Page 19 ---
+
+• Anode heat dissipation rate: the rate at which the anode sheds heat to the housing (W 
+or HU/min). This determines how rapidly successive acquisitions can be made without 
+exceeding anode capacity.
+• Housing thermal capacity: the maximum energy the oil bath can absorb before its 
+temperature limit is reached. Relevant for sustained high-throughput use.
+
+2.8.2 Thermal Management in CBCT Practice
+
+A typical dental CBCT scan at 90 kVp, 8 mA, and 14 seconds deposits approximately:
+Heat = 90 kVp × 8 mA × 14 s × 1.35 (HF factor) ≈ 13,600 HU (approximately 9,700 J)
+While this is within the capacity of a modern tube for a single acquisition, successive scans 
+without adequate cooling intervals accumulate thermal load. Most CBCT systems implement a 
+mandatory inter-scan lockout: the tube protection circuit prevents a second acquisition until the 
+anode has cooled to an acceptable level. Powering the unit off and on does not reduce anode 
+temperature and will not bypass this lockout.
+
+Clinical Correlation: Sequential CBCT Acquisitions
+The inter-scan cooling interval is calculated from the tube's thermal capacity and dissipation 
+rate — it is not an arbitrary or conservative estimate. Repeated violation of cooling 
+requirements causes cumulative anode damage: surface melting, focal track roughening, 
+and, in rotating-anode systems, anode disk fracture. Many CBCT systems display an anode 
+cooling progress indicator and will not permit acquisition until sufficient cooling is confirmed. 
+If this indicator routinely reaches its maximum before the next patient is ready, the clinical 
+workflow rather than the equipment specification needs to be reviewed.
+Failure Mode: Oil Overheating
+If tube housing oil reaches its maximum rated temperature (typically 90–95°C), the thermal 
+safety switch opens and locks out the tube — in some systems until the unit has cooled to 
+near-ambient temperature, which may take 30–60 minutes. Clinical signs: tube lockout with 
+an overtemperature error message, warm or hot tube housing on physical inspection, and 
+occasionally a burning smell. Prevention: adhere to the manufacturer's recommended duty 
+cycle. If oil overheating occurs repeatedly, inspect the tube housing cooling fan if fitted, 
+verify that the tube head is not enclosed in a poorly ventilated space, and review whether 
+clinical throughput exceeds the system's rated duty cycle.
+
+2.9 Quality Control and Tube Performance Testing
+
+Tube parameters drift over time due to filament ageing, focal track wear, and changes in 
+filtration. A structured quality control programme detects these changes before they reach 
+clinical significance. Visual assessment of clinical images is not a reliable substitute for objective
+
+--- Page 20 ---
+
+measurement: many forms of tube degradation produce gradual changes that are imperceptible 
+on day-to-day images until they reach a level at which diagnostic performance is compromised.
+
+2.9.1 Acceptance Testing
+
+When a CBCT system is first installed, or after tube or generator replacement, acceptance 
+testing establishes baseline performance values against which future measurements are 
+compared. Key acceptance parameters are:
+Test Parameter 
+Method 
+Acceptable 
+Tolerance
+Frequency
+kVp accuracy 
+kVp meter in beam 
+±5% of indicated 
+value
+Acceptance + annually
+kVp reproducibility 
+10 consecutive 
+exposures
+<2% coefficient of 
+variation
+Acceptance + annually
+mAs linearity 
+Dose meter across 
+mAs range
+<10% deviation 
+Acceptance + annually
+Half-value layer (HVL) 
+Aluminium step filter 
++ dosimeter
+≥2.5 mm Al at ≥70 
+kVp
+Acceptance + annually
+Focal spot size 
+Star or slit camera 
+Within ±50% of rated 
+value
+Acceptance + after tube 
+change
+Spatial resolution 
+Line-pair phantom 
+Meets manufacturer 
+specification
+Acceptance + 6-monthly
+Geometric accuracy 
+Dimensional 
+phantom
+<1% at isocentre 
+Acceptance + annually
+Dose (CTDI 
+equivalent)
+Ion chamber in 
+phantom
+Within 20% of 
+baseline
+Acceptance + annually
+Table 2.5 Key acceptance testing parameters for dental CBCT tube performance. All tests should be
+performed by a qualified medical physicist using calibrated equipment.
+
+2.9.2 Routine Quality Assurance
+
+Between formal acceptance tests, simplified routine checks detect gross performance changes. 
+A minimum QA programme for dental CBCT:
+• Daily: visual inspection of tube head, exposure indicator lights, and housing 
+temperature; review of any error messages from the previous session.
+• Weekly: constancy check — a phantom image acquired with fixed technique, comparing 
+image density and noise against the baseline image established at acceptance.
+• Monthly: geometric accuracy check with dimensional phantom; collimator alignment 
+verification; review of reconstructed images for ring artefacts or streaks.
+
+--- Page 21 ---
+
+• Annually: full kVp accuracy, HVL, mAs linearity, spatial resolution, dose, and geometric 
+accuracy testing by a qualified medical physicist.
+Common Misconception: If Images Look Fine, the Tube is Fine
+Visual assessment of clinical CBCT images does not reliably detect tube degradation. 
+Filament ageing, focal track roughening, and kVp drift produce gradual changes to which 
+human observers adapt. A tube that has drifted 15% in kVp accuracy may continue to 
+produce acceptable-looking images while delivering 20–30% more dose than the operator 
+believes. Only objective measurement with calibrated equipment detects these drifts. 
+Regular QA testing is not bureaucratic overhead — it is the mechanism by which clinicians 
+maintain confidence in both the dose delivered and the image quality produced.
+
+2.10 Emerging and Future Developments in X-Ray Source 
+
+Technology
+The fundamental physics of X-ray production has not changed since Coolidge's 1913 thermionic 
+tube, but several developments in materials science, electron optics, and detector technology 
+are producing substantive changes in how tubes are designed and how CBCT systems 
+generate photons. The following developments are at various stages from active research to 
+early commercial implementation.
+
+2.10.1 Cold Cathode and Field Emission Sources
+
+Carbon nanotube (CNT) field emission sources replace the heated tungsten filament with a 
+nanostructured carbon cathode from which electrons are extracted by a strong electric field 
+rather than by thermal energy. CNT sources switch on in microseconds rather than the seconds 
+required to bring a cold filament to operating temperature, produce no filament degradation over 
+time, and can be fabricated in arrays that allow multiple simultaneous focal spots — potentially 
+enabling multi-source CT acquisition geometries not achievable with thermionic tubes.
+CNT-based X-ray sources have been demonstrated in laboratory CBCT prototypes, including 
+systems aimed at paediatric and portable imaging applications. Current limitations include lower 
+emission current density than thermionic sources (limiting maximum mA), sensitivity to vacuum 
+quality, and manufacturing consistency. Clinical deployment of CNT CBCT sources is likely 
+within the next decade for low-power applications, with higher-power systems following as 
+fabrication technology matures.
+
+Definition: Carbon Nanotube (CNT) Field Emission X-Ray Source
+An X-ray source in which electrons are extracted from a nanostructured carbon cathode by 
+an applied electric field, without requiring filament heating. CNT sources offer instant 
+switching, no filament degradation, and the potential for multi-focal-spot array geometries.
+
+--- Page 22 ---
+
+Current status: demonstrated in laboratory CBCT prototypes; not yet commercially deployed 
+for routine dental CBCT at the time of writing. Active development for portable and 
+paediatric imaging applications.
+
+2.10.2 Liquid-Metal Anode Targets
+
+Solid tungsten anodes accumulate damage from repeated thermal cycling. Liquid-metal anode 
+designs circulate a low-melting-point metal alloy — typically gallium or a gallium-indium-tin 
+eutectic — as the target surface. Because the target material flows continuously, surface 
+damage does not accumulate, and heat is removed from the interaction zone by the flowing 
+metal rather than by conduction through a solid. This approach allows much higher power 
+loading than solid-target designs for equivalent focal spot size.
+Liquid-metal anode sources have been implemented in synchrotron beamline X-ray tubes and 
+high-brightness laboratory X-ray sources. Application to CBCT systems would require 
+engineering solutions for circulating liquid metal under high vacuum and high kilovoltage — 
+significant challenges that are the subject of ongoing research.
+
+2.10.3 Photon-Counting Detectors and Spectral Source Optimisation
+
+Photon-counting detectors (PCDs) record each individual X-ray photon and measure its energy, 
+rather than integrating all photon interactions into a single signal per pixel as conventional flat-
+panel detectors do. PCDs enable energy-selective imaging — acquiring images at two or more 
+energy levels simultaneously from a polychromatic beam — and eliminate electronic noise that 
+contributes to image degradation at low exposure levels.
+Photon-counting CT is commercially available in medical CT systems (Siemens NAEOTOM 
+Alpha, 2021). Application to CBCT requires PCDs that are large enough to cover the dental 
+CBCT field of view at adequate frame rates — a technical challenge under active investigation. 
+If implemented in dental CBCT, PCD-based systems would allow material decomposition 
+(distinguishing, for example, hydroxyapatite from soft tissue from metal) and substantially 
+reduced effective dose relative to current flat-panel CBCT.
+
+2.10.4 Progressively Smaller Focal Spots and Micro-CBCT
+
+Advances in electron optics and cathode design are enabling stable sub-0.1 mm focal spots in 
+X-ray tubes suitable for clinical use. Focal spots in this range make possible micro-CBCT 
+imaging at voxel sizes below 50 µm — sufficient to visualise structures currently below the 
+resolution threshold of clinical CBCT, including the periodontal ligament space, dentinal tubules 
+in cross-section, root fracture lines, and accessory canal anatomy. Micro-CBCT at this 
+resolution is currently restricted to ex vivo applications and small-animal research. Clinical 
+micro-CBCT for in vivo dental imaging is a plausible development within the next decade, 
+contingent on parallel progress in dose reduction and scatter correction.
+
+--- Page 23 ---
+
+2.10.5 Adaptive and AI-Driven Exposure Control
+
+Current CBCT systems adjust exposure parameters between acquisitions but not within a single 
+acquisition. Experimental systems are being developed in which tube output varies dynamically 
+during rotation — delivering more photons through dense anatomy and fewer through air-
+containing spaces or less attenuating regions — using real-time feedback from the detector 
+signal or pre-acquisition attenuation maps. This approach, already implemented in some 
+medical CT scanners as tube current modulation, has the potential to maintain constant image 
+quality across the reconstructed volume while substantially reducing dose to less attenuating 
+regions.
+AI-driven exposure optimisation — in which acquisition parameters are selected automatically 
+based on patient characteristics, anatomy estimated from a scout projection, and the specific 
+diagnostic task — is a near-term development in CBCT. Several manufacturers have introduced 
+AI-assisted protocol selection features; full closed-loop adaptive acquisition remains in 
+development.
+Chapter Summary: The Genesis and Evolution of Cone-Beam Computed Tomography
+The following key concepts have been introduced in this chapter:
+• Every diagnostic X-ray tube in clinical use is, in its fundamental design, a Coolidge 
+thermionic tube: a tungsten filament in a high vacuum, kilovoltage-accelerated 
+electrons, and a metal target. The Coolidge tube architecture was established in 
+1913 and remains unchanged in its essential elements.
+• X-rays are produced by two mechanisms: bremsstrahlung (continuous spectrum, 
+approximately 80–95% of total output), produced when electrons decelerate near 
+target nuclei; and characteristic radiation (discrete energy lines), produced when 
+electrons displace inner-shell electrons from target atoms. Characteristic K-radiation 
+from tungsten appears only above approximately 70 kVp.
+• kVp determines beam quality (penetrating ability) and maximum photon energy. mA 
+determines beam quantity (photons per second). mAs — the product of mA and time 
+• determines total photon output, patient dose, and image noise. mAs, not mA, is 
+the primary exposure control and the correct basis for comparing doses between 
+systems or protocols.
+• The line-focus principle allows a large actual focal area (for heat distribution) to 
+present a small effective focal spot (for image sharpness) by inclining the anode at a 
+small target angle. Effective focal spot size governs geometric unsharpness; in 
+CBCT, this unsharpness increases with distance from the isocentre due to cone-
+beam magnification.
+• Minimum total filtration of 2.5 mm Al equivalent is required by IEC standards for 
+CBCT operating above 70 kVp. Additional copper filtration (0.1–0.3 mm Cu) reduces 
+effective dose by 30–50% for bone-assessment tasks with acceptable image quality 
+impact. Collimation should restrict the irradiated volume to the clinical region of 
+interest before every acquisition.
+• Pulsed X-ray emission in modern CBCT reduces effective dose by 20–40% 
+compared to continuous acquisition by limiting tube activity to the detector integration
+
+--- Page 24 ---
+
+period only. Partial-arc (half-scan) modes further reduce dose and acquisition time at 
+the cost of some artefact penalty.
+• Principal tube failure modes are: vacuum loss (immediate loss of output, arcing), 
+anode crazing (loss of spatial resolution over time), focal spot blooming (resolution 
+loss at high mA), and oil overheating (tube lockout). All are detectable early by 
+systematic quality-assurance testing.
+• Emerging developments include carbon nanotube field emission sources (no filament 
+degradation, instant switching, multi-focal-spot arrays), liquid-metal anode targets 
+(continuous heat removal, no surface fatigue), photon-counting detectors (spectral 
+imaging, reduced noise), sub-0.1 mm focal spots for micro-CBCT, and AI-driven 
+adaptive exposure control.
+Self-Assessment Questions
+Worked answers are available in the accompanying online resource.
+1. A colleague increases kVp from 80 to 90 while keeping mAs constant. Predict the 
+effect on: (a) maximum photon energy in the beam; (b) total number of photons reaching the 
+detector; (c) subject contrast between enamel and dentine; and (d) patient dose. Explain the 
+mechanism responsible for each change.
+2. A CBCT volume for implant planning shows concentric dark rings in all axial slices, 
+centred on the rotation axis. What is the most likely cause? What action should be taken, 
+and what would indicate that a service call is required rather than a simple recalibration?
+3. System X uses 10 mA for 10 seconds; system Y uses 25 mA for 4 seconds. Both 
+operate at 85 kVp with identical filtration. Which system delivers more dose to the 
+patient? Which is more likely to reduce motion artefact? Explain your reasoning using the 
+mA/mAs distinction.
+4. Explain why CBCT grey values cannot be used as calibrated Hounsfield Units for 
+bone density classification. Identify three specific factors that cause the same bone 
+volume to yield different grey values on different CBCT systems or acquisitions.
+5. Describe the line-focus principle and explain why it produces an intensity gradient 
+across the CBCT beam in the anode-cathode direction (the heel effect). If the heel 
+effect is not corrected in flat-field calibration, what specific artefact does it produce in 
+reconstructed CBCT volumes, and at what anatomical locations would it be most apparent?
+6. A practice plans to perform three sequential CBCT acquisitions on a single patient 
+• different fields of view — with the shortest possible delay between scans. Describe 
+two tube-physics-based strategies for reducing the inter-scan cooling interval without 
+compromising diagnostic adequacy, and explain the mechanism by which each strategy 
+reduces anode thermal loading.
+7. Compare carbon nanotube field emission sources and conventional thermionic 
+filament sources as X-ray generators for CBCT. For each, identify one specific 
+advantage and one current limitation that prevents or delays its widespread clinical 
+implementation.
+
+--- Page 25 ---
+
+References
+Organised by Section
+Section 2.1 — Historical Development
+1. Röntgen WC. Ueber eine neue Art von Strahlen (Vorläufige Mittheilung). Sitzungsberichte der 
+Würzburger Physik-medic. Gesellschaft. 1895.
+Röntgen's original communication describing the discovery of X-rays. Of historical significance; 
+the foundational reference for Section 2.1.
+2. Coolidge WD. A powerful Röntgen ray tube with a pure electron discharge. Phys Rev. 
+1913;2(6):409–430.
+The original description of the hot-cathode thermionic X-ray tube. Establishes the architecture of 
+every diagnostic X-ray tube in clinical use today.
+Sections 2.2–2.3 — X-Ray Production Physics
+3. Bushberg JT, Seibert JA, Leidholdt EM Jr, Boone JM. The Essential Physics of Medical 
+Imaging. 3rd ed. Philadelphia: Lippincott Williams & Wilkins; 2011.
+Comprehensive reference for the physics of X-ray production, beam quality, and filtration. The 
+standard physics text for radiological science postgraduate programmes.
+4. Sprawls P. Physical Principles of Medical Imaging. 2nd ed. Rockville: Aspen; 1993. Available 
+online at sprawls.org.
+Clear explanations of bremsstrahlung, characteristic radiation, beam quality, and the clinical 
+significance of spectrum shape. Freely accessible online resource.
+Sections 2.4–2.5 — Tube Anatomy, Electrical Parameters, and Focal Spot
+5. Curry TS, Dowdey JE, Murry RC. Christensen's Physics of Diagnostic Radiology. 4th ed. 
+Philadelphia: Lea & Febiger; 1990.
+Detailed treatment of tube construction, cathode and anode design, the line-focus principle, and 
+heat management. Standard reference for the engineering content of Sections 2.4 and 2.5.
+6. Seibert JA. X-ray imaging physics for nuclear medicine technologists. Part 1: Basic principles. 
+J Nucl Med Technol. 2004;32(3):139–147.
+Accessible review of X-ray tube physics, kVp, mA, mAs, and beam quality for clinical readers.
+
+--- Page 26 ---
+
+Section 2.6 — Filtration and Collimation
+7. International Electrotechnical Commission. IEC 60601-1-3: Medical Electrical Equipment — 
+Part 1-3: General Requirements for Basic Safety and Essential Performance — Collateral 
+Standard: Radiation Protection in Diagnostic X-Ray Equipment. Geneva: IEC; 2008 (and 
+subsequent amendments).
+The IEC standard specifying minimum filtration requirements (2.5 mm Al equivalent above 70 
+kVp) and collimation requirements for diagnostic X-ray equipment, including CBCT.
+8. Pauwels R, Beinsberger J, Collaert B, et al. Effective dose range for dental cone beam 
+computed tomography scanners. Eur J Radiol. 2012;81(2):267–271.
+Multi-system comparative dose study demonstrating the effect of kVp, mAs, FOV, and filtration 
+on effective dose in dental CBCT. Supports the filtration discussion in Section 2.6.
+9. Ludlow JB, Timothy R, Walker C, et al. Effective dose of dental CBCT — a meta analysis of 
+published data and additional data for nine CBCT units. Dentomaxillofac Radiol. 
+2015;44(1):20140197.
+Meta-analysis of effective dose data across dental CBCT systems; useful context for the 
+filtration and dose discussion.
+Sections 2.7–2.8 — CBCT-Specific Tube Engineering and Heat Management
+10. Scarfe WC, Farman AG. What is cone-beam CT and how does it work? Dent Clin North Am. 
+2008;52(4):707–730.
+Overview of CBCT physics and engineering, including acquisition geometry, pulsed emission, 
+and the relationship between tube parameters and image quality.
+11. Miracle AC, Mukherji SK. Conebeam CT of the head and neck, part 1: Physical principles. 
+AJNR Am J Neuroradiol. 2009;30(6):1088–1095.
+Technical review of cone-beam CT physics including acquisition modes, partial-arc scanning, 
+and heat management considerations for CBCT head and neck systems.
+Section 2.9 — Quality Control
+12. European Commission. Radiation Protection No. 172: Cone Beam CT for Dental and 
+Maxillofacial Radiology — Evidence-Based Guidelines. Luxembourg: Publications Office of the 
+EU; 2012.
+
+--- Page 27 ---
+
+The EC guidance document for dental CBCT including quality assurance requirements; basis 
+for the QC discussion in Section 2.9.
+13. Patel S, Dawood A, Whaites E, Pitt Ford T. New dimensions in endodontic imaging: Part 1. 
+Conventional and alternative radiographic systems. Int Endod J. 2009;42(6):447–462.
+Reviews radiographic quality control as applied to endodontic imaging including CBCT; relevant 
+to the QA testing discussion.
+Section 2.10 — Emerging Developments
+14. Cao G, Liu Y, Calderon-Colon X, et al. A dynamic micro-CT scanner based on a carbon 
+nanotube field emission X-ray source. Med Phys. 2009;36(12):5298–5307.
+Describes a carbon nanotube field emission CBCT prototype for small-animal imaging; 
+foundational reference for the CNT source discussion in Section 2.10.1.
+15. Gutjahr R, Halaweish AF, Yu Z, et al. Human imaging with photon counting-based computed 
+tomography at clinical dose levels. Invest Radiol. 2016;51(7):421–429.
+Early clinical photon-counting CT data demonstrating dose reduction and spectral capability; 
+supports the PCD discussion in Section 2.10.3.
