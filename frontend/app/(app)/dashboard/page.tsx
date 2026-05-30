@@ -11,6 +11,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase-server";
 import { getChapters } from "@/lib/api";
 import ChapterCard from "@/components/ChapterCard";
+import UploadMaterialButton from "@/components/UploadMaterialButton";
 
 export default async function DashboardPage() {
   const supabase = createClient();
@@ -33,7 +34,7 @@ export default async function DashboardPage() {
   return (
     <div className="animate-fade-in">
       {/* Welcome header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">
             Welcome back, {displayName}
@@ -43,38 +44,43 @@ export default async function DashboardPage() {
           </p>
         </div>
 
-        {/* Overall mastery indicator */}
-        <div className="mt-4 sm:mt-0 flex items-center gap-3 bg-white rounded-xl shadow-sm border border-slate-200 px-5 py-3">
-          <div className="relative w-12 h-12">
-            <svg className="w-12 h-12 -rotate-90" viewBox="0 0 36 36">
-              <path
-                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                fill="none"
-                stroke="#e2e8f0"
-                strokeWidth="3"
-              />
-              <path
-                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                fill="none"
-                stroke="#0d9488"
-                strokeWidth="3"
-                strokeDasharray={`${masteryPercent}, 100`}
-                className="transition-all duration-1000"
-              />
-            </svg>
-            <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-teal-700">
-              {masteryPercent}%
-            </span>
-          </div>
-          <div>
-            <p className="text-xs text-slate-500">Overall Mastery</p>
-            <p className="text-sm font-semibold text-slate-900">
-              {masteryPercent >= 70
-                ? "Strong"
-                : masteryPercent >= 40
-                  ? "Developing"
-                  : "Getting Started"}
-            </p>
+        <div className="flex items-center gap-4 flex-wrap md:justify-end">
+          {/* Upload Material Button */}
+          <UploadMaterialButton token={session.access_token} />
+
+          {/* Overall mastery indicator */}
+          <div className="flex items-center gap-3 bg-white rounded-xl shadow-sm border border-slate-200 px-5 py-3">
+            <div className="relative w-12 h-12">
+              <svg className="w-12 h-12 -rotate-90" viewBox="0 0 36 36">
+                <path
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  fill="none"
+                  stroke="#e2e8f0"
+                  strokeWidth="3"
+                />
+                <path
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  fill="none"
+                  stroke="#0d9488"
+                  strokeWidth="3"
+                  strokeDasharray={`${masteryPercent}, 100`}
+                  className="transition-all duration-1000"
+                />
+              </svg>
+              <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-teal-700">
+                {masteryPercent}%
+              </span>
+            </div>
+            <div>
+              <p className="text-xs text-slate-500">Overall Mastery</p>
+              <p className="text-sm font-semibold text-slate-900">
+                {masteryPercent >= 70
+                  ? "Strong"
+                  : masteryPercent >= 40
+                    ? "Developing"
+                    : "Getting Started"}
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -95,3 +101,4 @@ export default async function DashboardPage() {
     </div>
   );
 }
+
